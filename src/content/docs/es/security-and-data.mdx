@@ -1,35 +1,37 @@
 export const meta = {
   title: "Seguridad y datos",
   description:
-    "Dónde viven tus datos, quién puede verlos, qué no podemos ver ni nosotros, cuánto se conservan y qué pasa cuando te vas.",
+    "Dónde están tus datos, quién puede verlos, qué no podemos ver ni nosotros, cuánto tiempo se conservan y qué pasa cuando te vas.",
 };
 
 Esta página es para el área de seguridad, de TI o de legal que tiene que aprobar la
-herramienta. Está escrita para que se pueda leer entera antes de firmar, y dice también
-lo que **no** tenemos.
+herramienta. Explica dónde están los datos, quién puede verlos, cuánto tiempo se
+conservan y qué pasa al cerrar la cuenta. Está escrita para que se pueda leer entera
+antes de firmar, y también dice lo que **no** tenemos.
 
-Las condiciones que obligan están en la [Política de privacidad](/es/legal/privacy) y en
-el [Anexo de tratamiento de datos](/es/legal/dpa). Si algo de acá y algo de allá parecen
-decir cosas distintas, **manda el documento legal**.
+Las condiciones que obligan están en la [Política de privacidad](/es/legal/privacy) y
+en el [Anexo de tratamiento de datos](/es/legal/dpa). Si esta página y esos documentos
+parecen decir cosas distintas, **prevalece el documento legal**.
 
 ## Dos conjuntos de datos, y no ocupamos el mismo papel en los dos
 
-Es la distinción de la que sale casi todo lo demás.
+Casi todo lo demás se desprende de esta distinción.
 
 **Los datos de la cuenta** son los de tu organización y de las personas que la
-administran: nombre, correo, rol. Ahí Knotfix es **responsable**.
+administran: nombre, correo, rol. Sobre esos datos, Knotfix es **responsable**.
 
-**Los datos de la medición** son tu nómina y las respuestas de tu gente. Ahí el
-**responsable sos vos**: elegís a quién medís, qué preguntás y para qué usás el
-resultado. Knotfix los trata por cuenta tuya y siguiendo tus instrucciones, nunca para
-fines propios. **No se usan para entrenar modelos, ni para armar comparativas entre
-clientes, ni para ningún fin nuestro.**
+**Los datos de la medición** son tu nómina y las respuestas de tu gente. Sobre esos
+datos, **el responsable sos vos**: elegís a quién medís, qué preguntás y para qué usás
+el resultado. Knotfix los trata por cuenta tuya y siguiendo tus instrucciones, nunca
+para fines propios. **No se usan para entrenar modelos, ni para armar comparativas
+entre clientes, ni para ningún fin nuestro.**
 
 ## Dónde viven
 
-La aplicación y la base corren en **Estados Unidos**. La lista completa y vigente de
-proveedores, con su país, vive en la [Política de privacidad](/es/legal/privacy) —esa es
-la que manda—; esto es el resumen:
+La aplicación y la base de datos corren en **Estados Unidos**. La lista completa y
+vigente de proveedores, con el país de cada uno, está en la
+[Política de privacidad](/es/legal/privacy), y esa lista es la que vale. Este es el
+resumen:
 
 | Proveedor | Para qué | País |
 |---|---|---|
@@ -43,115 +45,120 @@ la que manda—; esto es el resumen:
 | Polar | El cobro | Estados Unidos |
 | Allegra | La factura electrónica ante Hacienda | Costa Rica |
 
-> **Cambiar un proveedor de esa lista es un cambio con aviso**, no algo que pase en
-> silencio: los términos fijan 30 días de antelación.
+> **Cambiar un proveedor de esa lista es un cambio con aviso.** Los términos fijan 30
+> días de antelación.
 
-**El asistente de importación es la única parte que usa inteligencia artificial**, y solo
-corre cuando alguien de la cuenta aprieta «Ordenar con el asistente». Ahí el archivo de
-nómina se envía a Anthropic, que no lo usa para entrenar sus modelos y lo borra dentro de
-los 30 días. Las respuestas de las encuestas no pasan nunca por ahí. Ver
-[El Excel de la nómina](/es/docs/roster-format).
+**El asistente de importación es la única parte que usa inteligencia artificial**, y
+solo se ejecuta cuando alguien de la cuenta aprieta «Ordenar con el asistente». En ese
+momento el archivo de nómina se envía a Anthropic, que no lo usa para entrenar sus
+modelos y lo borra dentro de los 30 días. Las respuestas de las encuestas nunca pasan
+por ahí. Ver [El Excel de la nómina](/es/docs/roster-format).
 
 ## Quién puede ver qué
 
-El acceso se corta en dos ejes a la vez, y los dos se aplican **en el servidor**, en cada
-consulta:
+El acceso se limita por dos criterios a la vez, y los dos se aplican **en el
+servidor**, en cada consulta:
 
-- **Por organización.** Ninguna consulta puede alcanzar datos de otro cliente. No es un
-  filtro que la pantalla aplica: es el recorte que hace la base antes de devolver nada, y
-  si falta, **no devuelve de más: no devuelve nada**.
-- **Por rama.** A una persona se le puede dar acceso a una parte del árbol —una planta,
-  una región— y desde ahí no ve el resto, ni en pantalla ni en un reporte descargado.
+- **Por organización.** Ninguna consulta puede alcanzar datos de otro cliente. El
+  recorte no lo aplica la pantalla: lo hace la base antes de devolver cualquier dato.
+  Si ese recorte falta, la consulta **no devuelve de más: no devuelve nada**.
+- **Por rama.** A una persona se le puede dar acceso a una parte del árbol, por ejemplo
+  una planta o una región. Desde ahí no ve el resto, ni en pantalla ni en un reporte
+  descargado.
 
-Los roles son cuatro y están explicados en [Roles y permisos](/es/docs/roles). El
-**titular de la cuenta es uno solo** y hay cosas que solo él puede tocar: contratar,
-cancelar, y mover el umbral de confidencialidad.
+Hay cuatro roles, explicados en [Roles y permisos](/es/docs/roles). El **titular de la
+cuenta es uno solo**, y hay cosas que solo esa persona puede hacer: contratar, cancelar
+y cambiar el umbral de confidencialidad.
 
 ## Cómo se entra a la cuenta
 
 **Quien responde la encuesta no tiene cuenta ni contraseña.** Entra por el enlace de su
-invitación o por una estación de kiosco, responde y sale. Todo lo que sigue vale para las
-personas que administran: el titular, los admins y quien lee resultados.
+invitación o por una estación de kiosco, responde y sale. Todo lo que sigue se aplica a
+las personas que administran: el titular, los admins y quien lee resultados.
 
 **La identidad la administra Clerk.** El correo, la contraseña y los factores de
-verificación viven ahí, no en nuestra base.
+verificación se guardan ahí, no en nuestra base.
 
-**Hay verificación en dos pasos, y la enciende cada persona.** Está en tu nombre, al pie de
-la barra lateral: **Mi cuenta → Seguridad → Agregar verificación en dos pasos**. Son dos
-piezas y se arman de una sola vez:
+**Hay verificación en dos pasos, y la activa cada persona.** Está en tu nombre, al pie
+de la barra lateral: **Mi cuenta → Seguridad → Agregar verificación en dos pasos**.
+Tiene dos partes, que se configuran de una sola vez:
 
 - **Aplicación de autenticación.** Escaneás un código con Google Authenticator, Authy,
-  1Password o la que uses, y desde ese momento el ingreso pide seis dígitos además de la
-  contraseña. Ese número lo calcula tu teléfono contra el reloj: no viaja por SMS ni por
-  correo, así que no hay mensaje que interceptar ni línea que alguien pueda portar a otro
-  chip.
-- **Códigos de respaldo.** Al activarla aparece una lista de códigos de un solo uso, y son
-  la vuelta a casa si perdés el teléfono o lo cambiás.
+  1Password o la que uses. Desde ese momento, el ingreso pide seis dígitos además de la
+  contraseña. Ese número lo calcula tu propio teléfono, usando su reloj: no viaja por
+  SMS ni por correo, así que no hay mensaje que interceptar ni línea que alguien pueda
+  portar a otro chip.
+- **Códigos de respaldo.** Al activarla aparece una lista de códigos de un solo uso.
+  Sirven para volver a entrar si perdés el teléfono o lo cambiás.
 
 **Guardá los códigos de respaldo fuera de ese teléfono.** Si no tenés ni el
-autenticador ni los códigos, recuperar el acceso pasa por escribirnos, y es un trámite con
-verificación de identidad, no un clic.
+autenticador ni los códigos, para recuperar el acceso tenés que escribirnos. Es un
+trámite con verificación de identidad, no un clic.
 
-**Todavía no se le puede exigir al equipo entero.** Cada persona decide si lo enciende y no
-hay una casilla que lo vuelva obligatorio para toda la organización. Si tu política interna
-lo pide, por ahora se verifica por fuera del producto.
+**Todavía no se le puede exigir al equipo entero.** Cada persona decide si la activa, y
+no hay una casilla que la vuelva obligatoria para toda la organización. Si tu política
+interna lo pide, por ahora se verifica por fuera del producto.
 
 ## Lo que no puede ver nadie, y tampoco nosotros
 
-Esta es la parte que hace que el instrumento sirva, y no es una promesa de buena
-voluntad: son propiedades de cómo está construido.
+Esta es la parte que hace que la medición sirva. No depende de una promesa de buena
+voluntad: son propiedades de cómo está construido el sistema.
 
-**Una respuesta no se puede atribuir a una persona.** Quién participó y qué se respondió
-se guardan **sin ninguna relación entre sí**, y la fecha de una respuesta se guarda sin
-hora justamente para que tampoco se puedan reunir por el orden de llegada. No existe
-ninguna pantalla, ningún reporte y ninguna consulta de soporte que muestre «las respuestas
-de fulano», porque el dato que haría falta para armarla no está guardado en ninguna parte.
+**Una respuesta no se puede atribuir a una persona.** Quién participó y qué se
+respondió se guardan **sin ninguna relación entre sí**. La fecha de una respuesta se
+guarda sin hora, para que tampoco se puedan relacionar por el orden de llegada. No
+existe ninguna pantalla, ningún reporte y ninguna consulta de soporte que muestre «las
+respuestas de fulano», porque el dato que haría falta para armarla no está guardado en
+ninguna parte.
 
-**Los grupos chicos no se publican.** Hay un umbral mínimo de personas por debajo del cual
-un resultado no sale — ni en pantalla, ni en un Excel, ni en un PDF. **Ningún rol lo
-destapa**: tampoco el titular de la cuenta, tampoco el soporte de Knotfix. No existe una
-opción para apagarlo. Está explicado en [Anonimato y N mínimo](/es/docs/anonymity).
+**Los grupos chicos no se publican.** Hay un umbral mínimo de personas, y por debajo de
+ese número un resultado no se muestra: ni en pantalla, ni en un Excel, ni en un PDF.
+**Ningún rol puede hacerlo visible**: tampoco el titular de la cuenta, tampoco el
+soporte de Knotfix. No existe una opción para desactivar el umbral. Está explicado en
+[Anonimato y N mínimo](/es/docs/anonymity).
 
-**Tu tarjeta nunca toca nuestros servidores.** Los datos del pago se digitan contra el
-procesador y viajan del navegador a él; nosotros recibimos el resultado, nunca el número.
+**Tu tarjeta nunca pasa por nuestros servidores.** Los datos del pago se ingresan
+directamente en el procesador de pagos y viajan del navegador a él. Nosotros recibimos
+el resultado, nunca el número.
 
-**Las contraseñas no están en nuestra base.** Las administra Clerk, junto con el segundo
-factor. Nosotros guardamos a qué organización pertenece cada persona y con qué rol, no cómo
-se autentica. Cómo se enciende la verificación en dos pasos está arriba, en
-[Cómo se entra a la cuenta](#cómo-se-entra-a-la-cuenta).
+**Las contraseñas no están en nuestra base.** Las administra Clerk, junto con el
+segundo factor. Nosotros guardamos a qué organización pertenece cada persona y con qué
+rol, no cómo se autentica. Cómo se activa la verificación en dos pasos está explicado
+arriba, en [Cómo se entra a la cuenta](#cómo-se-entra-a-la-cuenta).
 
 ## Cifrado, acceso y registro
 
-- **En tránsito**, todo el tráfico va cifrado con TLS, tanto la aplicación como la API.
+- **En tránsito**, todo el tráfico va cifrado con TLS, tanto el de la aplicación como
+  el de la API.
 - **En reposo**, la base y el almacenamiento de archivos están cifrados por sus
   proveedores.
-- **Al acceso directo a la base de producción lo tiene una sola persona**, el titular de
-  Knotfix, sujeta al deber de confidencialidad del artículo 11 de la Ley 8968, que
-  subsiste después de terminada la relación.
-- **Las consultas de resultados quedan registradas** —quién consultó, de qué estudio y con
-  qué filtro—. Ese registro **no guarda los valores consultados**: si guardara lo que la
-  regla de anonimato oculta, sería la regla derrotada por su propia bitácora.
+- **El acceso directo a la base de producción lo tiene una sola persona**, el titular
+  de Knotfix. Está sujeta al deber de confidencialidad del artículo 11 de la Ley 8968,
+  que subsiste después de terminada la relación.
+- **Las consultas de resultados quedan registradas**: quién consultó, de qué estudio y
+  con qué filtro. Ese registro **no guarda los valores consultados**. Si guardara lo
+  que la regla de anonimato oculta, el propio registro anularía la regla.
 
 ## Cuánto se conservan y qué pasa cuando te vas
 
-**Una cuenta que vence no se borra sola.** Cuando termina la prueba o la suscripción, la
-cuenta queda en **solo lectura**: lo que ya se midió se puede seguir consultando y
-descargando, y no se puede escribir nada nuevo. Se queda así, sin límite de tiempo, hasta
+**Una cuenta que vence no se borra sola.** Cuando termina la prueba o la suscripción,
+la cuenta queda en **solo lectura**: lo que ya se midió se puede seguir consultando y
+descargando, y no se puede escribir nada nuevo. Queda así, sin límite de tiempo, hasta
 que decidas cerrarla.
 
-**Exportar no tiene plazo.** Mientras la cuenta exista —incluso vencida— podés bajar tus
-resultados con las herramientas de exportación del producto, en Excel y en PDF. No hay una
-ventana de 30 días que se cierre.
+**Exportar no tiene plazo.** Mientras la cuenta exista, incluso vencida, podés
+descargar tus resultados con las herramientas de exportación del producto, en Excel y
+en PDF. No hay una ventana de 30 días que se cierre.
 
 **El cierre lo hacés vos, y es inmediato.** El titular de la cuenta la elimina desde
-Configuración, escribiendo el nombre de la organización para confirmar. Al confirmarlo los
-datos se **borran en el acto y de forma irreversible**: la estructura, la nómina, las
-boletas, los estudios, los resultados y las cuentas de acceso de todo el equipo. No hay
-período de gracia ni copia que podamos restaurar después, salvo lo que una obligación legal
-nos exija conservar (la facturación tiene su propio plazo tributario).
+Configuración, escribiendo el nombre de la organización para confirmar. Al confirmar,
+los datos se **borran en el acto y de forma irreversible**: la estructura, la nómina,
+las boletas, los estudios, los resultados y las cuentas de acceso de todo el equipo. No
+hay período de gracia ni copia que podamos restaurar después, salvo lo que una
+obligación legal nos exija conservar (la facturación tiene su propio plazo tributario).
 
-**Exportá antes lo que quieras conservar.** Después del cierre no hay de dónde sacarlo,
-tampoco para nosotros.
+**Exportá antes lo que quieras conservar.** Después del cierre no hay de dónde
+recuperarlo, tampoco para nosotros.
 
 Los detalles y las excepciones están en el
 [Anexo de tratamiento de datos](/es/legal/dpa).
@@ -159,45 +166,48 @@ Los detalles y las excepciones están en el
 ## Continuidad y respaldos
 
 La base de datos tiene **respaldos automáticos diarios**, gestionados por el proveedor
-(PlanetScale) y cifrados como el resto de la base. No dependen de que alguien se acuerde de
-correrlos.
+(PlanetScale) y cifrados como el resto de la base. No dependen de que alguien se
+acuerde de ejecutarlos.
 
-**La ventana de retención es de 2 días**, y ese número corta para los dos lados. Conviene
-saber cómo:
+**La ventana de retención es de 2 días.** Ese plazo tiene un efecto a favor y otro en
+contra, y conviene conocer los dos:
 
-- **A favor de tu privacidad.** Cuando eliminás tu cuenta, los datos se borran de la base
-  en el acto; las copias que quedaran en un respaldo desaparecen **dentro de las 48 horas**.
-  No hay copias tuyas viviendo meses en un archivo por si acaso.
-- **En contra de la recuperación.** Si un problema de datos se detecta **después** de esos
-  dos días, el respaldo ya no está para arreglarlo. Es una ventana corta, y la decimos
-  porque es lo que un área de seguridad necesita saber para evaluar su propio riesgo.
+- **A favor de tu privacidad.** Cuando eliminás tu cuenta, los datos se borran de la
+  base en el acto. Las copias que quedaran en un respaldo desaparecen **dentro de las
+  48 horas**. No quedan copias tuyas guardadas durante meses en un archivo por si
+  acaso.
+- **En contra de la recuperación.** Si un problema de datos se detecta **después** de
+  esos dos días, el respaldo ya no está para arreglarlo. Es una ventana corta, y la
+  informamos porque es lo que un área de seguridad necesita saber para evaluar su
+  propio riesgo.
 
-Dentro de esa ventana la restauración es a un **momento puntual**, no solo al respaldo de
-la noche anterior.
+Dentro de esa ventana, la restauración es a un **momento puntual**, no solo al respaldo
+de la noche anterior.
 
 ## Incidentes
 
-Ninguna medida vuelve invulnerable a un sistema. Si ocurre un incidente que afecte datos
-personales, lo comunicamos a quien corresponda **sin demora y a más tardar dentro de las
-72 horas** de haberlo detectado, con lo que sepamos en ese momento — no esperamos a tener
-el panorama completo para avisar.
+Ninguna medida vuelve invulnerable a un sistema. Si ocurre un incidente que afecte
+datos personales, lo comunicamos a quien corresponda **sin demora y a más tardar dentro
+de las 72 horas** de haberlo detectado, con lo que sepamos en ese momento. No esperamos
+a tener el panorama completo para avisar.
 
 Para reportarnos un problema de seguridad: **censumaservice@censuma.com**. Si es una
 vulnerabilidad, escribinos antes de publicarla y te respondemos.
 
 ## Lo que NO tenemos
 
-Decirlo es parte de la respuesta, y es lo que un área de seguridad valora más que una
-lista de virtudes.
+Decirlo es parte de la respuesta. Un área de seguridad valora eso más que una lista de
+virtudes.
 
-- **No tenemos certificaciones.** Ni ISO 27001 ni SOC 2. Knotfix es una operación chica y
-  esas auditorías todavía no se hicieron. Lo que sí podemos dar son las respuestas de esta
-  página por escrito y el anexo de tratamiento de datos firmado.
+- **No tenemos certificaciones.** Ni ISO 27001 ni SOC 2. Knotfix es una operación chica
+  y esas auditorías todavía no se hicieron. Lo que sí podemos dar son las respuestas de
+  esta página por escrito y el anexo de tratamiento de datos firmado.
 - **No hay API pública.** No hay forma de que un tercero consulte tus datos: la API es
-  interna y la consume solo la propia aplicación.
-- **No hay integraciones que lean tu información.** Ni analítica de producto, ni rastreo
-  entre sitios, ni píxeles de publicidad dentro de la aplicación. El sitio público usa
-  herramientas de medición solo con el consentimiento de quien lo visita, y ninguna toca
-  los datos de la medición; el detalle está en la [política de privacidad](/es/legal/privacy).
-- **No hay acceso de soporte a tus resultados por una puerta aparte.** El soporte ve lo
+  interna y la usa solo la propia aplicación.
+- **No hay integraciones que lean tu información.** Ni analítica de producto, ni
+  rastreo entre sitios, ni píxeles de publicidad dentro de la aplicación. El sitio
+  público usa herramientas de medición solo con el consentimiento de quien lo visita, y
+  ninguna toca los datos de la medición. El detalle está en la
+  [política de privacidad](/es/legal/privacy).
+- **No hay acceso de soporte a tus resultados por una vía aparte.** El soporte ve lo
   mismo que cualquier consulta: nada que la regla de anonimato oculte.

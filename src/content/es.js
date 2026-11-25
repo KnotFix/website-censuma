@@ -663,7 +663,7 @@ const es = {
   // largo en el diccionario lo vuelve inmanejable a la décima página.
   docs_index_title: "Documentación",
   docs_index_body:
-    "Cómo funciona Censuma por dentro: los conceptos que hay que tener claros para leer un resultado, y las guías de cada módulo.",
+    "Cómo usar Censuma: los primeros pasos, los conceptos que hay que tener claros para leer un resultado y el material de consulta.",
   docs_all_pages: "Todas las páginas",
   docs_on_this_page: "En esta página",
   docs_prev: "Anterior",

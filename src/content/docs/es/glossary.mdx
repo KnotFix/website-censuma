@@ -1,131 +1,133 @@
 export const meta = {
   title: "Glosario",
   description:
-    "Los términos propios de Censuma (nodo, boleta, estudio, índice, segmento y el resto), definidos en una línea cada uno.",
+    "Los términos propios de Censuma (nodo, boleta, estudio, índice, segmento y el resto), definidos en pocas líneas cada uno.",
 };
 
-Censuma tiene vocabulario propio. Esta página lo define; el resto de la documentación
-lo usa dando por sentado que pasaste por acá.
+Censuma usa algunos términos propios. Esta página define cada uno, y el resto de la
+documentación los usa con estos mismos significados.
 
 ## Estructura
 
-**Nodo** — Cada unidad del árbol organizacional: un país, una región, una tienda, un
+**Nodo.** Cada unidad del árbol organizacional: un país, una región, una tienda, un
 departamento. Los nombres y la profundidad los definís vos.
 
-**Raíz** — El nodo del que cuelga todo lo demás. Hay **exactamente una** por
-organización, y la creás vos: la cuenta no forma parte del árbol.
+**Raíz.** El nodo del que cuelga todo lo demás. Hay **exactamente una** por
+organización y la creás vos. La cuenta no forma parte del árbol.
 
-**Nodo hoja** — Un nodo sin hijos. Es el único lugar donde puede vivir un empleado.
+**Nodo hoja.** Un nodo sin hijos. Los empleados solo se pueden ubicar en nodos hoja.
 
-**Subárbol** — Un nodo y todo lo que cuelga de él. Es la unidad del alcance de un
-estudio y la del permiso de un gerente.
+**Subárbol.** Un nodo y todo lo que cuelga de él. El alcance de un estudio y el permiso
+de un gerente se definen por subárbol.
 
-**Organización** — El cliente que paga: la frontera de datos. Nada de una
-organización es visible desde otra.
+**Organización.** El cliente que contrata Censuma. Es también el límite de los datos:
+nada de una organización es visible desde otra.
 
 ## Instrumento
 
-**Boleta** — El cuestionario. Tiene tres secciones: Satisfacción, Clima y las
-preguntas propias.
+**Boleta.** El cuestionario. Tiene tres secciones: Satisfacción, Clima y las preguntas
+propias.
 
-**Sección 3** — La parte editable de la boleta: las preguntas que escribís vos.
+**Sección 3.** La parte editable de la boleta: las preguntas que escribís vos.
 
-**Boleta efectiva** — El cuestionario que le toca *en realidad* a un nodo: el
-asignado a él, o —si no tiene— el del ancestro más cercano que sí tenga.
+**Boleta efectiva.** El cuestionario que realmente le corresponde a un nodo. Es el que
+tiene asignado. Si no tiene ninguno, es el del ancestro más cercano que sí tenga.
 
-**Modelo teórico** — El marco con el que se mide una de las dos secciones fijas.
-Define las categorías y cómo se combinan para producir el índice. Hay uno por índice.
+**Modelo teórico.** El marco con el que se mide una de las dos secciones fijas. Define
+las categorías y cómo se combinan para producir el índice. Hay uno por índice.
 
-**Teoría propia** — Un modelo de Satisfacción escrito por tu organización: sus
+**Teoría propia.** Un modelo de Satisfacción escrito por tu organización, con sus
 categorías, sus preguntas, sus pesos y sus escalas. Se congela cuando un estudio la
-lanza, y solo se compara consigo misma.
+lanza y solo se compara consigo misma.
 
-**Ancla** — La palabra que acompaña a un valor de la escala: «Nada», «Algo», «Mucho»,
-«Completamente». Son parte del instrumento y **no se traducen**.
+**Ancla.** La palabra que acompaña a un valor de la escala: «Nada», «Algo», «Mucho»,
+«Completamente». Las anclas son parte del instrumento y **no se traducen**.
 
-**Pregunta condicional** — Una pregunta que solo aparece según cómo se respondió otra.
+**Pregunta condicional.** Una pregunta que solo aparece según cómo se respondió otra.
 
-**Corte de serie** — Lo que pasa cuando una pregunta cambia lo que pregunta: sus
-resultados viejos dejan de ser comparables con los nuevos y la línea histórica se
+**Corte de serie.** Lo que ocurre cuando una pregunta cambia lo que pregunta: sus
+resultados anteriores dejan de ser comparables con los nuevos y la línea histórica se
 parte.
 
 ## Medición
 
-**Estudio** — Una medición concreta: un alcance, un instrumento y un período.
+**Estudio.** Una medición concreta: un alcance, un instrumento y un período.
 
-**Muestreo estratificado** — Elegir a quién se le pregunta repartiendo la muestra
-entre los segmentos, en vez de sortear nombres al azar.
+**Muestreo estratificado.** Una forma de elegir a quién se le pregunta: la muestra se
+reparte entre los segmentos, en lugar de sortear nombres al azar.
 
-**Nivel de confianza** — El parámetro que determina el tamaño de la muestra.
+**Nivel de confianza.** El parámetro que determina el tamaño de la muestra.
 
-**Elegible** — Quien puede entrar en la muestra de un estudio: está en un estado de
-nómina con la casilla «Puede recibir encuestas» y cumple la antigüedad mínima. Es también
-a quien se cuenta contra el tope de personas del plan.
+**Elegible.** Quien puede entrar en la muestra de un estudio. Para ser elegible, una
+persona tiene que estar en un estado de nómina con la casilla «Puede recibir encuestas»
+marcada y cumplir la antigüedad mínima. Es también a quien se cuenta para el tope de
+personas del plan.
 
-**Antigüedad mínima** — Cuántos meses tiene que llevar alguien en la empresa para que se
-le pida responder. Tres por defecto, configurable de 0 a 60.
+**Antigüedad mínima.** Cuántos meses tiene que llevar alguien en la empresa para que se
+le pida responder. Son tres por defecto y se puede configurar de 0 a 60.
 
-**Kiosco** — Responder desde una tablet en el lugar de trabajo, con varias estaciones
-si hace falta.
+**Kiosco.** La modalidad de responder desde una tablet en el lugar de trabajo, con
+varias estaciones si hace falta.
 
-**Jornada sin conexión** — Una jornada de kiosco en una tablet que guarda las respuestas
-en el aparato y las sube al volver la señal. Las personas que encuesta quedan reservadas
-para ella mientras dura.
+**Jornada sin conexión.** Una jornada de kiosco en una tablet que guarda las respuestas
+en el aparato y las sube cuando vuelve la señal. Mientras dura la jornada, las personas
+que encuesta quedan reservadas para ella.
 
-**Participación** — Cuánta gente respondió. Se guarda por separado del contenido de
-las respuestas, y nunca se cruzan.
+**Participación.** Cuánta gente respondió. Se guarda por separado del contenido de las
+respuestas, y los dos datos nunca se cruzan.
 
 ## Resultados
 
-**Índice** — El número resumen de una sección. Hay dos: Satisfacción y Clima. **No se
+**Índice.** El número que resume una sección. Hay dos: Satisfacción y Clima. **No se
 comparan entre sí.**
 
-**Satisfacción** — El índice de qué tan conforme está la gente con los aspectos de su
-trabajo.
+**Satisfacción.** El índice que mide qué tan conforme está la gente con los aspectos de
+su trabajo.
 
-**Clima** — El índice de cómo se percibe el ambiente de trabajo en conjunto.
+**Clima.** El índice que mide cómo se percibe el ambiente de trabajo en conjunto.
 
-**Categoría** — Una dimensión dentro de un índice. Cuáles son lo define el modelo.
+**Categoría.** Una dimensión dentro de un índice. Las categorías las define el modelo.
 
-**Aceptable** — El agrupamiento de las respuestas del lado favorable de la escala. De
-ahí sale el **porcentaje de aceptación** de una pregunta.
+**Aceptable.** El grupo de respuestas del lado favorable de la escala. De ahí sale el
+**porcentaje de aceptación** de una pregunta.
 
-**Segmento** — Un recorte de los resultados, cruzando una rama con los ejes
-demográficos: sexo, rango de edad y rango de antigüedad.
+**Segmento.** Una parte de los resultados, que se obtiene al cruzar una rama con los
+ejes demográficos: sexo, rango de edad y rango de antigüedad.
 
-**Meta de mejora** — El objetivo del próximo período, calculado por rama a partir de su
-último resultado y de la tasa que configuraste. Se congela al lanzar el estudio.
+**Meta de mejora.** El objetivo del próximo período. Se calcula por rama, a partir de
+su último resultado y de la tasa que configuraste. Se congela al lanzar el estudio.
 
 ## Confidencialidad
 
-**Umbral de confidencialidad** (o **N mínimo**) — Cuántas respuestas necesita un grupo
-para que sus resultados se puedan publicar. Es un número por organización, lo fija el
-titular, y **cada estudio congela el que estaba vigente cuando se creó**.
+**Umbral de confidencialidad** (o **N mínimo**). Cuántas respuestas necesita un grupo
+para que sus resultados se puedan publicar. Es un solo número por organización y lo
+fija el titular. **Cada estudio congela el que estaba vigente cuando se creó.**
 
-**Resultado oculto** — Un resultado que no se publica porque su grupo no llega al
-umbral, o porque publicarlo dejaría deducir uno que no llega. Ningún rol puede verlo.
+**Resultado oculto.** Un resultado que no se publica por una de dos razones: su grupo
+no llega al umbral, o publicarlo permitiría deducir otro que no llega. Ningún rol puede
+verlo.
 
-**Grupo de publicación** — Un grupo de al menos N respuestas de un área, armado una sola
-vez al finalizar el estudio. Un filtro por puesto, sexo, edad o antigüedad publica
+**Grupo de publicación.** Un grupo de al menos N respuestas de un área, que se arma una
+sola vez al finalizar el estudio. Un filtro por puesto, sexo, edad o antigüedad publica
 solamente los grupos que caen enteros dentro del filtro.
 
-**Cobertura parcial** — La marca de un resultado filtrado que no incluye a todas las
+**Cobertura parcial.** La marca de un resultado filtrado que no incluye a todas las
 personas del filtro, porque algunas quedaron en un grupo mezclado con otras. Nunca dice
 cuántas faltan.
 
 ## Cuenta
 
-**Titular** (`owner`) — El dueño de la relación comercial. Hay exactamente uno.
+**Titular** (`owner`). El dueño de la relación comercial. Hay exactamente uno.
 
-**Administrador** (`admin`) — Configura la cuenta entera.
+**Administrador** (`admin`). Configura la cuenta entera.
 
-**RRHH** (`rrhh`) — Rol operativo: nómina y estudios.
+**RRHH** (`rrhh`). El rol operativo: gestiona la nómina y los estudios.
 
-**Gerente** (`gerente`) — Lee, no escribe, y solo su rama.
+**Gerente** (`gerente`). Puede leer pero no modificar, y solo ve su rama.
 
-**Nómina** — El directorio de empleados. Es administrativa, no resultados: el umbral
-de confidencialidad no aplica acá.
+**Nómina.** El directorio de empleados. Es información administrativa y no un
+resultado, así que el umbral de confidencialidad no se aplica a la nómina.
 
-**Estado de nómina** — La situación de una persona en la nómina: activo, vacaciones,
-licencia, lo que uses. Los nombres los definís vos, y cada estado dice si su gente puede
-recibir encuestas.
+**Estado de nómina.** La situación de una persona en la nómina: activo, vacaciones,
+licencia o los que uses. Los nombres los definís vos, y cada estado indica si su gente
+puede recibir encuestas.

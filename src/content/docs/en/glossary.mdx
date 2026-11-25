@@ -1,129 +1,134 @@
 export const meta = {
   title: "Glossary",
   description:
-    "Censuma's own vocabulary (node, questionnaire, study, index, segment and the rest), defined in one line each.",
+    "Censuma's own terms (node, questionnaire, study, index, segment and the rest), each defined in a few lines.",
 };
 
-Censuma has vocabulary of its own. This page defines it; the rest of the documentation
-uses it assuming you have been here.
+Censuma uses some terms of its own. This page defines each one, and the rest of the
+documentation uses them with these same meanings.
 
 ## Structure
 
-**Node** — Each unit of the org tree: a country, a region, a store, a department. You
+**Node.** Each unit of the org tree: a country, a region, a store, a department. You
 define the names and the depth.
 
-**Root** — The node everything else hangs from. There is **exactly one** per
-organization, and you create it: the account is not part of the tree.
+**Root.** The node everything else hangs from. There is **exactly one** per
+organization and you create it. The account is not part of the tree.
 
-**Leaf node** — A node with no children. The only place an employee can live.
+**Leaf node.** A node with no children. Employees can only be placed in leaf nodes.
 
-**Subtree** — A node and everything below it. It is the unit of a study's scope and of
-a manager's permission.
+**Subtree.** A node and everything below it. A study's scope and a manager's permission
+are defined by subtree.
 
-**Organization** — The paying customer: the data boundary. Nothing in one organization
-is visible from another.
+**Organization.** The customer that contracts Censuma. It is also the data boundary:
+nothing in one organization is visible from another.
 
 ## Instrument
 
-**Questionnaire** — Three sections: Satisfaction, Climate, and your own questions.
+**Questionnaire.** The set of questions people answer. The app calls it «Survey form».
+It has three sections: Satisfaction, Climate and your own questions.
 
-**Section 3** — The editable part of the questionnaire: the questions you write.
+**Section 3.** The editable part of the questionnaire: the questions you write.
 
-**Effective questionnaire** — The one a node *actually* gets: the one assigned to it,
-or —if it has none— the one from the nearest ancestor that does.
+**Effective questionnaire.** The questionnaire a node actually gets. It is the one
+assigned to it. If it has none, it is the one from the nearest ancestor that does.
 
-**Theoretical model** — The framework used to measure one of the two fixed sections. It
-defines the categories and, in Satisfaction, their weights. There is one per index.
+**Theoretical model.** The framework used to measure one of the two fixed sections. It
+defines the categories and how they combine to produce the index. There is one per
+index.
 
-**Custom theory** — A Satisfaction model written by your organization: its categories,
-its questions, its weights and its scales. It freezes when a study launches it, and it is
-only comparable with itself.
+**Custom theory.** A Satisfaction model written by your organization, with its
+categories, its questions, its weights and its scales. It freezes when a study launches
+it, and it is only compared with itself.
 
-**Anchor** — The word accompanying a scale value: «Nada», «Algo», «Mucho»,
-«Completamente». They are part of the instrument and **are not translated**.
+**Anchor.** The word that accompanies a scale value: «Nada», «Algo», «Mucho»,
+«Completamente». Anchors are part of the instrument and **are not translated**.
 
-**Conditional question** — A question that only appears depending on how another was
+**Conditional question.** A question that only appears depending on how another one was
 answered.
 
-**Series break** — What happens when a question changes what it asks: its old results
+**Series break.** What happens when a question changes what it asks: its earlier results
 stop being comparable with the new ones and the historical line splits.
 
 ## Measurement
 
-**Study** — One concrete measurement: a scope, an instrument and a period.
+**Study.** One concrete measurement: a scope, an instrument and a period.
 
-**Stratified sampling** — Choosing who gets asked by distributing the sample across
-segments, rather than drawing names at random.
+**Stratified sampling.** A way of choosing who gets asked: the sample is distributed
+across the segments, instead of drawing names at random.
 
-**Confidence level** — The parameter that determines sample size.
+**Confidence level.** The parameter that determines the sample size.
 
-**Eligible** — Someone who can enter a study's sample: they are in a roster status with
-the «Can receive surveys» checkbox and meet the minimum tenure. They are also who counts
-toward the plan's people cap.
+**Eligible.** Someone who can enter a study's sample. To be eligible, a person has to
+be in a roster status with the «Can receive surveys» checkbox ticked and meet the
+minimum tenure. They are also who counts toward the plan's people cap.
 
-**Minimum tenure** — How many months someone must have been in the company before they
-are asked to answer. Three by default, configurable from 0 to 60.
+**Minimum tenure.** How many months someone must have been in the company before they
+are asked to answer. It is three by default and can be configured from 0 to 60.
 
-**Kiosk** — Responding from a tablet at the workplace, with several stations if needed.
+**Kiosk.** The way of responding from a tablet at the workplace, with several stations
+if needed.
 
-**Offline session** — A kiosk session on a tablet that stores answers on the device and
-uploads them when the signal returns. The people it surveys are reserved for it while it
-lasts.
+**Offline session.** A kiosk session on a tablet that stores answers on the device and
+uploads them when the signal returns. While the session lasts, the people it surveys
+are reserved for it.
 
-**Participation** — How many people responded. Stored separately from the content of
-the responses, and never crossed with it.
+**Participation.** How many people responded. It is stored separately from the content
+of the responses, and the two are never crossed.
 
 ## Results
 
-**Index** — The summary number for a section. There are two: Satisfaction and Climate.
-**They are not compared against each other.**
+**Index.** The number that summarizes a section. There are two: Satisfaction and
+Climate. **They are not compared with each other.**
 
-**Satisfaction** — The index for how content people are with the aspects of their work.
+**Satisfaction.** The index that measures how content people are with the aspects of
+their work.
 
-**Climate** — The index for how the working environment is perceived as a whole.
+**Climate.** The index that measures how the working environment is perceived as a
+whole.
 
-**Category** — A dimension within an index. Which ones exist is defined by the model.
+**Category.** A dimension within an index. The model defines the categories.
 
-**Acceptable** — The grouping of responses on the favourable side of the scale. It is
-what produces a question's **acceptance percentage**.
+**Acceptable.** The group of responses on the favourable side of the scale. It is what
+produces a question's **acceptance percentage**.
 
-**Segment** — A slice of the results, crossing a branch with the demographic axes: sex,
-age band and tenure band.
+**Segment.** A part of the results, obtained by crossing a branch with the demographic
+axes: sex, age band and tenure band.
 
-**Improvement target** — The next period's objective, computed per branch from its last
-result and the rate you configured. It freezes when the study launches.
+**Improvement target.** The objective for the next period. It is computed per branch,
+from its last result and the rate you configured. It freezes when the study launches.
 
 ## Confidentiality
 
-**Confidentiality threshold** (or **minimum N**) — How many responses a group needs
-before its results can be published. One number per organization, set by the owner, and
-**each study freezes the one in force when it was created**.
+**Confidentiality threshold** (or **minimum N**). How many responses a group needs
+before its results can be published. It is a single number per organization and the
+owner sets it. **Each study freezes the one in force when it was created.**
 
-**Hidden result** — A result that is not published because its group falls below the
-threshold, or because publishing it would allow one that does to be deduced. No role can
-see it.
+**Hidden result.** A result that is not published for one of two reasons: its group
+falls below the threshold, or publishing it would allow another one that falls below to
+be deduced. No role can see it.
 
-**Publication group** — A group of at least N responses from an area, formed once when
-the study is finished. A filter by position, sex, age or tenure publishes only the groups
-that fall entirely within the filter.
+**Publication group.** A group of at least N responses from an area, formed once when
+the study is finalized. A filter by position, sex, age or tenure publishes only the
+groups that fall entirely within the filter.
 
-**Partial coverage** — The label on a filtered result that does not include everyone in
-the filter, because some people ended up in a group mixed with others. It never says how
-many are missing.
+**Partial coverage.** The mark on a filtered result that does not include everyone in
+the filter, because some people ended up in a group mixed with others. It never says
+how many are missing.
 
 ## Account
 
-**Owner** — The commercial relationship. There is exactly one.
+**Owner.** The party that holds the commercial relationship. There is exactly one.
 
-**Admin** — Configures the whole account.
+**Admin.** Configures the whole account.
 
-**HR** (`rrhh`) — Operational role: roster and studies.
+**HR** (`rrhh`). The operational role: manages the roster and the studies.
 
-**Manager** (`gerente`) — Reads, does not write, and only their own branch.
+**Manager** (`gerente`). Can read but not modify, and only sees their own branch.
 
-**Roster** — The employee directory. It is administrative, not results: the
-confidentiality threshold does not apply here.
+**Roster.** The employee directory. It is administrative information and not a result,
+so the confidentiality threshold does not apply to the roster.
 
-**Roster status** — A person's situation on the roster: active, holiday, leave, whatever
-you use. You define the names, and each status says whether its people can receive
-surveys.
+**Roster status.** A person's situation on the roster: active, holiday, leave, or
+whatever you use. You define the names, and each status says whether its people can
+receive surveys.

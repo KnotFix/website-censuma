@@ -1,80 +1,85 @@
 export const meta = {
   title: "Satisfacción y Clima",
   description:
-    "Los dos índices que produce un estudio, qué mide cada uno, por qué el producto no te deja ponerlos en la misma gráfica, y cómo medir solo uno.",
+    "Los dos índices que produce un estudio: qué mide cada uno, por qué Censuma no los pone en la misma gráfica y cómo medir solo uno.",
 };
 
-Un estudio terminado produce **dos índices**, no uno. Se calculan sobre las mismas
-respuestas y responden preguntas distintas.
+Un estudio terminado produce **dos índices**: Satisfacción y Clima. Los dos se calculan
+sobre las mismas respuestas, pero responden preguntas distintas. Esta página explica
+qué mide cada uno, cómo se leen y cómo medir solo uno.
 
 ## Qué mide cada uno
 
 **Satisfacción** mide qué tan conforme está la gente con los distintos aspectos de su
-trabajo. Sus categorías y el modo en que se combinan los define el **modelo teórico**
+trabajo. Sus categorías, y el modo en que se combinan, los define el **modelo teórico**
 que elegiste. Ver [Modelos teóricos](/es/docs/models).
 
 **Clima** mide cómo se percibe el ambiente de trabajo en conjunto. Tiene su propio
 modelo y sus propias categorías, independientes de las de Satisfacción.
 
 Son dos preguntas distintas sobre la misma gente. Una organización puede salir bien en
-una y mal en la otra, y eso no es una contradicción: es información.
+un índice y mal en el otro sin que haya contradicción: cada resultado informa sobre una
+cosa distinta.
 
 ## Por qué nunca comparten una gráfica
 
-Los dos índices salen en la misma escala numérica, y esa coincidencia es una trampa:
+Los dos índices salen en la misma escala numérica, y eso invita a compararlos. Pero
 **están construidos con métodos distintos, así que la diferencia entre ellos no
 significa nada.**
 
-«Clima está seis puntos abajo de Satisfacción» produce un número, y el número no
-describe nada de la organización — describe la distancia entre dos formas de calcular.
+Por ejemplo, «Clima está seis puntos abajo de Satisfacción» produce un número. Ese
+número no describe nada de la organización: describe la distancia entre dos formas de
+calcular.
 
-Por eso el producto los separa en las **gráficas**: dos líneas sobre un mismo eje son,
-visualmente, una afirmación de que la distancia entre ellas se puede leer. La gráfica
-muestra un índice por vez.
+Por eso Censuma los separa en las **gráficas**, que muestran un índice por vez. Dos
+líneas sobre un mismo eje le sugieren a quien las mira que la distancia entre ellas se
+puede leer.
 
-> **En las tablas sí conviven, y no es una contradicción.** Una tabla con las dos
-> columnas no propone un eje común: cada columna se lee por separado, contra su propia
-> historia. Lo que está prohibido es el eje compartido, no la vecindad.
+> **En las tablas sí aparecen juntos.** Una tabla con las dos columnas no propone un
+> eje común: cada columna se lee por separado, contra su propia historia. Lo que
+> Censuma evita es el eje compartido, no que los dos índices estén uno al lado del
+> otro.
 
 ## Cómo se leen entonces
 
-Cada índice **contra su propia serie**. La pregunta que sí tiene respuesta es «¿el
-Clima de la Región Norte subió o bajó respecto del año pasado?», y la que no la tiene
-es «¿el Clima está mejor que la Satisfacción?».
+Cada índice se lee **contra su propia serie**. Una pregunta que tiene respuesta es «¿el
+Clima de la Región Norte subió o bajó respecto del año pasado?». Una pregunta que no la
+tiene es «¿el Clima está mejor que la Satisfacción?».
 
-La misma regla vale entre nodos: comparar el Clima de dos ramas es legítimo — mismo
-método, misma escala, mismo instrumento. Lo que no se cruza son los dos índices entre
-sí.
+La misma regla vale entre nodos. Comparar el Clima de dos ramas es válido, porque se
+usa el mismo método, la misma escala y el mismo instrumento. Lo que no se compara son
+los dos índices entre sí.
 
 ## Podés medir uno solo
 
-Medir los dos no es obligatorio. Arriba de **Configuración → Boletas** hay dos
-interruptores, **«Medir Satisfacción»** y **«Medir Clima»**, igual que el del eNPS:
-apagar uno saca esa sección de todas las boletas, y los estudios nuevos dejan de
-preguntarla y de calcular ese índice.
+Medir los dos índices no es obligatorio. Arriba de **Configuración → Boletas** hay dos
+interruptores, **«Medir Satisfacción»** y **«Medir Clima»**, que funcionan igual que el
+del eNPS. Si apagás uno, esa sección sale de todas las boletas, y los estudios nuevos
+dejan de preguntarla y de calcular ese índice.
 
-- **Siempre queda uno prendido.** El eNPS solo no alcanza para un estudio, así que el
-  interruptor que queda como único prendido no se puede apagar.
+- **Siempre queda uno prendido.** El eNPS solo no alcanza para un estudio. Por eso, de
+  estos dos interruptores, el que queda como único prendido no se puede apagar.
 - **No se cambia con un estudio en curso.** Cambiaría el cuestionario que se está
-  respondiendo; se cambia antes de lanzar o después de finalizar.
-- **Cada estudio recuerda qué midió.** Lo que se mide se fija al lanzar, así que mover
-  los interruptores después no cambia nada de un estudio ya lanzado.
+  respondiendo. Se cambia antes de lanzar o después de finalizar.
+- **Cada estudio recuerda qué midió.** Lo que se mide queda fijado al lanzar. Mover
+  los interruptores después no cambia nada en un estudio ya lanzado.
 
-**Un estudio que no midió un índice es un hueco, no un corte.** En Estadísticas, al
-mirar un índice se muestran solo los estudios que lo midieron, y en las tablas que
-llevan los dos el que falta dice «No medido». La serie sigue de un estudio que lo midió
-al siguiente que lo midió, y las metas también: la meta del próximo estudio que lo mida
-se calcula sobre el último resultado de ese índice. Ver
-[La serie histórica](/es/docs/history) y [Metas de mejora](/es/docs/targets).
+**Un estudio que no midió un índice es un hueco, no un corte de serie.** En
+Estadísticas, al mirar un índice se muestran solo los estudios que lo midieron. En las
+tablas que llevan los dos índices, el que falta dice «No medido». La serie va de un
+estudio que lo midió al siguiente que lo midió. Con las metas pasa lo mismo: la meta
+del próximo estudio que mida ese índice se calcula sobre el último resultado de ese
+índice. Ver [La serie histórica](/es/docs/history) y
+[Metas de mejora](/es/docs/targets).
 
 > **Apagar un índice no borra nada.** Los estudios que ya lo midieron conservan sus
-> resultados, y si lo volvés a prender, su historia sigue donde estaba.
+> resultados. Si lo volvés a prender, su historia sigue donde estaba.
 
 ## Cada uno tiene su propio modelo
 
-Como son índices paralelos, **elegir con qué teoría se mide uno no dice nada sobre el
-otro**: cada boleta apunta a dos modelos, uno por índice. Eso también significa que el
-corte de una serie histórica se evalúa por separado en cada uno — cambiar el modelo de
-Satisfacción no toca la historia de Clima.
+Los dos índices son independientes, así que **elegir con qué teoría se mide uno no
+define con qué teoría se mide el otro**. Cada boleta apunta a dos modelos, uno por
+índice. Por la misma razón, el corte de una serie histórica se evalúa por separado en
+cada índice: cambiar el modelo de Satisfacción no afecta la historia de Clima.
 
 Ver [La serie histórica](/es/docs/history).
