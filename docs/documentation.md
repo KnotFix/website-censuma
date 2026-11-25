@@ -148,6 +148,26 @@ Prohibido en cualquier `.mdx`:
    (asignar pesos y comparar ponderado contra simple), no el cálculo del índice. Se
    dejó como está: es el diferenciador que se vende.
 
+## Cómo se escribe una página
+
+**Decisión del usuario, 2026-11-25. Vale para toda página de docs y para el changelog.** Ese día
+se reescribieron las 21 páginas en los dos idiomas con estas reglas. El motivo es doble. El
+producto se vende por autoservicio y nadie le aclara nada al lector, así que cada página tiene que
+entenderse en la primera lectura. Y la raya larga se lee como texto generado por IA.
+
+| Regla | En concreto |
+|---|---|
+| Sin raya larga | Ni «—» ni «–» en ningún `.mdx`: prosa, `meta`, `alt`, `caption` y tablas. Un inciso va entre comas o paréntesis, o mejor en una oración aparte. Una definición va como `**Término.** Definición`. Lo vigila `test/content_parity.test.js` |
+| Decir qué es | Se evita el molde «No es X: es Y». La negación queda solo para corregir un malentendido probable |
+| Una idea por oración | Sujeto, verbo y objeto, con un actor claro (vos, Censuma, la persona). Primero qué pasa o qué hay que hacer, después por qué |
+| Palabras literales | Sin metáforas ni giros que haya que descifrar. El mismo término para la misma cosa, según `glossary` |
+| Apertura | Cada página abre diciendo qué explica y cuándo le sirve al lector |
+| Registro | Español en voseo, como el resto del sitio. `what-is-censuma` es impersonal desde el 2026-08-22 y sigue así |
+| Dos idiomas | El inglés dice lo mismo que el español, párrafo por párrafo |
+
+Esta sección cumple su propia regla. El resto de este documento y los comentarios del código
+todavía tienen rayas: son internos y no se barrieron.
+
 ## La frontera con `/ayuda` del producto
 
 **Esto es lo más importante del documento.**

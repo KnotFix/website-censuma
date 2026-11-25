@@ -1,26 +1,29 @@
 export const meta = {
   title: "Roles y permisos",
   description:
-    "Los cuatro roles de Censuma, qué puede hacer cada uno, y por qué a veces un botón no aparece.",
+    "Los cuatro roles de Censuma, qué puede hacer cada uno y por qué a veces un botón no aparece.",
 };
 
-Censuma tiene **cuatro roles**. Cambian dos cosas distintas: qué se puede escribir, y
-qué parte de la organización se puede ver.
+Censuma tiene **cuatro roles**. Esta página explica qué puede hacer cada uno. El rol
+define dos cosas distintas: qué se puede escribir (crear o modificar) y qué parte de la
+organización se puede ver.
 
 ## Los cuatro
 
 | Rol | Qué hace |
 |---|---|
-| **Titular** (`owner`) | Todo. Es el dueño de la relación comercial: es el único que contrata el plan y el único que mueve el umbral de confidencialidad. **Hay exactamente uno**, y no se asigna desde la pantalla de usuarios: se transfiere. |
-| **Administrador** (`admin`) | Configura la cuenta entera: árbol, nómina, boletas, estudios, usuarios. Todo menos lo que es exclusivo del titular. |
-| **RRHH** (`rrhh`) | El rol operativo: carga y mantiene la nómina, y crea y lanza estudios. **No toca la estructura ni las boletas** — la forma del árbol y el instrumento son decisiones de configuración. |
-| **Gerente** (`gerente`) | **Lee, no escribe.** Y lee solo su rama. |
+| **Titular** (`owner`) | Puede hacer todo. Es el dueño de la relación comercial: es el único que contrata el plan y el único que cambia el umbral de confidencialidad. **Hay exactamente uno.** No se asigna desde la pantalla de usuarios: se transfiere. |
+| **Administrador** (`admin`) | Configura la cuenta entera: árbol, nómina, boletas, estudios y usuarios. Puede hacer todo menos lo que es exclusivo del titular. |
+| **RRHH** (`rrhh`) | Es el rol operativo: carga y mantiene la nómina, y crea y lanza estudios. **No modifica la estructura ni las boletas**, porque la forma del árbol y el instrumento son decisiones de configuración. |
+| **Gerente** (`gerente`) | **Lee, pero no escribe.** Y lee solo su rama. |
 
-RRHH y Gerente están al mismo nivel a propósito. No son un escalón uno del otro: son
-ejes distintos. Uno opera y no ve más allá de lo suyo en configuración; el otro ve
-resultados y no escribe nada.
+RRHH y Gerente están al mismo nivel. Ninguno es un escalón superior al otro, porque
+cumplen funciones distintas. RRHH opera y, en configuración, no ve más allá de lo suyo.
+Gerente ve resultados y no escribe nada.
 
 ## Las dos preguntas que se hacen por separado
+
+Cada permiso se decide con dos preguntas independientes.
 
 ### ¿Podés escribir esto?
 
@@ -33,39 +36,39 @@ Depende del recurso:
 
 ### ¿Qué parte de la organización ves?
 
-Al titular, al administrador y a RRHH se les puede no asignar ninguna rama, y
-entonces ven la organización entera. **A un gerente se le asigna una rama y ve esa
-rama**: sus empleados, sus estudios, sus resultados. El resto del árbol no le
-aparece — no oculto detrás de un aviso, sino directamente ausente.
+Al titular, al administrador y a RRHH se les puede dejar sin ninguna rama asignada. En
+ese caso ven la organización entera. **A un gerente se le asigna una rama y ve esa
+rama**: sus empleados, sus estudios y sus resultados. El resto del árbol no le aparece.
+No se le muestra oculto detrás de un aviso: directamente no está.
 
-> **El recorte es del servidor, no de la pantalla.** Buscar a alguien de otra rama
-> desde la nómina no devuelve «no tenés permiso»: devuelve el mismo vacío que buscar
-> a alguien que no existe. Es deliberado — un mensaje distinto confirmaría que esa
+> **El recorte lo hace el servidor, no la pantalla.** Si desde la nómina buscás a
+> alguien de otra rama, la respuesta no es «no tenés permiso». Es el mismo resultado
+> vacío que al buscar a alguien que no existe. Un mensaje distinto confirmaría que esa
 > persona existe en algún lado.
 
 ## Por qué a veces un botón no aparece
 
-Cuando no tenés permiso de escritura sobre algo, **la acción no se dibuja**. No sale
-en gris ni sale y falla: no está.
+Cuando no tenés permiso de escritura sobre algo, **la acción no se muestra**. No
+aparece en gris ni aparece para después fallar: no está.
 
-Es a propósito. Un botón que se puede apretar y devuelve un error es peor que
-ninguno: promete algo que no va a pasar. Si esperabas ver «Nuevo nodo» o «Importar»
-y no están, casi siempre es el rol.
+Un botón que se puede apretar y devuelve un error es peor que no tener botón, porque
+promete algo que no va a pasar. Si esperabas ver «Nuevo nodo» o «Importar» y no están,
+casi siempre la causa es el rol.
 
-Un caso que confunde y no es un error: **una cuenta sin estructura se ve igual que
-una rama sin asignar**. Si sos gerente y todavía no te asignaron ninguna, la
-pantalla de Estructura se ve vacía aunque el árbol de la empresa esté lleno.
+Hay un caso que confunde y no es un error: **una cuenta sin estructura se ve igual que
+una rama sin asignar**. Si sos gerente y todavía no te asignaron ninguna rama, la
+pantalla de Estructura se ve vacía aunque el árbol de la empresa ya esté armado.
 
 ## Lo que ningún rol puede hacer
 
-Esto es lo importante de la página, y es la única regla del producto que **no tiene
-excepción por rol**:
+Esta es la única regla de Censuma que **no tiene excepción por rol**, y es lo más
+importante de esta página:
 
-**Nadie ve un resultado oculto por el umbral de confidencialidad.** Ni el gerente,
-ni el administrador, ni el titular, ni nosotros. Los permisos deciden qué parte de
-la organización mirás; el anonimato decide qué se puede publicar de lo que mirás, y
-está por encima.
+**Nadie ve un resultado oculto por el umbral de confidencialidad.** Ni el gerente, ni
+el administrador, ni el titular, ni nosotros. Los permisos deciden qué parte de la
+organización ves. El anonimato decide qué se puede publicar de esa parte, y está por
+encima de los permisos.
 
-**Nadie ve qué respondió una persona**, tampoco. No es un permiso denegado: el
-vínculo entre la persona y su respuesta no existe en la base. Ver
+**Tampoco ve nadie qué respondió una persona.** En este caso no se trata de un permiso
+denegado: el vínculo entre la persona y su respuesta no existe en la base de datos. Ver
 [Anonimato y N mínimo](/es/docs/anonymity).

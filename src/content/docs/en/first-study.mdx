@@ -1,43 +1,52 @@
 export const meta = {
   title: "The four steps before your first study",
   description:
-    "From an empty account to a survey in the field. The order matters: each step needs the one before it.",
+    "How to go from an empty account to a launched survey, in four steps. The order matters: each step needs the one before it.",
 };
 
-Four things, in this order. **It is not a suggestion** — each one needs the previous:
-without a tree there is nowhere to put employees, and without nodes there is nothing
-to assign a questionnaire to. That is why the first three live together as tabs of
-Configuration instead of being scattered across the menu.
+To launch your first study you complete four steps, in this order:
+
+1. Build your organization's tree.
+2. Load the roster.
+3. Prepare the questionnaires.
+4. Create the study.
+
+The order is mandatory because each step needs the previous one. Employees are placed
+in the nodes of the tree, and questionnaires are assigned to those same nodes. That is
+why the first three steps sit together as tabs of Settings, instead of being
+spread across the menu.
 
 ## 1. The tree
 
-You create your **root node** —with whatever name and type you want— and hang the
-structure off it. The organization itself never appears in the tree: you place the
-root.
+First you create your **root node**, with whatever name and type you want. The rest of
+the structure hangs from that node. The organization does not appear in the tree on its
+own: you create the root.
 
-You can build it from the table or from the **org chart** (the switch at the top). In
-the org chart, the «+» under each card hangs a new branch from it and the «⋯» edits or
-deletes it. Reordering and moving branches happens in the table, by dragging.
+You can build the tree from the table or from the **org chart**. The switch at the top
+changes between the two views. In the org chart, the «+» under each card adds a new
+branch to it and the «⋯» edits or deletes it. To reorder branches or move them, drag
+them in the table.
 
 <Shot
   src="estructura-arbol.png"
   alt="The Structure module with an account's tree: the root node, its areas, and the departments hanging from one of them."
-  caption="Configuration → Structure. The tree is built and reordered by dragging."
+  caption="Settings → Structure. The tree is built and reordered by dragging."
   ratio="1387 / 768"
 />
 
-Before subdividing much, read [The org tree](/en/docs/org-tree): the shape you give it
-here decides what you will be able to compare later, and branches with very few
-people produce results that will never be publishable.
+Before you subdivide much, read [The org tree](/en/docs/org-tree). The shape you give
+the tree defines what you will be able to compare later. Also, branches with very few
+people produce results that cannot be published.
 
 ## 2. The roster
 
-Each person goes in a node. You add them one by one, or **import from Excel**, which
-is the sane option above twenty people.
+Each person is placed in a node. You can add people one by one or **import them from
+Excel**, which is the practical option above twenty people.
 
-The import happens in three beats —**analyze, preview, and only then execute**— so
-you see what is going to happen before it happens: how many rows go in, which ones
-have problems, and what will be created.
+The import is a step-by-step wizard, and **nothing is saved until the last step**.
+Before you confirm, you see how many rows go in, which ones have problems and what will
+be created. Each step is explained in
+[The roster spreadsheet](/en/docs/roster-format).
 
 <Shot
   src="nomina-importar.png"
@@ -46,19 +55,22 @@ have problems, and what will be created.
   ratio="956 / 1262"
 />
 
-> **The roster decides who gets asked**, so it is worth having it current before you
-> launch. It is also what your plan's headcount allowance is counted against (see
+> **The roster defines who gets asked.** It is worth having it up to date before you
+> launch. It is also what your plan's people cap is counted against (see
 > [Account and plan](/en/docs/account-and-plan)).
 
 ## 3. The questionnaires
 
-The questionnaire has the **common core** —the questions that make results comparable
-across areas and across years— plus whatever **own questions** you add.
+A questionnaire has two parts:
 
-It is assigned to a node and **all of its descendants inherit it**. That is what
-saves you from assigning it store by store: attach it to the root and the whole
-company has it; later, if one branch needs something different, you assign it its own
-and that branch stops inheriting.
+- The **common core**: the questions that make results comparable across areas and
+  across years.
+- Your **own questions**: the ones you add.
+
+A questionnaire is assigned to a node, and **all of its descendants inherit it**. That
+saves you from assigning it store by store: if you assign it to the root, the whole
+company has it. If a branch later needs a different questionnaire, you assign it its
+own and that branch stops inheriting.
 
 <Shot
   src="boletas-editor.png"
@@ -67,21 +79,22 @@ and that branch stops inheriting.
   ratio="1377 / 1303"
 />
 
-You can add questions of several types, including **conditional** ones: a yes/no that,
-depending on the answer, opens a follow-up question, and that one another.
+You can add questions of several types, including **conditional** ones. For example, a
+yes/no question that, depending on the answer, opens a follow-up question. That
+follow-up question can open another one.
 
 ## 4. The study
 
-With the tree, the people and the questionnaire in place, the study is the easy part.
-A four-step wizard:
+With the tree, the roster and the questionnaires ready, creating the study is quick. A
+wizard guides you through four steps:
 
-1. **Information** — the study's name and dates.
-2. **Scope** — which node gets measured (and with it, everything below), and at what
-   **confidence level**, which is what determines the sample size.
-3. **Model** — which theoretical model measures Satisfaction: a catalog one or a
-   custom theory. It arrives preloaded with the one your questionnaires use, so
-   normally you confirm and move on. See [Theoretical models](/en/docs/models).
-4. **Review** — the summary of all three decisions before confirming.
+1. **Information.** The study's name and dates.
+2. **Scope.** Which node gets measured, along with everything below it, and at what
+   **confidence level**. The confidence level determines the sample size.
+3. **Model.** Which theoretical model measures Satisfaction: one from the catalog or a
+   custom theory. It comes preloaded with the model your questionnaires use, so
+   normally you only have to confirm it. See [Theoretical models](/en/docs/models).
+4. **Review.** The summary of the three previous decisions, before you confirm.
 
 <Shot
   src="estudio-wizard.png"
@@ -90,43 +103,45 @@ A four-step wizard:
   ratio="1381 / 1235"
 />
 
-The **eligible population** you see at that step is not the node's whole roster. Two
-filters apply, and both are yours:
+The **eligible population** you see at the scope step is not the node's whole roster.
+Two filters apply, and you configure both:
 
 - **Each person's status.** Only people in a status with the «Can receive surveys»
-  checkbox count, under Configuration → Payroll → Statuses. See
-  [The roster spreadsheet](/en/docs/roster-format).
-- **The minimum tenure.** Anyone who has been in the company for less than a certain
-  time is not asked to answer yet: they are still getting to know their area. It is
-  **3 months** by default and changes under Configuration → General, between 0 and 60;
-  at 0 nobody is left out for being new. It is measured with the roster's hire date, and
-  anyone without a date loaded is in.
+  checkbox ticked are counted. Statuses are configured under Settings → Payroll →
+  Statuses. See [The roster spreadsheet](/en/docs/roster-format).
+- **The minimum tenure.** Anyone who has been in the company for a short time is not
+  asked to answer yet, because they are still getting to know their area. The minimum
+  is **3 months** by default and you change it under Settings → General, between
+  0 and 60. At 0, nobody is left out for being new. Tenure is measured with the
+  roster's hire date, and anyone without a date loaded is included.
 
-Both apply to the studies you set up from then on: changing them does not touch the
-sample of a study that already generated it.
+Both filters apply to the studies you create from then on. Changing them does not
+modify the sample of a study that has already generated it.
 
-On confirmation the **sample** is generated: not a random draw of names, but
-**stratified sampling**, which is what keeps a segment from being under-represented.
-The final screen shows you the actual sample that came out.
+When you confirm, the **sample** is generated. Names are not drawn at random: Censuma
+uses **stratified sampling**, which keeps a segment from being under-represented. The
+final screen shows you the sample that came out.
 
-> **On launch, the study freezes.** Scope, questionnaire and confidentiality threshold
-> are fixed until it closes. This is not a limitation: if the first half of your people
-> answer one questionnaire and the second half another, both groups get published
-> together as if they were one, and the result means nothing.
+> **On launch, the study freezes.** The scope, the questionnaire and the confidentiality
+> threshold stay fixed until the study closes. The reason: if the first half of your
+> people answered one questionnaire and the second half another, both groups would be
+> published together as if they were one, and the result would be useless.
 >
-> While it is a **draft** everything can change. After launch, nothing.
+> While the study is a **draft** you can change everything. After launch, you cannot.
 
 ## What comes after
 
-When collection ends, you finalize the study and that is when results are computed and
-stored. From then on you have both indices, the breakdown by branch and by category,
-the segments, and —from the second study onward— the historical series.
+When collection ends, you finalize the study. At that moment the results are computed
+and stored. From then on you have both indices, the breakdown by branch and by
+category, and the segments. From the second study onward you also have the historical
+series.
 
 ## Two things before you launch
 
-**Tell your people.** A survey that arrives with no context gets poor participation,
-and participation is what decides how many results you will be able to publish.
+**Tell your people.** A survey that arrives with no context gets low participation, and
+participation decides how many results you will be able to publish. See
+[Announcing the survey](/en/docs/announcing).
 
-**Check the threshold.** If your tree has small branches, look at the number before
-measuring rather than after half the results come out hidden. See
-[Anonymity and minimum N](/en/docs/anonymity).
+**Check the confidentiality threshold.** If your tree has small branches, check the
+number before you measure. If you check it afterwards, half of the results may already
+have come out hidden. See [Anonymity and minimum N](/en/docs/anonymity).

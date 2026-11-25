@@ -42,6 +42,10 @@
  * borrarla. Salen en el JSON-LD (`datePublished`/`dateModified`), en el
  * `og:modified_time` y en el `lastmod` del sitemap: los tres campos con los
  * que un buscador decide cada cuanto vuelve a pasar.
+ *
+ * El 2026-11-25 se reescribieron las 21 paginas de una vez (redaccion mas
+ * clara y sin raya larga, ver `docs/documentation.md`), y por eso ese dia
+ * todas comparten el mismo `updated`.
  */
 export const DOCS_NAV = [
   {
@@ -56,7 +60,7 @@ export const DOCS_NAV = [
         slug: "what-is-censuma",
         title: { es: "Qué es Censuma", en: "What Censuma is" },
         published: "2026-09-11",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "first-study",
@@ -65,7 +69,7 @@ export const DOCS_NAV = [
           en: "Your first study",
         },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "kiosk",
@@ -74,13 +78,13 @@ export const DOCS_NAV = [
           en: "Running the survey: the kiosk",
         },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "roles",
         title: { es: "Roles y permisos", en: "Roles and permissions" },
         published: "2026-08-17",
-        updated: "2026-09-11",
+        updated: "2026-11-25",
       },
     ],
   },
@@ -92,7 +96,7 @@ export const DOCS_NAV = [
         slug: "org-tree",
         title: { es: "El árbol organizacional", en: "The org tree" },
         published: "2026-08-17",
-        updated: "2026-09-11",
+        updated: "2026-11-25",
       },
       {
         slug: "questionnaires",
@@ -101,37 +105,37 @@ export const DOCS_NAV = [
           en: "Questionnaires and inheritance",
         },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "models",
         title: { es: "Modelos teóricos", en: "Theoretical models" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "study-lifecycle",
         title: { es: "Los estados de un estudio", en: "A study's states" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "indices",
         title: { es: "Satisfacción y Clima", en: "Satisfaction and Climate" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "anonymity",
         title: { es: "Anonimato y N mínimo", en: "Anonymity and minimum N" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "targets",
         title: { es: "Metas de mejora", en: "Improvement targets" },
         published: "2026-08-17",
-        updated: "2026-08-17",
+        updated: "2026-11-25",
       },
     ],
   },
@@ -143,19 +147,19 @@ export const DOCS_NAV = [
         slug: "reading-results",
         title: { es: "Cómo leer un resultado", en: "Reading a result" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "segments",
         title: { es: "Segmentos", en: "Segments" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "history",
         title: { es: "La serie histórica", en: "The historical series" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
     ],
   },
@@ -170,7 +174,7 @@ export const DOCS_NAV = [
         slug: "announcing",
         title: { es: "Cómo comunicar la encuesta", en: "Announcing the survey" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "employee-anonymity",
@@ -179,7 +183,7 @@ export const DOCS_NAV = [
           en: "What to tell them about anonymity",
         },
         published: "2026-08-17",
-        updated: "2026-08-17",
+        updated: "2026-11-25",
       },
     ],
   },
@@ -194,7 +198,7 @@ export const DOCS_NAV = [
         slug: "account-and-plan",
         title: { es: "Cuenta y plan", en: "Account and plan" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         // La pagina de CONFIANZA: no la lee el usuario del producto sino el
@@ -219,7 +223,7 @@ export const DOCS_NAV = [
         // consentimiento) y remite a la politica de privacidad.
         // 2026-11-05: Meta (WhatsApp) y Anthropic (asistente de importacion) en
         // el resumen de proveedores.
-        updated: "2026-11-05",
+        updated: "2026-11-25",
       },
     ],
   },
@@ -233,7 +237,7 @@ export const DOCS_NAV = [
         slug: "glossary",
         title: { es: "Glosario", en: "Glossary" },
         published: "2026-08-17",
-        updated: "2026-10-21",
+        updated: "2026-11-25",
       },
       {
         slug: "roster-format",
@@ -241,13 +245,13 @@ export const DOCS_NAV = [
         published: "2026-08-17",
         // 2026-11-05: el asistente de importacion, los cuatro pasos y la casilla
         // de desactivar en vez de los modos Agregar y Sincronizar.
-        updated: "2026-11-05",
+        updated: "2026-11-25",
       },
       {
         slug: "question-types",
         title: { es: "Tipos de pregunta", en: "Question types" },
         published: "2026-08-17",
-        updated: "2026-09-13",
+        updated: "2026-11-25",
       },
     ],
   },

@@ -1,86 +1,91 @@
 export const meta = {
   title: "Boletas y herencia",
   description:
-    "Las tres secciones del cuestionario, cómo se hereda por rama, y qué es la boleta efectiva de un nodo.",
+    "Las tres secciones del cuestionario, cómo se hereda por rama y qué es la boleta efectiva de un nodo.",
 };
 
-La **boleta** es el cuestionario. Tiene tres secciones y no son intercambiables:
-cada una existe por una razón distinta.
+La **boleta** es el cuestionario. Esta página explica sus tres secciones, cómo se
+hereda una boleta dentro del árbol y qué se puede cambiar en cada momento.
 
 ## Las tres secciones
 
-**Sección 1 — Satisfacción** y **Sección 2 — Clima** son las **secciones fijas**. Las
-preguntas no las escribís vos: vienen con el producto, curadas, y son idénticas para
-todas las empresas que miden con el mismo modelo teórico. Esa identidad no es
-comodidad — **es la comparabilidad**. Dos empresas que eligen el mismo modelo miden
-exactamente lo mismo, palabra por palabra.
+Las tres secciones no son intercambiables: cada una cumple una función distinta.
 
-**Sección 3** es tuya. Ahí van las preguntas propias, las que tienen sentido en tu
-organización y en ninguna otra. Es el lugar diseñado para lo particular, justamente
-para no tener que tocar las dos primeras.
+La **Sección 1 (Satisfacción)** y la **Sección 2 (Clima)** son las **secciones fijas**.
+Sus preguntas no las escribís vos. Vienen con Censuma, curadas, y son idénticas para
+todas las empresas que miden con el mismo modelo teórico. Que sean idénticas es lo que
+permite **comparar**: dos empresas que eligen el mismo modelo miden lo mismo, palabra
+por palabra.
+
+La **Sección 3** es tuya. Ahí van las preguntas propias, las que tienen sentido en tu
+organización y en ninguna otra. Existe para lo particular, de modo que no haga falta
+modificar las dos primeras.
 
 > **Por eso la Sección 3 es editable y las otras dos no.** Si cada empresa pudiera
-> reescribir las preguntas de sistema, no habría forma de afirmar que dos resultados
-> son comparables, y la Sección 3 pasaría a ser, de hecho, todo el instrumento.
+> reescribir las preguntas de las secciones fijas, no habría forma de afirmar que dos
+> resultados son comparables. Además, la Sección 3 pasaría a ser, en los hechos, todo
+> el instrumento.
 
-La excepción es deliberada y está a la vista: si tu organización escribe una **teoría
-propia** de Satisfacción, la Sección 1 de las boletas de esa teoría tiene sus preguntas.
-Mide con tu propio marco y a cambio solo se compara consigo misma. Ver
+Hay una excepción: si tu organización escribe una **teoría propia** de Satisfacción, la
+Sección 1 de las boletas de esa teoría lleva las preguntas de la teoría. En ese caso
+medís con tu propio marco y, a cambio, esa teoría solo se compara consigo misma. Ver
 [Modelos teóricos](/es/docs/models).
 
-Satisfacción y Clima se pueden **apagar** de a una, y entonces esa sección sale de
-todas las boletas. Ver [Satisfacción y Clima](/es/docs/indices).
+Satisfacción y Clima se pueden **apagar** por separado. Cuando apagás una, esa sección
+sale de todas las boletas. Ver [Satisfacción y Clima](/es/docs/indices).
 
 ## La herencia
 
 Una boleta **se asigna a un nodo, y la heredan todos sus descendientes**.
 
-Esa sola regla es lo que hace manejable una organización de doscientos nodos: le
-asignás la boleta a la raíz y ya la tiene la empresa entera. Si después una rama
-necesita algo distinto —una tienda con tres preguntas propias sobre su turno de
-noche—, le asignás la suya y **esa rama deja de heredar** de arriba.
+Esta regla hace manejable una organización de doscientos nodos: asignás la boleta a la
+raíz y ya la tiene la empresa entera. Si después una rama necesita algo distinto (por
+ejemplo, una tienda con tres preguntas propias sobre su turno de noche), le asignás su
+propia boleta y **esa rama deja de heredar** la de arriba.
 
 ### La boleta efectiva
 
-Es la respuesta a "¿qué cuestionario le toca en realidad a este nodo?": la asignada a
-él si tiene una, y si no, la del ancestro más cercano que tenga.
+La boleta efectiva es el cuestionario que realmente le corresponde a un nodo. Es la
+boleta asignada a ese nodo, si tiene una. Si no tiene, es la del ancestro más cercano
+que sí tenga una.
 
-Es el concepto que importa cuando algo no cuadra. Un nodo casi nunca tiene boleta
-propia; lo que tiene es una **efectiva**, que puede venir de tres niveles más arriba.
-Si una rama está midiendo preguntas que no esperabas, la pregunta correcta no es
-"¿qué boleta le asigné?" sino "¿de dónde la está heredando?".
+Este concepto sirve cuando algo no coincide con lo que esperabas. Un nodo casi nunca
+tiene boleta propia. Lo que tiene es una boleta **efectiva**, que puede venir de tres
+niveles más arriba. Si una rama está midiendo preguntas que no esperabas, la pregunta
+útil no es «¿qué boleta le asigné?» sino «¿de dónde la está heredando?».
 
 ## Las preguntas propias
 
-En la Sección 3 podés agregar preguntas de seis tipos, y también **bloques
-condicionales**: una pregunta que, según cómo se responda, abre otra, y esa otra.
+En la Sección 3 podés agregar preguntas de seis tipos. También podés agregar **bloques
+condicionales**: una pregunta que, según cómo se responda, abre otra pregunta, y esa
+puede abrir otra más.
 
-La anidación no tiene un límite de un nivel. Un bloque puede llegar a tres:
+La anidación no se limita a un nivel. Un bloque puede llegar a tres:
 `¿Estás conforme? → ¿Por qué no? → ¿Qué de eso te afecta más?`
 
-> **Borrar una pregunta con hijas se las lleva a todas, a cualquier profundidad.**
-> Antes de borrar, el producto cuenta los descendientes y te los dice — desde la
-> lista no se ven, porque las hijas se muestran como preguntas cualesquiera.
+> **Si borrás una pregunta que tiene hijas, se borran todas, a cualquier profundidad.**
+> Antes de borrar, Censuma cuenta las preguntas descendientes y te avisa. Desde la
+> lista no se distinguen, porque las hijas se muestran como cualquier otra pregunta.
 
-Ver [Tipos de pregunta](/es/docs/question-types) para el detalle de cada uno.
+Ver [Tipos de pregunta](/es/docs/question-types) para el detalle de cada tipo.
 
 ## Lo que no se puede cambiar, y cuándo
 
-**Mientras un estudio está recolectando, su boleta no se toca.** Ni las preguntas ni
-la asignación de la rama que está midiendo.
+**Mientras un estudio está recolectando, su boleta no se puede modificar.** Esto vale
+para las preguntas y para la asignación de la rama que se está midiendo.
 
-No es rigidez administrativa: si el cuestionario cambia a mitad de camino, la primera
-mitad de la gente contestó una cosa y la segunda otra, y los dos grupos se publican
-juntos como si fueran uno. El número que sale de ahí no significa nada.
+El motivo: si el cuestionario cambia a mitad del estudio, la primera mitad de la gente
+responde una cosa y la segunda mitad otra, y los dos grupos se publican juntos como si
+fueran uno. El número que resulta no sirve.
 
-Por lo mismo, si querés corregir una falta de ortografía en una pregunta, esperá a
-que el estudio cierre.
+Por la misma razón, si querés corregir una falta de ortografía en una pregunta, esperá
+a que el estudio cierre.
 
 ### Cambiar una pregunta puede cortar su serie
 
-Editar una pregunta **de manera que cambie lo que pregunta** hace que sus resultados
-anteriores dejen de ser comparables con los nuevos. La pregunta sigue viva y las
-respuestas viejas no se pierden, pero en las gráficas históricas la línea se parte en
-dos tramos que no se unen.
+Si editás una pregunta **de manera que cambie lo que pregunta**, sus resultados
+anteriores dejan de ser comparables con los nuevos. La pregunta sigue existiendo y las
+respuestas anteriores no se pierden. Pero en las gráficas históricas la línea se parte
+en dos tramos que no se unen.
 
 Ver [La serie histórica](/es/docs/history).

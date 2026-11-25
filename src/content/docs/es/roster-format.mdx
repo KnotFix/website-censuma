@@ -4,19 +4,23 @@ export const meta = {
     "Qué tiene que tener el archivo, qué campos son obligatorios, qué hace el asistente de importación y qué pasa con lo que el importador no reconoce.",
 };
 
+Esta página explica cómo importar la nómina desde un archivo de Excel: qué formato
+acepta el importador, qué campos lee, cómo ubica a cada persona en el árbol y qué hace
+el asistente de importación. Consultala antes de preparar el archivo, o cuando la
+importación marque un error.
+
 ## No hay una plantilla obligatoria
 
-Lo primero, porque ahorra trabajo: **no tenés que renombrar tus columnas**. El
-importador lee los encabezados que traiga tu archivo y **propone** un mapeo por
-nombre —«Cargo» → puesto, «Depto» → ubicación—; vos lo confirmás o lo corregís en
-pantalla.
+**No tenés que renombrar tus columnas.** El importador lee los encabezados que trae tu
+archivo y **propone** un mapeo por nombre. Por ejemplo, relaciona «Cargo» con el puesto
+y «Depto» con la ubicación. Vos confirmás o corregís ese mapeo en pantalla.
 
-Nada se importa por la heurística sola. La sugerencia es una sugerencia; el mapeo que
-manda es el que confirmaste.
+Nada se importa solo con esa propuesta: el mapeo que vale es el que vos confirmaste.
 
-Si tu archivo está lejos de eso —encabezados raros, la ubicación partida en varias
-columnas, gerencias escritas como títulos arriba de su gente—, está el **asistente de
-importación**, que se explica más abajo.
+Si tu archivo es muy distinto de lo que el importador espera, podés usar el **asistente
+de importación**, que se explica más abajo. Sirve, por ejemplo, cuando los encabezados
+son poco habituales, cuando la ubicación está repartida en varias columnas o cuando las
+gerencias están escritas como títulos arriba de su gente.
 
 ## El archivo
 
@@ -27,7 +31,8 @@ importación**, que se explica más abajo.
 | Encabezados | En la **fila 1**, o más abajo si arriba hay un título: se buscan en las primeras 10 filas |
 | Encabezados repetidos | **Rechazados.** Renombralos antes de subir |
 
-Un `.xlsx` de 5 MB son cientos de miles de filas: el límite no te va a molestar.
+Un `.xlsx` de 5 MB alcanza para cientos de miles de filas, así que en la práctica el
+límite no es un problema.
 
 ## Los campos
 
@@ -37,26 +42,27 @@ Un `.xlsx` de 5 MB son cientos de miles de filas: el límite no te va a molestar
 | **ubicación** (nodo) | **Sí** | Puede venir en una columna o repartida en varias |
 | **puesto** | **Sí** | |
 | apellido | No | |
-| correo | No | Hace falta si vas a invitar por correo, y es lo que reconoce a una persona que ya está en la nómina |
+| correo | No | Hace falta si vas a invitar por correo. También es el dato con el que se reconoce a una persona que ya está en la nómina |
 | teléfono | No | Hace falta si vas a invitar por WhatsApp. Ver «Teléfonos» abajo |
 | fecha de ingreso | No | |
-| estado | No | El nombre de uno de tus estados. Sin mapear, las altas entran al estado «Para los nuevos» y las actualizaciones conservan el suyo |
+| estado | No | El nombre de uno de tus estados. Si no mapeás la columna, las personas nuevas entran al estado «Para los nuevos» y las que ya estaban conservan el suyo |
 
-> **No hay columnas demográficas, y no es un olvido.** El sexo, la edad y la
-> antigüedad **no se importan de la nómina**: nacen de la propia boleta al responder.
-> Esa separación es lo que permite segmentar por demografía sin poder unir una
-> respuesta con una persona. Si tu Excel las trae, simplemente no se mapean.
+> **No hay columnas demográficas.** El sexo, la edad y la antigüedad **no se importan
+> de la nómina**: salen de la propia boleta, en el momento de responder. Gracias a esa
+> separación se puede segmentar por demografía sin que exista forma de unir una
+> respuesta con una persona. Si tu Excel trae esas columnas, no se mapean.
 
 ### Teléfonos
 
 Un número **sin `+` se toma como del país de tu organización**, que se elige en
-Configuración → General. Si alguien tiene un número de otro país, escribilo con `+` y su
-código (por ejemplo `+57 300 123 4567`): ese se respeta tal cual. El importador valida
-cada número con las reglas reales de su país, y uno que no es válido rechaza la fila con
-el motivo, igual que un correo mal escrito.
+Configuración → General. Si alguien tiene un número de otro país, escribilo con `+` y
+su código (por ejemplo `+57 300 123 4567`). Ese número se respeta tal cual.
 
-Si tu Excel no trae la columna, o la dejás sin mapear, una importación **no borra** los
-teléfonos que ya estaban cargados.
+El importador valida cada número con las reglas reales de su país. Si un número no es
+válido, la fila se rechaza y se indica el motivo, igual que con un correo mal escrito.
+
+Si tu Excel no trae la columna de teléfono, o la dejás sin mapear, la importación **no
+borra** los teléfonos que ya estaban cargados.
 
 ### Formatos de fecha aceptados
 
@@ -68,138 +74,158 @@ teléfonos que ya estaban cargados.
 
 ## La ubicación: una columna o varias
 
-Si tu archivo tiene la ubicación completa en una columna («Tienda Norte»), mapeás esa.
+Si tu archivo tiene la ubicación completa en una sola columna («Tienda Norte»), mapeás
+esa columna.
 
-Si la tiene **desdoblada** —País, Región, Tienda, Departamento en columnas
-separadas—, las elegís en orden, de la más general a la más específica. El importador
-las combina para identificar el nodo.
+Si la ubicación está **repartida en varias columnas** (País, Región, Tienda y
+Departamento, por ejemplo), las elegís en orden, de la más general a la más específica.
+El importador las combina para identificar el nodo.
 
 ### El emparejamiento contra el árbol
 
-Sin el asistente, los textos del Excel tienen que corresponderse con nodos que **ya
-existen**. «Región Norte» en tu planilla contra «Norte» en el árbol es un caso normal, y
-lo resolvés en la revisión: el importador te muestra los textos que no pudo ubicar y vos
-elegís el nodo. Si son muchos, la misma pantalla te ofrece pasar el archivo por el
-asistente o ir a Estructura a crear las ramas que faltan.
+Si no usás el asistente, los textos del Excel tienen que corresponder a nodos que **ya
+existen** en el árbol. Un caso normal es que tu planilla diga «Región Norte» y el árbol
+diga «Norte». Eso se resuelve en la revisión: el importador te muestra los textos que
+no pudo ubicar y vos elegís el nodo para cada uno. Si son muchos, la misma pantalla te
+ofrece dos opciones: pasar el archivo por el asistente o ir a Estructura a crear las
+ramas que faltan.
 
-**Nunca adivina en silencio.** Un texto sin resolver se reporta; no se asigna al más
-parecido. Las únicas ramas que se crean son las que el asistente propone y vos ves en el
-árbol antes de importar.
+**El importador nunca adivina en silencio.** Un texto sin resolver se reporta, y no se
+asigna al nodo más parecido. Las únicas ramas que se crean son las que propone el
+asistente, y las ves en el árbol antes de importar.
 
-> **Una persona solo puede vivir en un nodo HOJA** —uno sin hijos—. Si tu Excel manda
-> gente a un nodo intermedio, esas filas se rechazan. Es coherente con lo que el árbol
-> significa: una persona trabaja en un lugar concreto, no en una categoría.
+> **Una persona solo puede estar en un nodo hoja**, es decir, un nodo sin hijos. Si tu
+> Excel ubica gente en un nodo intermedio, esas filas se rechazan. La regla sigue el
+> sentido del árbol: una persona trabaja en un lugar concreto, no en una categoría.
 
 ## El asistente de importación
 
-En el paso «Columnas» está el botón **«Ordenar con el asistente»**. Lee tu archivo con
-inteligencia artificial y propone dos cosas: qué columna es cada dato, y en qué rama de tu
-estructura va cada ubicación del Excel, **incluidas las ramas que todavía no existen**.
-Entiende las gerencias escritas como un título arriba de su gente y las ubicaciones
-repartidas en varias columnas, y te marca en ámbar lo que no tiene claro.
+En el paso «Columnas» está el botón **«Ordenar con el asistente»**. El asistente lee tu
+archivo con inteligencia artificial y propone dos cosas:
 
-Lo que propone se ve como un árbol, con la misma forma que la pestaña Estructura: tu
-organización arriba, las ramas que se crearían marcadas como «Nueva» y cuántas personas
-van a cada una. Si algo no te convence lo corregís en «Corregir ubicaciones», escribiendo
-la ruta de la rama («Operaciones / Logística»). **Nada se crea ni se guarda hasta que
-apretás «Importar»**, y las ramas nuevas se crean junto con la nómina: si la importación
-falla, no queda ninguna.
+- qué columna corresponde a cada dato;
+- en qué rama de tu estructura va cada ubicación del Excel, **incluidas las ramas que
+  todavía no existen**.
+
+Entiende las gerencias escritas como un título arriba de su gente y las ubicaciones
+repartidas en varias columnas. Lo que no tiene claro te lo marca en ámbar.
+
+La propuesta se muestra como un árbol, con la misma forma que la pestaña Estructura: tu
+organización arriba, las ramas que se crearían marcadas como «Nueva» y la cantidad de
+personas que va a cada una. Si algo no te convence, lo corregís en
+«Corregir ubicaciones» escribiendo la ruta de la rama («Operaciones / Logística»).
+
+**Nada se crea ni se guarda hasta que apretás «Importar».** Las ramas nuevas se crean
+junto con la nómina, así que si la importación falla no queda ninguna.
 
 Tres cosas que conviene saber:
 
-- **Quién puede crear ramas.** Las propone para cualquiera que importe, pero solo el
-  titular y quien administra pueden crearlas. Para el resto, el asistente igual ordena
-  las columnas y las ubicaciones que ya existen.
-- **Qué se envía.** Al apretar el botón, el archivo completo se envía a **Anthropic**, la
-  empresa que hace Claude, el modelo que lo lee. No lo usa para entrenar sus modelos y lo
-  borra dentro de los 30 días. Nunca recibe las respuestas de las encuestas. Está en la
-  [Política de privacidad](/es/legal/privacy) y en el [Anexo de tratamiento de
-  datos](/es/legal/dpa).
-- **Cuánto tarda.** Hasta un minuto. Si no está disponible, la importación sigue igual con
-  el mapeo a mano.
+- **Quién puede crear ramas.** El asistente propone ramas nuevas a cualquiera que
+  importe, pero solo el titular y quien administra pueden crearlas. Para los demás, el
+  asistente igual ordena las columnas y las ubicaciones que ya existen.
+- **Qué se envía.** Al apretar el botón, el archivo completo se envía a **Anthropic**,
+  la empresa que hace Claude, el modelo que lo lee. Anthropic no lo usa para entrenar
+  sus modelos y lo borra dentro de los 30 días. Nunca recibe las respuestas de las
+  encuestas. Esto figura en la [Política de privacidad](/es/legal/privacy) y en el
+  [Anexo de tratamiento de datos](/es/legal/dpa).
+- **Cuánto tarda.** Hasta un minuto. Si el asistente no está disponible, la importación
+  sigue igual con el mapeo a mano.
 
 ### Si la gente ya estaba cargada
 
-Es el caso de quien importó primero sin estructura, con toda la nómina colgada de la
-organización, y después pasa el mismo archivo por el asistente para ordenarla en ramas.
-Funciona: la importación reconoce a cada persona por su correo y **la mueve** a su rama
-nueva, sin duplicarla ni borrar nada.
+Este caso se da cuando primero importaste sin estructura, con toda la nómina colgada de
+la organización, y después pasás el mismo archivo por el asistente para ordenarla en
+ramas. Funciona: la importación reconoce a cada persona por su correo y **la mueve** a
+su rama nueva, sin duplicarla ni borrar nada.
 
-La condición es que, al terminar, nadie quede en un nodo que pasó a tener ramas debajo. Si
-alguien que estaba ahí no viene en el archivo, o no tiene correo, la revisión te dice
-cuántas son y no se importa nada: las agregás al archivo, o primero las movés con
-«Subdividir» en Estructura.
+La condición es que, al terminar, nadie quede en un nodo que pasó a tener ramas debajo.
+Si alguien que estaba en ese nodo no viene en el archivo, o no tiene correo, la
+revisión te dice cuántas personas son y no se importa nada. Para resolverlo tenés dos
+opciones: agregarlas al archivo, o moverlas primero con «Subdividir» en Estructura.
 
 ## Los estados de la nómina
 
-Cada persona está en un **estado**, y los estados son tuyos: una cuenta nueva trae cinco
-(activo, vacaciones, incapacidad, inactivo y renunciado), pero los podés renombrar,
-retirar o agregar los que uses de verdad, como «Licencia sin goce». Se definen en
+Cada persona está en un **estado**, y los estados los definís vos. Una cuenta nueva
+trae cinco: activo, vacaciones, incapacidad, inactivo y renunciado. Podés renombrarlos,
+retirarlos o agregar los que realmente uses, como «Licencia sin goce». Se definen en
 Configuración → Nómina → Estados.
 
-Cada estado tiene una casilla que decide todo lo demás: **«Puede recibir encuestas»**.
-Quien está en un estado con la casilla marcada entra en la muestra de los estudios y
-cuenta contra el tope de personas de tu plan; quien está en uno sin marcar queda fuera
-de las dos cosas. Es un solo criterio a propósito: lo que no se cobra, no se encuesta.
-Un estado nuevo nace **sin** la casilla, así que nadie recibe una encuesta hasta que lo
-decidas.
+Cada estado tiene una casilla de la que depende todo lo demás:
+**«Puede recibir encuestas»**.
 
-Dos estados llevan además un papel:
+- Quien está en un estado con la casilla marcada entra en la muestra de los estudios y
+  cuenta para el tope de personas de tu plan.
+- Quien está en un estado sin la casilla marcada queda fuera de las dos cosas.
 
-- **«Para los nuevos»** es al que entra una persona cargada sin estado, y el que usa la
-  importación cuando la columna no se mapea.
-- **«Para quien se va»** es al que pasa quien no viene en el archivo cuando importás con
-  «Desactivar a quienes no vienen en el archivo». No puede tener la casilla marcada: si
-  la tuviera, desactivar no sacaría a nadie de nada.
+Es el mismo criterio para las dos cosas: lo que no se cobra, no se encuesta. Un estado
+nuevo se crea **sin** la casilla marcada, así que nadie recibe una encuesta hasta que
+vos lo decidas.
+
+Dos estados cumplen además un papel:
+
+- **«Para los nuevos»** es el estado al que entra una persona cargada sin estado.
+  También es el que usa la importación cuando la columna de estado no se mapea.
+- **«Para quien se va»** es el estado al que pasa quien no viene en el archivo cuando
+  importás con «Desactivar a quienes no vienen en el archivo». Este estado no puede
+  tener marcada la casilla «Puede recibir encuestas»: si la tuviera, desactivar a
+  alguien no lo sacaría de la muestra ni del tope.
 
 En el Excel, la columna **estado** tiene que traer el nombre de uno de tus estados. Un
-valor que no coincide se reporta en la previsualización como fila con error; no se crea
-un estado nuevo ni se elige el más parecido.
+valor que no coincide se reporta en la revisión como fila con error. No se crea un
+estado nuevo ni se elige el más parecido.
 
-Cambiar la casilla de un estado no reinterpreta un estudio que ya generó su muestra:
-rige para los que se armen de ahí en adelante. Hay un segundo criterio para entrar en la
-muestra, la **antigüedad mínima**, que vive en Configuración → General; ver
-[Tu primer estudio](/es/docs/first-study).
+Cambiar la casilla de un estado no modifica un estudio que ya generó su muestra: el
+cambio rige para los estudios que se creen de ahí en adelante.
+
+Para entrar en la muestra hay un segundo criterio, la **antigüedad mínima**, que se
+configura en Configuración → General. Ver [Tu primer estudio](/es/docs/first-study).
 
 ## Quien no viene en el archivo
 
-Una importación siempre **crea** a las personas nuevas y **actualiza** a las que ya están
-en la nómina, reconociéndolas por el correo. A quien no viene en el archivo no lo toca.
+Una importación siempre **crea** a las personas nuevas y **actualiza** a las que ya
+están en la nómina, a las que reconoce por el correo. A quien no viene en el archivo no
+lo toca.
 
-Si querés que la nómina quede igual al archivo, marcás **«Desactivar a quienes no vienen
-en el archivo»** en el último paso. Quien no aparezca **pasa al estado «Para quien se va»,
-nunca se borra**: la participación de estudios pasados tiene referencias a esas personas,
-y borrarlas rompería el histórico. Para eso hace falta el correo en cada fila, y antes de
-importar la pantalla te dice a cuántas personas va a desactivar.
+Si querés que la nómina quede igual al archivo, marcá **«Desactivar a quienes no vienen
+en el archivo»** en el último paso. Quien no aparezca en el archivo **pasa al estado
+«Para quien se va» y nunca se borra**. El motivo es que la participación de estudios
+pasados hace referencia a esas personas, y borrarlas rompería el histórico.
+
+Para usar esta opción hace falta el correo en cada fila. Antes de importar, la pantalla
+te dice a cuántas personas va a desactivar.
 
 ## Los cuatro pasos
 
-**1. Archivo** — Arrastrás o elegís el `.xlsx`. Se leen los encabezados y se pasa solo al
-paso siguiente.
+**1. Archivo.** Arrastrás o elegís el `.xlsx`. Se leen los encabezados y el importador
+pasa solo al paso siguiente.
 
-**2. Columnas** — El mapeo propuesto, para confirmar o corregir. Acá está el asistente y,
-si lo usaste, el árbol que quedaría.
+**2. Columnas.** Ves el mapeo propuesto, para confirmarlo o corregirlo. En este paso
+está el asistente y, si lo usaste, el árbol que quedaría.
 
-**3. Revisión** — Valida **todo** sin escribir nada: filas válidas, filas con error y su
-motivo, ubicaciones sin emparejar, puestos nuevos y el tope de tu plan. Este es el punto
-donde todavía se cancela.
+**3. Revisión.** Se valida **todo** sin escribir nada: filas válidas, filas con error y
+su motivo, ubicaciones sin emparejar, puestos nuevos y el tope de tu plan. En este paso
+todavía se puede cancelar.
 
-**4. Confirmar** — Cuántas personas son nuevas, cuántas se actualizan y cuántas ramas se
-crean, y la casilla para desactivar a quien no viene. Al apretar «Importar» se escribe, y
-es **todo o nada**: si una sola fila es inválida, no se persiste ninguna.
+**4. Confirmar.** Ves cuántas personas son nuevas, cuántas se actualizan y cuántas
+ramas se crean, y tenés la casilla para desactivar a quien no viene. Al apretar
+«Importar» se guardan los datos, y es **todo o nada**: si una sola fila es inválida, no
+se guarda ninguna.
 
-> **Que sea transaccional es lo que hace segura la revisión.** No podés quedar con media
-> nómina cargada y la otra media no; o entró el archivo entero, o no entró nada y podés
-> corregirlo y reintentar.
+> **Como la importación es todo o nada, la revisión es segura.** No podés quedar con
+> media nómina cargada y la otra media sin cargar. O entró el archivo entero, o no
+> entró nada y podés corregirlo y reintentar.
 
 ## Con un estudio en curso
 
-Mientras un estudio está recolectando, **la importación no cambia de rama a nadie** que
-esté en una rama con respuestas de ese estudio, ni lo manda a una que las tenga. Las
-respuestas ya dadas conservan su rama y las siguientes caerían en la nueva, así que la
-rama quedaría partida en dos dentro del mismo estudio. Dar de alta a gente nueva,
-actualizar datos sin cambiar de rama y desactivar sí se puede. Si el archivo mueve a
-alguien, la revisión te lo dice: finalizás el estudio y después importás.
+Mientras un estudio está recolectando respuestas, **la importación no cambia de rama a
+nadie** que esté en una rama con respuestas de ese estudio. Tampoco manda a nadie a una
+rama que las tenga. El motivo: las respuestas ya dadas conservan su rama y las
+siguientes caerían en la nueva, así que la rama quedaría partida en dos dentro del
+mismo estudio.
+
+Sí se puede dar de alta a gente nueva, actualizar datos sin cambiar de rama y
+desactivar. Si el archivo mueve a alguien, la revisión te lo avisa. En ese caso,
+finalizá el estudio y después importá.
 
 ## Errores frecuentes
 
@@ -209,14 +235,16 @@ alguien, la revisión te lo dice: finalizás el estudio y después importás.
 | «El archivo está vacío» | Falta la fila de encabezados, o está en blanco |
 | Ubicaciones sin emparejar | El nodo no existe en el árbol todavía, o se escribe distinto. Elegí el nodo, usá el asistente o creá la rama en Estructura |
 | Filas rechazadas por el nodo | Apuntan a un nodo con hijos. Tienen que ir a una hoja |
-| Correos inválidos | No tienen forma de correo. Si no vas a usar el correo, dejá la columna sin mapear |
+| Correos inválidos | No tienen formato de correo. Si no vas a usar el correo, dejá la columna sin mapear |
 | Teléfonos inválidos | No son un número válido para su país. Revisá que los de otro país lleven `+` y su código |
 | «No se pueden crear ramas dentro de…» | En ese nodo hay personas que no vienen en el archivo, y quedarían fuera de una rama final. Agregalas al archivo o subdividí la rama en Estructura |
 | «Este archivo cambia de rama a…» | Hay un estudio en curso con respuestas en esas ramas. Finalizalo antes de importar |
 
 ## Antes de importar
 
-Lo más simple es armar el árbol primero: el importador empareja contra nodos existentes, y
-subir la nómina sin estructura convierte cada fila en una ubicación sin resolver. Ver
-[El árbol organizacional](/es/docs/org-tree). Si preferís partir del Excel, el asistente
-propone las ramas que faltan y las crea al importar.
+Lo más simple es armar el árbol primero. El importador empareja las ubicaciones con
+nodos existentes, así que si subís la nómina sin estructura, cada fila queda como una
+ubicación sin resolver. Ver [El árbol organizacional](/es/docs/org-tree).
+
+Si preferís partir del Excel, el asistente propone las ramas que faltan y las crea al
+importar.

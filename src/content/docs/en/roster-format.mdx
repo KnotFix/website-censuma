@@ -4,18 +4,24 @@ export const meta = {
     "What the file needs, which fields are required, what the import assistant does, and what happens to what the importer does not recognize.",
 };
 
+This page explains how to import the roster from an Excel file: which format the
+importer accepts, which fields it reads, how it places each person in the tree and what
+the import assistant does. Read it before you prepare the file, or when the import
+reports an error.
+
 ## There is no mandatory template
 
-First, because it saves work: **you do not have to rename your columns**. The importer
-reads whatever headers your file has and **proposes** a mapping by name —«Cargo» →
-position, «Depto» → location— and you confirm or correct it on screen.
+**You do not have to rename your columns.** The importer reads the headers your file
+has and **proposes** a mapping by name. For example, it maps «Cargo» to the position
+and «Depto» to the location. You confirm or correct that mapping on screen.
 
-Nothing is imported on the heuristic alone. The suggestion is a suggestion; the mapping
-that counts is the one you confirmed.
+Nothing is imported on that proposal alone: the mapping that counts is the one you
+confirmed.
 
-If your file is far from that —unusual headers, the location split across several
-columns, departments written as titles above their people— there is the **import
-assistant**, explained below.
+If your file is very different from what the importer expects, you can use the **import
+assistant**, explained below. It helps, for example, when the headers are unusual, when
+the location is split across several columns, or when departments are written as titles
+above their people.
 
 ## The file
 
@@ -26,37 +32,38 @@ assistant**, explained below.
 | Headers | In **row 1**, or further down if there is a title above them: they are looked for in the first 10 rows |
 | Duplicate headers | **Rejected.** Rename them before uploading |
 
-A 5 MB `.xlsx` is hundreds of thousands of rows: the limit will not bother you.
+A 5 MB `.xlsx` holds hundreds of thousands of rows, so in practice the limit is not a
+problem.
 
 ## The fields
 
 | Field | Required? | Notes |
 |---|---|---|
 | **name** | **Yes** | |
-| **location** (node) | **Yes** | Can arrive in one column or spread across several |
+| **location** (node) | **Yes** | Can come in one column or spread across several |
 | **position** | **Yes** | |
 | surname | No | |
-| email | No | Needed if you will invite by email, and it is what recognizes a person already on the roster |
+| email | No | Needed if you will invite by email. It is also the piece of data used to recognize a person already on the roster |
 | phone | No | Needed if you will invite by WhatsApp. See «Phone numbers» below |
 | hire date | No | |
-| status | No | The name of one of your statuses. Unmapped, new rows go into the «For new people» status and existing ones keep theirs |
+| status | No | The name of one of your statuses. If you leave the column unmapped, new people go into the «For new people» status and existing ones keep theirs |
 
-> **There are no demographic columns, and that is not an oversight.** Sex, age and
-> tenure **are not imported from the roster**: they originate in the questionnaire
-> itself, at response time. That separation is what makes it possible to segment by
-> demographics without ever being able to link a response to a person. If your
-> spreadsheet has them, they simply do not get mapped.
+> **There are no demographic columns.** Sex, age and tenure **are not imported from the
+> roster**: they come from the questionnaire itself, at response time. That separation
+> makes it possible to segment by demographics with no way to link a response to a
+> person. If your spreadsheet has those columns, they are not mapped.
 
 ### Phone numbers
 
 A number **without `+` is taken as being from your organization's country**, which you
 choose in Settings → General. If someone has a number from another country, write it
-with `+` and its code (for example `+57 300 123 4567`): that one is kept as is. The
-importer checks every number against its country's real rules, and an invalid one
-rejects the row with the reason, just like a mistyped email.
+with `+` and its code (for example `+57 300 123 4567`). That number is kept as is.
 
-If your spreadsheet does not have the column, or you leave it unmapped, an import **does
-not erase** the phone numbers already loaded.
+The importer checks every number against its country's real rules. If a number is not
+valid, the row is rejected and the reason is shown, just like with a mistyped email.
+
+If your spreadsheet does not have the phone column, or you leave it unmapped, the
+import **does not erase** the phone numbers already loaded.
 
 ### Accepted date formats
 
@@ -68,136 +75,156 @@ not erase** the phone numbers already loaded.
 
 ## Location: one column or several
 
-If your file has the full location in one column («North Store»), map that one.
+If your file has the full location in a single column («North Store»), map that column.
 
-If it is **split** —Country, Region, Store, Department in separate columns— you pick them
-in order, from the most general to the most specific. The importer combines them to
-identify the node.
+If the location is **split across several columns** (Country, Region, Store and
+Department, for example), you pick them in order, from the most general to the most
+specific. The importer combines them to identify the node.
 
 ### Matching against the tree
 
-Without the assistant, the text in your spreadsheet has to correspond to nodes that
-**already exist**. «North Region» in your file against «North» in the tree is a normal
-case, and you resolve it in the review: the importer shows you the values it could not
-place and you pick the node. If there are many, the same screen offers to run the file
-through the assistant or to go to Structure and create the missing branches.
+If you do not use the assistant, the text in your spreadsheet has to correspond to
+nodes that **already exist** in the tree. A normal case is that your file says
+«North Region» and the tree says «North». You resolve that in the review: the importer
+shows you the values it could not place and you pick the node for each one. If there
+are many, the same screen offers two options: run the file through the assistant, or go
+to Structure and create the missing branches.
 
-**It never guesses silently.** An unresolved value is reported; nothing is assigned to the
-closest match. The only branches that get created are the ones the assistant proposes and
-you see in the tree before importing.
+**The importer never guesses silently.** An unresolved value is reported, and it is not
+assigned to the closest match. The only branches that get created are the ones the
+assistant proposes, and you see them in the tree before importing.
 
-> **A person can only live in a LEAF node** —one with no children. If your spreadsheet
-> sends people to an intermediate node, those rows are rejected. It is consistent with
-> what the tree means: a person works in a concrete place, not in a category.
+> **A person can only be in a leaf node**, that is, a node with no children. If your
+> spreadsheet places people in an intermediate node, those rows are rejected. The rule
+> follows what the tree means: a person works in a concrete place, not in a category.
 
 ## The import assistant
 
-In the «Columns» step there is the **«Sort with the assistant»** button. It reads your
-file with artificial intelligence and proposes two things: which column holds each piece
-of data, and which branch of your structure each location in the spreadsheet belongs to,
-**including branches that do not exist yet**. It understands departments written as a
-title above their people and locations split across several columns, and it flags in
-amber what it is not sure about.
+In the «Columns» step there is the **«Sort with the assistant»** button. The assistant
+reads your file with artificial intelligence and proposes two things:
 
-Its proposal is shown as a tree, shaped like the Structure tab: your organization at the
-top, the branches that would be created marked «New», and how many people go to each. If
-something looks wrong you fix it under «Fix locations», by typing the branch path
-(«Operations / Logistics»). **Nothing is created or saved until you click «Import»**, and
-the new branches are created together with the roster: if the import fails, none remain.
+- which column holds each piece of data;
+- which branch of your structure each location in the spreadsheet belongs to,
+  **including branches that do not exist yet**.
+
+It understands departments written as a title above their people and locations split
+across several columns. It flags in amber whatever it is not sure about.
+
+The proposal is shown as a tree, shaped like the Structure tab: your organization at
+the top, the branches that would be created marked «New», and how many people go to
+each one. If something looks wrong, you fix it under «Fix locations» by typing the
+branch path («Operations / Logistics»).
+
+**Nothing is created or saved until you click «Import».** The new branches are created
+together with the roster, so if the import fails, none remain.
 
 Three things worth knowing:
 
-- **Who can create branches.** It proposes them for anyone importing, but only the owner
-  and admins can create them. For everyone else the assistant still organizes the columns
-  and the locations that already exist.
-- **What is sent.** When you click the button, the whole file is sent to **Anthropic**, the
-  company that makes Claude, the model that reads it. It does not use it to train its
-  models and deletes it within 30 days. It never receives survey answers. This is in the
-  [Privacy policy](/en/legal/privacy) and the [Data processing addendum](/en/legal/dpa).
-- **How long it takes.** Up to a minute. If it is unavailable, the import carries on with
-  the manual mapping.
+- **Who can create branches.** The assistant proposes new branches to anyone who
+  imports, but only the owner and admins can create them. For everyone else, the
+  assistant still organizes the columns and the locations that already exist.
+- **What is sent.** When you click the button, the whole file is sent to **Anthropic**,
+  the company that makes Claude, the model that reads it. Anthropic does not use it to
+  train its models and deletes it within 30 days. It never receives survey answers.
+  This is stated in the [Privacy policy](/en/legal/privacy) and the
+  [Data processing addendum](/en/legal/dpa).
+- **How long it takes.** Up to a minute. If the assistant is unavailable, the import
+  carries on with the manual mapping.
 
 ### If people were already loaded
 
-This is the case of someone who first imported without a structure, with the whole roster
-hanging from the organization, and then runs the same file through the assistant to
-organize it into branches. It works: the import recognizes each person by their email and
-**moves** them to their new branch, without duplicating or deleting anything.
+This case comes up when you first imported without a structure, with the whole roster
+hanging from the organization, and you then run the same file through the assistant to
+organize it into branches. It works: the import recognizes each person by their email
+and **moves** them to their new branch, without duplicating or deleting anything.
 
 The condition is that, at the end, nobody remains in a node that now has branches under
-it. If someone who was there is not in the file, or has no email, the review tells you how
-many and nothing is imported: you add them to the file, or first move them with
-«Subdivide» in Structure.
+it. If someone who was in that node is not in the file, or has no email, the review
+tells you how many people there are and nothing is imported. You have two ways to
+resolve it: add them to the file, or first move them with «Subdivide» in Structure.
 
 ## Roster statuses
 
-Every person is in a **status**, and the statuses are yours: a new account comes with
-five (active, holiday, sick leave, inactive and resigned), but you can rename them,
-retire them or add the ones you actually use, like «Unpaid leave». They are defined
-under Configuration → Payroll → Statuses.
+Every person is in a **status**, and you define the statuses. A new account comes with
+five: active, holiday, sick leave, inactive and resigned. You can rename them, retire
+them or add the ones you actually use, like «Unpaid leave». They are defined under
+Settings → Payroll → Statuses.
 
-Each status has one checkbox that decides everything else: **«Can receive surveys»**.
-Anyone in a status with it checked goes into the sample of your studies and counts
-toward your plan's people cap; anyone in a status without it stays out of both. It is a
-single criterion on purpose: what is not billed is not surveyed. A new status is born
-**without** the checkbox, so nobody receives a survey until you decide it.
+Each status has one checkbox that everything else depends on:
+**«Can receive surveys»**.
 
-Two statuses also carry a role:
+- Anyone in a status with the checkbox ticked goes into the sample of your studies and
+  counts toward your plan's people cap.
+- Anyone in a status without the checkbox ticked stays out of both.
 
-- **«For new people»** is where a person added without a status lands, and the one the
-  import uses when the column is not mapped.
-- **«For people who leave»** is where anyone missing from the file goes when you import
-  with «Deactivate people who are not in the file». It cannot have the checkbox checked:
-  if it did, deactivating would remove nobody from anything.
+It is the same criterion for both things: what is not billed is not surveyed. A new
+status is created **without** the checkbox ticked, so nobody receives a survey until
+you decide it.
 
-In the spreadsheet, the **status** column must carry the name of one of your statuses. A
-value that does not match is reported in the preview as a row with an error; no status
-is created and no closest match is picked.
+Two statuses also have a role:
 
-Changing a status's checkbox does not reinterpret a study that already generated its
-sample: it applies to the ones you set up from then on. There is a second criterion for
-entering the sample, the **minimum tenure**, which lives under Configuration → General;
-see [The four steps before your first study](/en/docs/first-study).
+- **«For new people»** is the status a person added without a status goes into. It is
+  also the one the import uses when the status column is not mapped.
+- **«For people who leave»** is the status anyone missing from the file moves to when
+  you import with «Deactivate people who are not in the file». This status cannot have
+  the «Can receive surveys» checkbox ticked: if it did, deactivating someone would not
+  take them out of the sample or the cap.
+
+In the spreadsheet, the **status** column must carry the name of one of your statuses.
+A value that does not match is reported in the review as a row with an error. No new
+status is created and no closest match is picked.
+
+Changing a status's checkbox does not modify a study that already generated its sample:
+the change applies to the studies you create from then on.
+
+There is a second criterion for entering the sample, the **minimum tenure**, which is
+configured under Settings → General. See
+[The four steps before your first study](/en/docs/first-study).
 
 ## People who are not in the file
 
 An import always **creates** the new people and **updates** the ones already on the
-roster, recognizing them by email. Anyone not in the file is left alone.
+roster, which it recognizes by email. Anyone not in the file is left untouched.
 
-If you want the roster to match the file, you check **«Deactivate people who are not in
-the file»** in the last step. Anyone absent **moves to the «For people who leave» status,
-never deleted**: participation in past studies references those people, and deleting them
-would break the history. This needs an email on every row, and before importing the
-screen tells you how many people it will deactivate.
+If you want the roster to match the file, tick **«Deactivate people who are not in the
+file»** in the last step. Anyone who is not in the file **moves to the «For people who
+leave» status and is never deleted**. The reason is that participation in past studies
+references those people, and deleting them would break the history.
+
+This option needs an email on every row. Before importing, the screen tells you how
+many people it will deactivate.
 
 ## The four steps
 
-**1. File** — You drag or choose the `.xlsx`. The headers are read and it moves on to the
-next step by itself.
+**1. File.** You drag or choose the `.xlsx`. The headers are read and the importer
+moves on to the next step by itself.
 
-**2. Columns** — The proposed mapping, to confirm or correct. The assistant lives here
-and, if you used it, so does the resulting tree.
+**2. Columns.** You see the proposed mapping, to confirm or correct it. The assistant
+is in this step and, if you used it, so is the resulting tree.
 
-**3. Review** — Validates **everything** without writing: valid rows, failing rows and
-why, unmatched locations, new positions and your plan's cap. This is the point where you
-can still cancel.
+**3. Review.** **Everything** is validated without writing anything: valid rows, rows
+with errors and the reason, unmatched locations, new positions and your plan's cap. At
+this step you can still cancel.
 
-**4. Confirm** — How many people are new, how many are updated and how many branches are
-created, plus the checkbox to deactivate whoever is missing. Clicking «Import» writes,
-and it is **all or nothing**: if a single row is invalid, none are persisted.
+**4. Confirm.** You see how many people are new, how many are updated and how many
+branches are created, and you have the checkbox to deactivate whoever is missing.
+Clicking «Import» saves the data, and it is **all or nothing**: if a single row is
+invalid, none are saved.
 
-> **Being transactional is what makes the review safe.** You cannot end up with half a
-> roster loaded and half not; either the whole file went in, or nothing did and you can
-> fix it and retry.
+> **Because the import is all or nothing, the review is safe.** You cannot end up with
+> half a roster loaded and the other half not. Either the whole file went in, or
+> nothing did and you can fix it and retry.
 
 ## With a study in progress
 
-While a study is collecting answers, **the import does not move anyone** out of a branch
-that has answers from that study, nor into one that has them. Answers already given keep
-their branch and later ones would land in the new one, so the branch would be split in
-two within the same study. Adding new people, updating data without changing branch and
-deactivating are all allowed. If the file moves someone, the review tells you: you finish
-the study and import afterwards.
+While a study is collecting answers, **the import does not move anyone** out of a
+branch that has answers from that study. It does not move anyone into such a branch
+either. The reason: answers already given keep their branch and later ones would land
+in the new one, so the branch would be split in two within the same study.
+
+You can still add new people, update data without changing branch, and deactivate. If
+the file moves someone, the review tells you. In that case, finalize the study and
+import afterwards.
 
 ## Common errors
 
@@ -207,14 +234,16 @@ the study and import afterwards.
 | «The file is empty» | The header row is missing or blank |
 | Unmatched locations | The node does not exist in the tree yet, or is spelled differently. Pick the node, use the assistant or create the branch in Structure |
 | Rows rejected on the node | They point at a node with children. They have to go to a leaf |
-| Invalid emails | Not email-shaped. If you will not use email, leave the column unmapped |
+| Invalid emails | Not in email format. If you will not use email, leave the column unmapped |
 | Invalid phone numbers | Not a valid number for their country. Check that numbers from another country carry `+` and their code |
 | «Branches can't be created inside…» | That node has people who are not in the file, and they would be left outside a final branch. Add them to the file or subdivide the branch in Structure |
-| «This file moves … to another branch» | A study in progress has answers in those branches. Finish it before importing |
+| «This file moves … to another branch» | A study in progress has answers in those branches. Finalize it before importing |
 
 ## Before importing
 
-The simplest path is to build the tree first: the importer matches against existing nodes,
-and uploading the roster without a structure turns every row into an unresolved location.
-See [The org tree](/en/docs/org-tree). If you would rather start from the spreadsheet, the
-assistant proposes the missing branches and creates them when you import.
+The simplest path is to build the tree first. The importer matches locations against
+existing nodes, so if you upload the roster without a structure, every row becomes an
+unresolved location. See [The org tree](/en/docs/org-tree).
+
+If you would rather start from the spreadsheet, the assistant proposes the missing
+branches and creates them when you import.

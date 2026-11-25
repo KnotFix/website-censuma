@@ -1,66 +1,68 @@
 export const meta = {
   title: "A study's states",
   description:
-    "Draft, in progress and finished: what can change in each, and why the product sometimes will not let you edit.",
+    "Draft, in progress and finished: what you can change in each state, and why Censuma sometimes will not let you edit.",
 };
 
-A study goes through **three states**, and each one allows something different. Almost
-every time the product will not let you touch something, the answer is here.
+A study goes through **three states**: draft, in progress and finished. Each one allows
+different things. If Censuma will not let you change something in a study, the
+explanation is almost always on this page.
 
 ## Draft
 
-Every study is born here, and in this state **everything can change**: the name, the
-dates, the scope, the model. The wizard resumes where you left it, and a draft can be
-re-edited in full through all four steps, not just its name.
+Every study starts as a draft. In this state **everything can change**: the name, the
+dates, the scope and the model. The wizard resumes where you left it. A draft can also
+be edited again in full, through all four steps, and not only its name.
 
-A draft asks nobody anything. It does not exist for employees.
+A draft asks nobody anything. For employees it does not exist.
 
 ## Launching
 
-The transition from draft to in progress. Two things are required: the **sample must
-already be generated**, and your plan must allow it (see
+Launching moves the study from draft to in progress. Two things are required to launch:
+the **sample must already be generated**, and your plan must allow it (see
 [Account and plan](/en/docs/account-and-plan)).
 
 **On launch, three things freeze until the study closes:**
 
-- **The scope.** Which node is measured and, with it, everything below.
+- **The scope.** Which node is measured, along with everything below it.
 - **The instrument.** Each branch's questionnaire and its questions. You also cannot
   reassign the questionnaire of a branch this study is measuring.
-- **The confidentiality threshold.** The one in force is locked in. Changing it later
-  does not touch this study.
+- **The confidentiality threshold.** The one in force is locked in. If you change it
+  later, this study does not change.
 
 At that same moment the period's **targets are set**. See
 [Improvement targets](/en/docs/targets).
 
-> **The freeze is not administrative rigidity: it is what makes the result mean
-> something.** If the questionnaire changes halfway, the first half of your people
-> answered one thing and the second half another, and both groups get published
-> together as if they were one.
+> **The freeze is what makes the result possible to interpret.** If the questionnaire
+> changed halfway through collection, the first half of your people would have answered
+> one thing and the second half another, and both groups would be published together
+> as if they were one.
 >
-> Practical corollary: **change anything you want to change while it is a draft.** After
-> launch, the only way out is waiting for it to close.
+> In practice: **change anything you want to change while the study is a draft.** After
+> launch, all you can do is wait for the study to close.
 
 ## In progress
 
-The study is collecting. Here is the part that surprises people most:
+The study is collecting responses. This state has a rule that often surprises people:
 
-> **A study in progress shows NO results. Only progress.**
+> **A study in progress shows no results. It only shows progress.**
 
-They are not hidden by the threshold: they are not computed. Results are produced on
-finalization, and until then what exists is participation.
+The results are not hidden by the threshold: they have not been computed yet. They are
+computed when the study is finalized. Until then, the only data available is
+participation.
 
-And that is deliberate. Looking at partial results of a climate survey invites
-conclusions about whoever answered first, and those are never a sample of anyone —
-they are the most motivated, or whoever was at the tablet at nine in the morning.
+There is a reason for this. Partial results of a climate survey invite conclusions
+about whoever answered first, and that group represents nobody: they are the most
+motivated people, or whoever was at the tablet at nine in the morning.
 
 ### What you do see
 
-**Collection progress**: how many people have responded, broken down by node, plus the
-pace and an estimate of when it closes.
+You see **collection progress**: how many people have responded, broken down by node,
+plus the pace and an estimate of when it closes.
 
 Progress is **not subject to the confidentiality threshold**. The threshold protects
-survey results, not progress: knowing that three out of four people in a store responded
-says nothing about what they answered.
+survey results, not progress. Knowing that three out of four people in a store
+responded says nothing about what they answered.
 
 ### Each person's state
 
@@ -72,19 +74,19 @@ says nothing about what they answered.
 | **Completed** | Has responded |
 | **Unavailable** | Left the company or was substituted |
 
-> **«Unavailable» is what keeps collection from staying open forever.** Someone who has
-> left will never respond; if they kept counting as pending, the study would never
-> reach the end. Marking them removes them from the expected without inventing an
-> answer they never gave.
+> **«Unavailable» keeps collection from staying open forever.** Someone who has left
+> the company will never respond. If they kept counting as pending, the study would
+> never reach the end. Marking them as unavailable removes them from the expected
+> responses, without inventing an answer they never gave.
 
 ## Finished
 
-On finalization, results are **computed and stored**. From then on you have both indices
-per branch, the breakdown by category, segments, and —from the second study onward— the
-historical series.
+When the study is finalized, the results are **computed and stored**. From then on you
+have both indices per branch, the breakdown by category and the segments. From the
+second study onward you also have the historical series.
 
-Results are **persisted**, not recomputed every time you open the screen. That is what
-makes a result published last year still say the same thing today, even if you have
+Results stay **stored**: they are not recomputed every time you open the screen. That
+is why a result published last year still says the same thing today, even if you have
 since reorganized the tree or moved people between nodes.
 
 ## Summary
@@ -93,14 +95,17 @@ since reorganized the tree or moved people between nodes.
 |---|---|---|---|
 | Edit scope and model | Yes | No | No |
 | Edit that branch's questionnaire | Yes | No | No |
-| See participation progress | — | Yes | Yes |
+| See participation progress | Not applicable | Yes | Yes |
 | See results | No | **No** | Yes |
 | Counts toward history | No | No | Yes |
 
 ## If the product will not let you do something
 
-Before hunting for a permission, check the state. The two usual causes are that the
-study has already launched, or that your role does not write to that resource — and they
-are easy to tell apart: if it is the state, the button is there but fails or warns; if it
-is the role, **the button does not exist**. See
-[Roles and permissions](/en/docs/roles).
+Before you look for a permission, check the study's state. The two most common causes
+are that the study has already launched, or that your role cannot modify that resource.
+They are easy to tell apart:
+
+- If the cause is the state, the button is there, but it fails or shows a warning.
+- If the cause is the role, **the button does not exist**.
+
+See [Roles and permissions](/en/docs/roles).

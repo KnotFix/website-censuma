@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { describe, expect, it } from "vitest";
@@ -156,6 +157,30 @@ describe("documentacion", () => {
         true,
       );
     }
+  });
+});
+
+describe("redaccion", () => {
+  it("ninguna doc ni entrada del changelog tiene raya larga", () => {
+    // Decision del usuario, 2026-11-25: la raya larga se lee como texto
+    // generado y se saco de las 42 paginas y del changelog. La regla esta en
+    // `docs/documentation.md` («Como se escribe una pagina»). Vuelve sola con
+    // cada pagina nueva si nada la frena, y una raya publicada no rompe nada:
+    // por eso se vigila aca. Los legales quedan afuera, tienen version propia.
+    const con_raya = [];
+    for (const carpeta of ["docs", "changelog"]) {
+      for (const locale of LOCALES) {
+        const dir = path.join(CONTENT, carpeta, locale);
+        for (const file of readdirSync(dir)) {
+          if (!file.endsWith(".mdx")) continue;
+          const texto = readFileSync(path.join(dir, file), "utf8");
+          if (/[–—]/.test(texto)) {
+            con_raya.push(`${carpeta}/${locale}/${file}`);
+          }
+        }
+      }
+    }
+    expect(con_raya).toEqual([]);
   });
 });
 

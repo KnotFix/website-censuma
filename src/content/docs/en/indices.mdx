@@ -1,15 +1,16 @@
 export const meta = {
   title: "Satisfaction and Climate",
   description:
-    "The two indices a study produces, what each one measures, why the product will not let you put them on the same chart, and how to measure just one.",
+    "The two indices a study produces: what each one measures, why Censuma does not put them on the same chart, and how to measure just one.",
 };
 
-A finished study produces **two indices**, not one. They are computed over the same
-responses and they answer different questions.
+A finished study produces **two indices**: Satisfaction and Climate. Both are computed
+over the same responses, but they answer different questions. This page explains what
+each one measures, how to read them and how to measure only one.
 
 ## What each one measures
 
-**Satisfaction** measures how content people are with the various aspects of their
+**Satisfaction** measures how content people are with the different aspects of their
 work. Its categories, and the way they combine, are defined by the **theoretical
 model** you chose. See [Theoretical models](/en/docs/models).
 
@@ -17,65 +18,67 @@ model** you chose. See [Theoretical models](/en/docs/models).
 own model and its own categories, independent of Satisfaction's.
 
 They are two different questions about the same people. An organization can come out
-well on one and badly on the other, and that is not a contradiction: it is information.
+well on one index and badly on the other without any contradiction: each result tells
+you about a different thing.
 
 ## Why they never share a chart
 
-Both indices come out on the same numeric scale, and that coincidence is a trap:
-**they are built with different methods, so the difference between them means
+Both indices come out on the same numeric scale, and that invites you to compare them.
+But **they are built with different methods, so the difference between them means
 nothing.**
 
-«Climate is six points below Satisfaction» produces a number, and the number describes
-nothing about the organization — it describes the distance between two ways of
+For example, «Climate is six points below Satisfaction» produces a number. That number
+describes nothing about the organization: it describes the distance between two ways of
 calculating.
 
-That is why the product separates them in **charts**: two lines on a shared axis are,
-visually, a claim that the distance between them can be read. The chart shows one
-index at a time.
+That is why Censuma separates them in **charts**, which show one index at a time. Two
+lines on a shared axis suggest to whoever looks at them that the distance between them
+can be read.
 
-> **They do coexist in tables, and that is not a contradiction.** A table with both
-> columns does not propose a common axis: each column is read on its own, against its
-> own history. What is forbidden is the shared axis, not the adjacency.
+> **In tables they do appear together.** A table with both columns does not propose a
+> common axis: each column is read on its own, against its own history. What Censuma
+> avoids is the shared axis, not having the two indices side by side.
 
 ## So how do you read them
 
-Each index **against its own series**. The question that has an answer is «did the
-Northern Region's Climate go up or down compared to last year?», and the one that does
-not is «is Climate better than Satisfaction?».
+Each index is read **against its own series**. A question that has an answer is «did
+the Northern Region's Climate go up or down compared to last year?». A question that
+does not is «is Climate better than Satisfaction?».
 
-The same rule holds across nodes: comparing the Climate of two branches is legitimate —
-same method, same scale, same instrument. What you never cross is the two indices
-against each other.
+The same rule holds across nodes. Comparing the Climate of two branches is valid,
+because it uses the same method, the same scale and the same instrument. What you do
+not compare is the two indices with each other.
 
 ## You can measure just one
 
-Measuring both is not mandatory. At the top of **Settings → Survey forms** there are
-two switches, **«Measure Satisfaction»** and **«Measure Climate»**, just like the one
-for eNPS: turning one off removes that section from every questionnaire, and new
-studies stop asking it and stop computing that index.
+Measuring both indices is not mandatory. At the top of **Settings → Survey forms**
+there are two switches, **«Measure Satisfaction»** and **«Measure Climate»**, which
+work just like the one for eNPS. If you turn one off, that section is removed from
+every questionnaire, and new studies stop asking it and stop computing that index.
 
-- **One always stays on.** eNPS alone is not enough for a study, so the switch that is
-  the only one left on cannot be turned off.
+- **One always stays on.** eNPS alone is not enough for a study. So, of these two
+  switches, the one that is left as the only one on cannot be turned off.
 - **It cannot change while a study is running.** It would change the questionnaire
-  people are answering; change it before launching or after finishing.
-- **Each study remembers what it measured.** What gets measured is fixed at launch, so
-  moving the switches later changes nothing about a study already launched.
+  people are answering. Change it before launching or after finishing.
+- **Each study remembers what it measured.** What gets measured is fixed at launch.
+  Moving the switches later changes nothing in a study that has already launched.
 
-**A study that did not measure an index is a gap, not a break.** In Statistics, looking
-at an index shows only the studies that measured it, and in tables that carry both the
-missing one reads «Not measured». The series runs from one study that measured it to
-the next one that did, and so do targets: the target of the next study that measures
-it is computed from that index's last result. See
-[The historical series](/en/docs/history) and [Improvement targets](/en/docs/targets).
+**A study that did not measure an index is a gap, not a series break.** In Statistics,
+when you look at an index you see only the studies that measured it. In tables that
+carry both indices, the missing one reads «Not measured». The series runs from one
+study that measured it to the next one that did. Targets work the same way: the target
+of the next study that measures that index is computed from that index's last result.
+See [The historical series](/en/docs/history) and
+[Improvement targets](/en/docs/targets).
 
 > **Turning an index off deletes nothing.** Studies that already measured it keep
-> their results, and if you turn it back on, its history continues where it was.
+> their results. If you turn it back on, its history continues where it was.
 
 ## Each has its own model
 
-Because they are parallel indices, **choosing the theory behind one says nothing about
-the other**: each questionnaire points at two models, one per index. It also means a
-historical series break is evaluated separately for each — changing the Satisfaction
-model does not touch Climate's history.
+The two indices are independent, so **choosing the theory that measures one does not
+define the theory that measures the other**. Each questionnaire points at two models,
+one per index. For the same reason, a historical series break is evaluated separately
+for each index: changing the Satisfaction model does not affect Climate's history.
 
 See [The historical series](/en/docs/history).

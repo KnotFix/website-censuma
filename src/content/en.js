@@ -656,7 +656,7 @@ const en = {
   // in the dictionary becomes unmanageable by the tenth page.
   docs_index_title: "Documentation",
   docs_index_body:
-    "How Censuma works underneath: the concepts you need to read a result correctly, and the guides for each module.",
+    "How to use Censuma: the first steps, the concepts you need to read a result correctly, and the reference material.",
   docs_all_pages: "All pages",
   docs_on_this_page: "On this page",
   docs_prev: "Previous",
