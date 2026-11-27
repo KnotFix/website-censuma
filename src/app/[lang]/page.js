@@ -64,6 +64,17 @@ export default async function HomePage({ params }) {
             <Measurement dict={dict} />
           </PinnedChapter>
 
+          {/* **Los clientes van justo despues del problema** (decision del
+              usuario, 2026-11-27: entre los reportes y el FAQ quedaban muy
+              abajo). Al problema le sigue quien ya lo resolvio, y no tocan
+              el hero: debajo de la captura (2026-11-19) chocaba con el
+              `ScrollLift` del hero y la linea del problema, y se revirtio.
+              **Van SIN `SectionGlow`, y es a proposito.** El lado del
+              resplandor alterna seccion a seccion; una seccion con glow aca
+              invertiria todas las de abajo. Sin glow, la alternancia queda
+              como estaba, y esta seccion recibe la sangria de las vecinas. */}
+          <Clients lang={lang} dict={dict} />
+
           {/* **Los dos `.section-band` ya no pintan nada**: `--band` esta en
               `transparent` en los dos temas. El fondo oscuro va parejo de punta
               a punta, al valor de "Una medicion" — el porque entero vive en
@@ -145,15 +156,6 @@ export default async function HomePage({ params }) {
               <Reports dict={dict} />
             </SectionGlow>
           </div>
-
-          {/* **Los clientes van SIN `SectionGlow`, y es a proposito.** El lado
-              del resplandor alterna seccion a seccion; meter una seccion con
-              glow en el medio invertiria otra vez el FAQ y el CTA, igual que
-              paso al sumar los reportes. Sin glow, la alternancia de las demas
-              queda como estaba, y esta seccion recibe la sangria de las
-              vecinas. Va despues de los reportes: primero el producto, recien
-              ahi quien ya lo usa. */}
-          <Clients dict={dict} />
 
           <SectionGlow side="left" tint={0.9}>
             <Faq dict={dict} />

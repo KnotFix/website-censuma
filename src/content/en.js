@@ -567,6 +567,33 @@ const en = {
     { name: "Grupo GACH", logo: "/clients/gach.webp" },
     { name: "Right People", logo: "/clients/right_people.webp", round: true },
   ],
+  // Testimonials, below the rail. SAMPLE TEXT for now (2026-11-27): see the
+  // note in `es.js`. Same order as there.
+  clients_testimonials_intro: "What our family says",
+  clients_sample_label: "Sample text",
+  clients_testimonials: [
+    {
+      quote:
+        "We used to have one overall average and no idea where to act. Seeing results by area showed us which team needed attention, and we started there.",
+      name: "Full Name",
+      role: "Head of Talent",
+      company: "Grupo GACH",
+      logo: "/clients/gach.webp",
+      date: "2026-10-14",
+      sample: true,
+    },
+    {
+      quote:
+        "We set up our structure and launched the first study within a week. What we value most is comparing one year with the next without redoing the survey.",
+      name: "Full Name",
+      role: "People Director",
+      company: "Right People",
+      logo: "/clients/right_people.webp",
+      round: true,
+      date: "2026-11-06",
+      sample: true,
+    },
+  ],
 
   // Section 6 — FAQ
   // > **The confidentiality section used to live here.** It was dropped as a

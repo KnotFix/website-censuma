@@ -560,8 +560,8 @@ const es = {
 
   // Sección 5b — los clientes («Nuestra familia»)
   //
-  // Va entre los reportes y el FAQ: primero se muestra el producto y recién
-  // ahí quién ya lo usa. `name` es el texto alternativo del logo; `logo`, el
+  // Va justo después del problema (2026-11-27): al problema le sigue quién ya
+  // lo resolvió. `name` es el texto alternativo del logo; `logo`, el
   // archivo en `public/clients/`. Sumar un cliente es sumar una entrada acá
   // y en `en.js`, con el mismo orden.
   clients_title_segments: [
@@ -573,6 +573,41 @@ const es = {
   clients_items: [
     { name: "Grupo GACH", logo: "/clients/gach.webp" },
     { name: "Right People", logo: "/clients/right_people.webp", round: true },
+  ],
+  // Las reseñas, debajo del riel: una cita por cliente, con nombre y cargo.
+  //
+  // > **Las de abajo son TEXTO DE EJEMPLO** (2026-11-27): las citas reales
+  // > todavía no se pidieron. Con `sample: true` la tarjeta muestra la etiqueta
+  // > `clients_sample_label`, para que no se publiquen sin que se note. Al
+  // > cargar la cita real se borra `sample` y se cambian `quote`, `name` y
+  // > `role`, acá y en `en.js`.
+  // `date` es cuándo se dijo la cita, en `AAAA-MM-DD`; la tarjeta la escribe
+  // con `format_date`. `clients_testimonials_intro` va arriba de las tarjetas
+  // con la letra del cuerpo, no como titular (pedido del usuario, 2026-11-27).
+  clients_testimonials_intro: "Lo que dice nuestra familia",
+  clients_sample_label: "Texto de ejemplo",
+  clients_testimonials: [
+    {
+      quote:
+        "Antes teníamos un promedio general y no sabíamos dónde actuar. Con el resultado por área vimos qué equipo necesitaba atención y empezamos por ahí.",
+      name: "Nombre Apellido",
+      role: "Gerente de Talento Humano",
+      company: "Grupo GACH",
+      logo: "/clients/gach.webp",
+      date: "2026-10-14",
+      sample: true,
+    },
+    {
+      quote:
+        "Armamos la estructura y lanzamos el primer estudio en una semana. Lo que más valoramos es poder comparar un año con el otro sin rehacer la encuesta.",
+      name: "Nombre Apellido",
+      role: "Directora de Personas",
+      company: "Right People",
+      logo: "/clients/right_people.webp",
+      round: true,
+      date: "2026-11-06",
+      sample: true,
+    },
   ],
 
   // Sección 6 — preguntas frecuentes

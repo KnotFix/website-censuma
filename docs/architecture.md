@@ -111,7 +111,9 @@ src/
       org_chart.jsx             organigrama recursivo de un arbol       [programmer]
       clients.jsx               seccion 5b, «Nuestra familia»: los logos
                                 de clientes en un riel que pasa solo
-                                (CSS, sin JS). Server Component         [programmer]
+                                (CSS, sin JS) y debajo las reseñas
+                                (TestimonialCard local). Server
+                                Component                               [programmer]
       faq.jsx                   seccion 6: el marco del FAQ             [programmer]
       faq_list.jsx              el acordeon; la unica parte con estado  [programmer]
       final_cta.jsx             seccion 7: texto y boton en fila        [programmer]
@@ -551,6 +553,15 @@ clients_items[]    { name, logo, round? } — `name` es el `alt` del logo y
                    no se traduce; `logo` es la ruta en `public/clients/`;
                    `round` le saca el relleno a un logo circular para que su
                    texto no quede chico. Mismo orden en los dos idiomas
+clients_testimonials_intro  «Lo que dice nuestra familia», arriba de las
+                   reseñas, con la letra del cuerpo y no como titular
+clients_sample_label  la etiqueta «Texto de ejemplo» de una reseña con
+                   `sample: true`
+clients_testimonials[] { quote, name, role, company, logo, date, round?, sample? }
+                   — `date` en `AAAA-MM-DD`, cuándo se dijo la cita
+                   — una reseña por cliente, debajo del riel. `sample: true`
+                   marca una cita de ejemplo y pinta la etiqueta; se borra al
+                   cargar la cita real. Mismo orden en los dos idiomas
 scale_title
 scale_body
 scale_orgs[]      { label, size, tree }  — `size` es la cifra que se despliega
@@ -1955,8 +1966,8 @@ entrando `0.44 / +63px`, dentro `1.0 / −28px`, saliendo `0 / −90px`.
 ### El orden de la página
 
 ```
-Hero → Problema → Medición → Planeta → Escala
-     → Cómo funciona → Análisis → Reportes → Nuestra familia → FAQ → CTA final
+Hero → Problema → Medición → Nuestra familia → Planeta → Escala
+     → Cómo funciona → Análisis → Reportes → FAQ → CTA final
 ```
 
 **Los reportes van pegados al análisis y comparten su banda**: son su
@@ -2720,18 +2731,24 @@ acá el peso está en las imágenes, que es lo que la sección tiene para mostra
 
 ### Nuestra familia: los clientes en un riel
 
-Los logos de los clientes, pasando solos de derecha a izquierda. Va **después de
-los reportes y antes del FAQ**: primero se muestra el producto y recién ahí
-quién ya lo usa. Pedida por el usuario el 2026-11-19, con dos clientes: Grupo
-GACH y Right People.
+Los logos de los clientes, pasando solos de derecha a izquierda. Va **justo
+después del capítulo del problema y la medición, antes del planeta**: al
+problema le sigue quién ya lo resolvió. Pedida por el usuario el 2026-11-19, con
+dos clientes: Grupo GACH y Right People.
+
+> **Dónde estuvo antes.** Nació entre los reportes y el FAQ, y el 2026-11-27 se
+> subió porque quedaba muy abajo. El 2026-11-19 se probó justo debajo de la
+> captura del hero y se revirtió: ahí pasaba a ser la sección que `ScrollLift`
+> mete detrás del hero y obligaba a rehacer el arranque de la línea del
+> problema. Después del capítulo no toca ninguna de las dos cosas.
 
 > **Levanta el «sin carrusel de logos» que había en `AGENTS.md`.** Esa regla era
 > contra la tira de logos genérica pegada al hero. Esta es una sección propia,
 > con titular, y con clientes reales.
 
 - **Va sin `SectionGlow`.** El costado del resplandor alterna sección a sección,
-  y una sección con glow en el medio habría vuelto a invertir el FAQ y el CTA,
-  como pasó al sumar los reportes. Sin glow, nada de abajo cambia.
+  y una sección con glow en el medio habría invertido todas las de abajo, como
+  pasó al sumar los reportes. Sin glow, nada de abajo cambia.
 - **El movimiento es CSS**: `@keyframes clients-marquee` sobre `transform`, en
   `globals.css`. El riel tiene dos mitades iguales y se corre `-50%`, así que el
   salto de vuelta no se ve. Se detiene con el mouse encima.
@@ -2746,6 +2763,12 @@ GACH y Right People.
 - **`--logo-plate`** es la placa de cada logo: blanca en los dos temas porque
   los archivos vienen con fondo blanco. En oscuro baja a `#ebebeb` y el logo a
   `brightness(0.92)`, para que placa y archivo sigan siendo un solo blanco.
+- **Las reseñas van debajo del riel** (2026-11-27), una por cliente en
+  `TestimonialCard`: la cita y, al pie, nombre, cargo y empresa con el logo en
+  chico. Dos columnas desde `md`. Marcado `figure` + `blockquote` +
+  `figcaption`. **Hoy son texto de ejemplo**: las citas reales no se pidieron
+  todavía, y `sample: true` pinta la etiqueta «Texto de ejemplo» en la tarjeta
+  para que no se publiquen sin que se note.
 - Los archivos viven en `public/clients/` en WebP, recortados al logo. Al de
   GACH se le pasó el fondo `#f6f6f6` a blanco para que coincida con la placa.
 

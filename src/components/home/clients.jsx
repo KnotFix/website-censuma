@@ -3,6 +3,7 @@ import Image from "next/image";
 import { AccentTitle } from "@/components/home/accent_title";
 import { HEADING_PASS, ScrollPass } from "@/components/motion/scroll_pass";
 import { Container } from "@/components/site/container";
+import { format_date } from "@/lib/resources";
 import { cn } from "@/lib/utils";
 
 /**
@@ -16,13 +17,15 @@ import { cn } from "@/lib/utils";
 const RAIL_REPEAT = 5;
 
 /**
- * «Nuestra familia»: los logos de los clientes, pasando solos.
+ * «Nuestra familia»: los logos de los clientes, pasando solos, y debajo una
+ * reseña de cada uno (`TestimonialCard`, 2026-11-27).
  *
  * > **Contradice a proposito el «sin carrusel de logos» de `AGENTS.md`.** Esa
  * > regla era contra la tira de logos generica pegada al hero; esta es una
  * > seccion propia con los clientes reales, pedida por el usuario el
- * > 2026-11-19. Va despues de los reportes y antes del FAQ: primero se muestra
- * > el producto y recien ahi quien ya lo usa.
+ * > 2026-11-19. Va justo despues del problema (2026-11-27; antes estaba entre
+ * > los reportes y el FAQ y quedaba muy abajo): al problema le sigue quien ya
+ * > lo resolvio.
  *
  * **Es un Server Component: el movimiento es CSS.** El riel es una
  * `@keyframes` sobre `transform` (`clients-marquee`, en `globals.css`), que el
@@ -42,7 +45,7 @@ const RAIL_REPEAT = 5;
  * oscuro la placa y el logo bajan juntos al 92% del brillo, el mismo trato que
  * las capturas de los reportes, para que no encandilen.
  */
-export function Clients({ dict }) {
+export function Clients({ lang, dict }) {
   const rail_half = Array.from({ length: RAIL_REPEAT }, () => dict.clients_items).flat();
 
   return (
@@ -94,7 +97,87 @@ export function Clients({ dict }) {
           ))}
         </div>
       </div>
+
+      {/* Las reseñas van DESPUES del riel: primero quienes son, despues que
+          dicen. Dos columnas desde `md`; en movil, una debajo de la otra.
+          **La introduccion va con la letra del cuerpo, no como titular**
+          (pedido del usuario, 2026-11-27): la seccion ya tiene su titular
+          arriba y un segundo `h` competiria con el. */}
+      <Container>
+        <p className="mt-16 text-lg leading-relaxed text-muted-foreground text-pretty sm:mt-20 sm:text-xl">
+          {dict.clients_testimonials_intro}
+        </p>
+        <ul className="mt-6 grid gap-5 md:grid-cols-2">
+          {dict.clients_testimonials.map((testimonial) => (
+            <li key={testimonial.company} className="flex">
+              <TestimonialCard
+                testimonial={testimonial}
+                lang={lang}
+                sample_label={dict.clients_sample_label}
+              />
+            </li>
+          ))}
+        </ul>
+      </Container>
     </section>
+  );
+}
+
+/**
+ * Una reseña: la cita arriba y, al pie, quien la dice con el logo de su
+ * empresa en chico.
+ *
+ * **`sample` muestra una etiqueta visible**, no un comentario: mientras la
+ * cita sea de ejemplo tiene que notarse en la pagina, para que nadie la
+ * publique creyendo que es real. Al cargar la cita real se borra `sample` del
+ * diccionario y la etiqueta desaparece sola.
+ *
+ * **La fecha va arriba a la derecha**, en `<time>`: cuando se dijo la cita.
+ * Una reseña sin fecha no dice si sigue vigente.
+ *
+ * `figure` + `blockquote` + `figcaption` es el marcado de una cita atribuida:
+ * el lector de pantalla anuncia la cita y despues quien la firma.
+ */
+function TestimonialCard({ testimonial, lang, sample_label }) {
+  return (
+    <figure className="graded-face flex w-full flex-col justify-between gap-8 rounded-xl bg-card p-6 shadow-[0_10px_28px_-20px_rgb(0_0_0/0.45)] ring-1 ring-inset ring-foreground/10 sm:p-8 dark:ring-background/60">
+      <div>
+        <div className="mb-3 flex items-start justify-between gap-4">
+          <span aria-hidden="true" className="text-4xl leading-none text-primary">
+            &ldquo;
+          </span>
+          <div className="flex flex-wrap items-center justify-end gap-2 text-xs text-muted-foreground">
+            {testimonial.sample && (
+              <span className="rounded-full border border-dashed border-foreground/25 px-2.5 py-0.5">
+                {sample_label}
+              </span>
+            )}
+            <time dateTime={testimonial.date}>{format_date(testimonial.date, lang)}</time>
+          </div>
+        </div>
+        <blockquote className="text-lg leading-relaxed text-pretty sm:text-xl">
+          <p>{testimonial.quote}</p>
+        </blockquote>
+      </div>
+
+      <figcaption className="flex items-center gap-4">
+        <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-logo-plate ring-1 ring-foreground/10">
+          <Image
+            src={testimonial.logo}
+            alt=""
+            fill
+            sizes="80px"
+            className={cn("object-contain dark:brightness-[0.92]", testimonial.round ? "p-0.5" : "p-1.5")}
+          />
+        </div>
+        <div className="min-w-0">
+          <p className="font-medium">{testimonial.name}</p>
+          <p className="text-sm text-muted-foreground">
+            {testimonial.role} · {testimonial.company}
+          </p>
+        </div>
+      </figcaption>
+    </figure>
   );
 }
 
