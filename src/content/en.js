@@ -566,6 +566,7 @@ const en = {
   clients_items: [
     { name: "Grupo GACH", logo: "/clients/gach.webp" },
     { name: "Right People", logo: "/clients/right_people.webp", round: true },
+    { name: "ASOAPMT", logo: "/clients/asoapmt.webp" },
   ],
   // Testimonials, below the rail. SAMPLE TEXT for now (2026-11-27): see the
   // note in `es.js`. Same order as there.

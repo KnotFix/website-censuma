@@ -573,6 +573,7 @@ const es = {
   clients_items: [
     { name: "Grupo GACH", logo: "/clients/gach.webp" },
     { name: "Right People", logo: "/clients/right_people.webp", round: true },
+    { name: "ASOAPMT", logo: "/clients/asoapmt.webp" },
   ],
   // Las reseñas, debajo del riel: una cita por cliente, con nombre y cargo.
   //

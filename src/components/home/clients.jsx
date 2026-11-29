@@ -9,12 +9,13 @@ import { cn } from "@/lib/utils";
 /**
  * Cuantas veces se repite la lista de clientes dentro de CADA mitad del riel.
  *
- * Con dos clientes una vuelta mide ~500px, y la mitad del riel tiene que ser
- * mas ancha que la pantalla mas ancha que se espera (2560px) o, al llegar al
- * final del ciclo, se ve el hueco antes de que la segunda mitad entre. Cinco
- * vueltas son ~2500px. Si se suman clientes, este numero se puede bajar.
+ * Con tres clientes una vuelta mide ~730px (tres placas de 224px y su aire), y
+ * la mitad del riel tiene que ser mas ancha que la pantalla mas ancha que se
+ * espera (2560px) o, al llegar al final del ciclo, se ve el hueco antes de que
+ * la segunda mitad entre. Cuatro vueltas son ~2900px. Si se suman clientes,
+ * este numero se puede bajar.
  */
-const RAIL_REPEAT = 5;
+const RAIL_REPEAT = 4;
 
 /**
  * «Nuestra familia»: los logos de los clientes, pasando solos, y debajo una
