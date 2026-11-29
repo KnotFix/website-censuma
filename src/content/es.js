@@ -573,6 +573,7 @@ const es = {
   clients_items: [
     { name: "Grupo GACH", logo: "/clients/gach.webp" },
     { name: "Right People", logo: "/clients/right_people.webp", round: true },
+    { name: "ASOAPMT", logo: "/clients/asoapmt.webp" },
   ],
 
   // Sección 6 — preguntas frecuentes

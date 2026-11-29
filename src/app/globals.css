@@ -1638,8 +1638,8 @@ html[data-consent] [data-consent-banner="initial"] {
    vuelta a 0 no se ve. Solo `transform`.
 
    La velocidad es fija en segundos y no en px/s: con la lista repetida
-   `RAIL_REPEAT` veces (ver `clients.jsx`), media vuelta son ~2500px, o sea
-   ~40px/s. Si cambia el largo del riel, revisar este numero.
+   `RAIL_REPEAT` veces (ver `clients.jsx`), media vuelta son ~2900px, o sea
+   ~48px/s. Si cambia el largo del riel, revisar este numero.
 
    Con `prefers-reduced-motion` el riel ni se dibuja (`motion-reduce:hidden` en
    el componente) y se ve la lista quieta; el `animation: none` de abajo es por
