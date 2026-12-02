@@ -482,6 +482,11 @@ pricing_*          la pagina de precios. SOLO texto fijo: nombres, precios y
                    topes salen de GET /api/planes-publicos/ del producto
                    (lib/pricing.js), nunca del diccionario. Las plantillas
                    llevan {clave} y las rellena fill()
+included_*         las funciones de Censuma, escritas: titulo, bajada y
+                   included_groups[] { title, items[] { title, body } }. Las
+                   leen la home (home/included.jsx), /pricing y llms.txt, las
+                   tres via site/included_list.jsx o lib/llms.js. SOLO lo que
+                   esta en produccion y va en todos los planes
 nav_resources      «Recursos». SUELTO: la RUTA del indice /es/recursos o
                    /en/resources (slug traducido, ver content/resources/nav.js),
                    en el navbar y el pie. Se marca activo en el indice y en
@@ -3517,7 +3522,14 @@ no viven en ningún archivo:
 > **`robots.js` nombra a los agentes de IA y `/llms.txt` les da el mapa** (2026-10-04).
 > El robots ya era abierto; nombrar a `ClaudeBot`, `Claude-User`, `GPTBot` y compañía
 > deja la decisión escrita. `app/llms.txt/route.js` arma, desde los mismos manifiestos
-> que el sitemap, la lista de docs y legales en Markdown (`lib/llms.js`).
+> que el sitemap, la lista de docs y legales en Markdown (`lib/llms.js`). Desde el
+> 2026-12-02 lleva también los planes con su precio (se regenera cada hora), las
+> funciones y el FAQ, y `/llms-full.txt` y `/llms-full-en.txt` traen la documentación
+> entera en un solo archivo.
+
+> **`/precios`, `/planes` y los nombres parecidos redirigen a `/[lang]/pricing`**
+> (`next.config.mjs`, 2026-12-02). Daban 404, y un asistente de IA concluyó que la
+> página de planes no existía.
 
 > **El sitemap sale de `DOCS_NAV` y `LEGAL_NAV`, no de una lista.** Una lista
 > aparte se desincroniza el día que alguien agrega una página, y el modo de fallo

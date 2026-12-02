@@ -221,7 +221,7 @@ export const DOCS_NAV = [
         slug: "account-and-plan",
         title: { es: "Cuenta y plan", en: "Account and plan" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        updated: "2026-12-02",
       },
       {
         // La pagina de CONFIANZA: no la lee el usuario del producto sino el

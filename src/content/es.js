@@ -468,6 +468,125 @@ const es = {
     },
   ],
 
+  // Lo que incluye Censuma, escrito (2026-12-02). Lo leen la home, la pagina de
+  // precios y `/llms.txt`, desde este UNICO lugar: un asistente de IA comparo
+  // el producto con otro y concluyo que no habia eNPS, planes de accion ni
+  // idiomas, porque el sitio no los decia fuera de la documentacion.
+  // **Entra solo lo que esta en produccion y va en TODOS los planes.** Sumar
+  // una funcion es sumar una entrada aca y en `en.js`, en el mismo orden.
+  included_title_segments: [
+    { text: "Todo" },
+    { text: "lo" },
+    { text: "que" },
+    { text: "incluye", tone: "brand" },
+    { text: "Censuma", tone: "brand" },
+  ],
+  included_body:
+    "Del cuestionario al plan de acción. Todo va incluido en todos los planes: ninguna función se compra aparte.",
+  included_groups: [
+    {
+      title: "Medir",
+      items: [
+        {
+          title: "Satisfacción y Clima",
+          body: "Dos índices con modelos teóricos, juntos en un estudio o por separado.",
+        },
+        {
+          title: "eNPS",
+          body: "Cuánto recomendaría tu gente la empresa como lugar para trabajar, de 0 a 10. Es una sección aparte y opcional, con promotores, pasivos y detractores.",
+        },
+        {
+          title: "Preguntas y teorías propias",
+          body: "Seis tipos de pregunta para sumar a cada rama, y tu propio modelo de Satisfacción si el del catálogo no te alcanza.",
+        },
+        {
+          title: "Tu estructura, como está",
+          body: "Un árbol sin niveles fijos. La nómina y el organigrama se importan, con un asistente de inteligencia artificial que los ordena y vos revisás.",
+        },
+        {
+          title: "Muestra estratificada",
+          body: "Elegís qué rama medir y con qué nivel de confianza, y el sistema arma la muestra.",
+        },
+      ],
+    },
+    {
+      title: "Recolectar",
+      items: [
+        {
+          title: "Correo, WhatsApp y kiosco",
+          body: "Los tres canales en un mismo estudio. Cada persona recibe un enlace de un solo uso, o responde en una tablet.",
+        },
+        {
+          title: "Kiosco sin conexión",
+          body: "La tablet recolecta sin internet y sube las respuestas cuando vuelve la señal.",
+        },
+        {
+          title: "Recordatorios",
+          body: "Le llegan solo a quien todavía no respondió.",
+        },
+        {
+          title: "Anonimato por diseño",
+          body: "Quién respondió y qué se respondió se guardan sin vínculo. Ningún grupo se muestra por debajo del mínimo de respuestas.",
+        },
+      ],
+    },
+    {
+      title: "Analizar",
+      items: [
+        {
+          title: "Resultados por segmento",
+          body: "Por rama, puesto, sexo, edad y antigüedad, con los filtros que quieras cruzar.",
+        },
+        {
+          title: "Histórico",
+          body: "La evolución de cada índice, categoría y pregunta, estudio a estudio.",
+        },
+        {
+          title: "Metas de mejora",
+          body: "Una meta por rama y por índice, comparada con el resultado siguiente.",
+        },
+        {
+          title: "Reportes",
+          body: "En XLSX, PDF y HTML, en el idioma de quien los descarga.",
+        },
+      ],
+    },
+    {
+      title: "Actuar",
+      items: [
+        {
+          title: "Planes de acción",
+          body: "Cada jefatura arma el plan de su rama a partir de un resultado: objetivo, causa raíz, meta, responsable y acciones con fecha.",
+        },
+        {
+          title: "Seguimiento",
+          body: "Qué está vencido, qué está pendiente y qué ramas con un resultado bajo todavía no tienen plan.",
+        },
+        {
+          title: "Medición del plan",
+          body: "El estudio siguiente dice si la meta del plan se cumplió, sin cargar nada a mano.",
+        },
+      ],
+    },
+    {
+      title: "Administrar",
+      items: [
+        {
+          title: "Ocho idiomas",
+          body: "La plataforma y los reportes en español, inglés, portugués, francés, alemán, italiano, chino y japonés.",
+        },
+        {
+          title: "Roles y permisos",
+          body: "Titular, administrador, RRHH y gerente. Cada quien ve solo la rama que le corresponde.",
+        },
+        {
+          title: "Verificación en dos pasos",
+          body: "Con una aplicación de autenticación y códigos de respaldo.",
+        },
+      ],
+    },
+  ],
+
   // Sección 5 — escala
   scale_title_segments: [
     { text: "De" },
@@ -623,6 +742,21 @@ const es = {
         "Sí, mientras el núcleo de preguntas y la escala sean los mismos. Por eso el núcleo no cambia entre estudios: es lo que hace que dos resultados se puedan poner en la misma línea.",
     },
     {
+      question: "¿Qué hago con los resultados?",
+      answer:
+        "Planes de acción. Cada jefatura arma el de su rama a partir de un resultado, con objetivo, responsable y acciones con fecha, y el estudio siguiente dice si la meta se cumplió. Van incluidos en todos los planes.",
+    },
+    {
+      question: "¿Mide el eNPS?",
+      answer:
+        "Sí. Es una sección aparte y opcional, con la pregunta de 0 a 10 sobre cuánto recomendarías la empresa como lugar para trabajar. No se mezcla con los índices de clima ni de satisfacción.",
+    },
+    {
+      question: "¿En qué idiomas está?",
+      answer:
+        "La plataforma y los reportes están en ocho idiomas: español, inglés, portugués, francés, alemán, italiano, chino y japonés. Cada persona de tu equipo elige el suyo.",
+    },
+    {
       question: "¿Cuánto lleva ponerlo en marcha?",
       answer:
         "El sistema te da una plantilla del árbol de tu empresa. Completás la nómina y la subís en la sección de nómina; si ya tenés tu propio Excel, un asistente con inteligencia artificial lo ordena y propone las ramas que faltan (lo procesa Anthropic, y vos revisás todo antes de importar). Después elegís a quién medir y lanzás el estudio. No hay proyecto de implementación.",
@@ -749,6 +883,10 @@ const es = {
       unlimited: "WhatsApp sin límite",
     },
   },
+  // En todas las tarjetas que lanzan estudios (decisión del usuario,
+  // 2026-12-02). La app dice lo mismo: `registro.tarjetas.planes_accion`.
+  pricing_action_plans: "Planes de acción incluidos",
+  pricing_included_title: "Incluido en todos los planes",
   pricing_extra: "{price} al año por persona adicional",
   pricing_extra_up_to: "{price} al año por persona adicional (hasta {number} más)",
   pricing_trial: {
@@ -784,6 +922,7 @@ const es = {
       "Personas en nómina sin límite",
       "Estudios al año sin límite",
       "Correos sin límite",
+      "Planes de acción incluidos",
       "Todas las funciones del producto",
       "Acompañamiento en la implementación",
     ],

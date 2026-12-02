@@ -20,7 +20,8 @@ import { is_locale, site_config } from "@/lib/site_config";
  * Las tarjetas se arman con las mismas reglas que `lib/registro.ts` de la app:
  * la de PRUEBA adelante (no es una fila de `planes`), las viñetas DERIVADAS de
  * los topes (nunca una lista de funciones: todas van incluidas en todos los
- * planes), el precio por persona debajo del de lista, y el plan a medida con
+ * planes; la unica que se nombra es Planes de accion, decision del usuario del
+ * 2026-12-02), el precio por persona debajo del de lista, y el plan a medida con
  * su correo. Si alguien cambia esas reglas alla, se cambian aca.
  */
 
@@ -157,6 +158,10 @@ function features_of(plan, dict, lang) {
   const features = LIMIT_FIELDS.map(([axis, field]) =>
     limit_line(plan, axis, field, dict, lang),
   ).filter(Boolean);
+
+  // La unica funcion que se nombra. No va en la tarjeta de PRUEBA: un plan de
+  // accion parte de un estudio finalizado y la prueba no lanza.
+  features.push(dict.pricing_action_plans);
 
   // El excedente aparece solo si el plan lo admite, y es el que evita que el
   // tope de personas se lea como una pared.
