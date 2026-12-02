@@ -221,6 +221,11 @@ una regla del sitio.
 páginas rompe un enlace del producto sin que nada falle acá.** Si hay que renombrar una, el cambio
 incluye tocar el otro repo el mismo día. Es una razón más para no traducir los slugs.
 
+**Un enlace más sale del producto desde el 2026-12-01**, fuera de la FAQ: la pestaña
+«Encuestas» de un estudio (`Front-End/src/components/estudios/tab-encuestas.tsx`) enlaza a
+`email-delivery`, la guía que RRHH le reenvía a TI para que las invitaciones no caigan en
+cuarentena. Mismo acoplamiento, misma regla: no se renombra sin tocar el otro repo.
+
 Dos preguntas apuntan a `anonymity`, que **ya no está retenida** (ver «Lo que necesita
 verificación»): se publica con el resto del sitio.
 
@@ -334,6 +339,7 @@ Guías                                            ← DIFERIDAS a propósito, ve
 Cuenta
 ✓ Cuenta y plan                                  account-and-plan
 ✓ Seguridad y datos                              security-and-data
+✓ Que la invitación llegue: guía para TI         email-delivery     (2026-12-01)
 
 ✓ Changelog                                      /[lang]/changelog — ruta aparte, fuera del sidebar
 ```

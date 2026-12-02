@@ -1,0 +1,106 @@
+export const meta = {
+  title: "Getting invitations delivered: a guide for IT",
+  description:
+    "What to set up in Microsoft 365, Google Workspace or another email gateway so Censuma's survey invitations reach the inbox and not quarantine.",
+};
+
+This page is for your organization's IT team. It explains how to recognize the survey
+invitations that Censuma sends and how to allow them in Microsoft 365, Google Workspace
+or another email gateway. It takes a few minutes, and it is best done **before** the
+invitations go out.
+
+If you work in HR, forward this page to IT as it is.
+
+## Why this is needed
+
+Censuma sends an invitation to each person in the sample. Many go out on the same day,
+from an external sender and with a link to click. Corporate email filters treat many
+phishing attempts the same way. So they may send the invitations to quarantine or to
+junk, even though they are properly authenticated.
+
+An invitation that does not arrive is a person who does not answer. And each area that
+does not gather enough answers stays hidden in the results, to protect anonymity.
+
+## How to recognize the invitations
+
+| Item | Value |
+|---|---|
+| Sender | `censumaservice@censuma.com` |
+| Signing domain (DKIM) | `censuma.com` |
+| Bounce domain (Return-Path) | `send.censuma.com` |
+| Subject | "Work climate survey at [your organization]", in the language set for your organization |
+| Survey link | `https://app.censuma.com/responder/...`, a different one for each person |
+| Reply-To | Your organization's contact email, so questions reach you |
+| Sending provider | Resend |
+| Volume | Per person, the invitation and up to three reminders, at least 20 hours apart |
+
+The invitations pass SPF, DKIM and DMARC aligned with `censuma.com`. The
+`Authentication-Results` header of each invitation shows `dmarc=pass`.
+
+## What to allow
+
+**Allow the domain `censuma.com` on the condition that the message passes
+authentication.** With that condition, nobody can take advantage of the rule by forging
+the sender.
+
+**We do not recommend allowing IP addresses.** The invitations go out from Resend's
+shared servers, and those addresses can change without notice. An IP rule can stop
+working in the middle of the survey.
+
+**Link scanners can stay on.** Tools such as Microsoft Safe Links open the link before
+the person does. That does not use up the invitation: the link works until the person
+submits their answers. There is no need to exclude `app.censuma.com` from scanning.
+
+## Microsoft 365
+
+In the Exchange admin center, create a mail flow rule. The names may differ slightly
+depending on the console language.
+
+1. Go to **Mail flow > Rules** and create a new rule.
+2. First condition: **The sender > domain is** `censuma.com`.
+3. Second condition: **A message header > includes any of these words**. Header:
+   `Authentication-Results`. Word: `dmarc=pass`.
+4. Action: **Modify the message properties > set the spam confidence level (SCL)** to
+   **Bypass spam filtering**.
+5. Save the rule and check that it is enabled.
+
+If an invitation already landed in quarantine, release it from the Microsoft Defender
+portal, under **Email & collaboration > Review > Quarantine**.
+
+## Google Workspace
+
+1. In the Admin console, go to **Apps > Google Workspace > Gmail > Spam, Phishing and
+   Malware**.
+2. Under **Spam**, edit the setting and turn on the option to bypass spam filters for
+   approved senders.
+3. Create an approved senders list, or edit an existing one, and add `censuma.com`.
+4. Leave the option "Do not require sender authentication" **unchecked**. That way the
+   rule only applies to email that `censuma.com` really signed.
+5. Save. Google notes that the change can take up to 24 hours to apply.
+
+## Other email gateways
+
+If you use Mimecast, Proofpoint, Barracuda or another gateway, add `censuma.com` to the
+allowed senders list **with authentication checks turned on** (DMARC or DKIM). For the
+reason above, avoid IP lists. If the gateway rewrites or scans links, there is no need
+to exclude them.
+
+## How to check that it works
+
+1. HR first sends the invitation to a single person, or to a small branch, from the
+   study's survey panel.
+2. IT looks for the messages from `censumaservice@censuma.com` in the delivery log:
+   **Message trace** in Microsoft 365, or **Email log search** in Google Workspace.
+   There it confirms that they were delivered to the inbox.
+3. If they arrived, HR sends to everyone else.
+
+## Tell your people before sending
+
+Even if IT allows the sender, a person may distrust an external email and report it as
+phishing. A heads-up from an internal email prevents that. Say who sends the
+invitation, with what subject and on what date. The page
+[Announcing the survey](/en/docs/announcing) has a model announcement.
+
+If part of your people do not use corporate email, the invitation can also go by
+WhatsApp or be answered at a kiosk. See
+[Running the survey: the kiosk](/en/docs/kiosk).
