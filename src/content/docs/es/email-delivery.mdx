@@ -1,0 +1,108 @@
+export const meta = {
+  title: "Que la invitación llegue: guía para TI",
+  description:
+    "Qué configurar en Microsoft 365, Google Workspace u otra pasarela de correo para que las invitaciones de Censuma lleguen a la bandeja de entrada y no a cuarentena.",
+};
+
+Esta página es para el área de TI de tu organización. Explica cómo reconocer las
+invitaciones a la encuesta que envía Censuma y cómo permitirlas en Microsoft 365, Google
+Workspace u otra pasarela de correo. Se configura en unos minutos y conviene hacerlo
+**antes** de enviar las invitaciones.
+
+Si sos de RRHH, reenviá esta página a TI tal como está.
+
+## Por qué hace falta
+
+Censuma le envía una invitación a cada persona de la muestra. Muchas salen el mismo día,
+desde un remitente externo y con un enlace para hacer clic. Los filtros de correo
+corporativos tratan así a muchos intentos de phishing. Por eso pueden mandar las
+invitaciones a cuarentena o a correo no deseado, aunque estén bien autenticadas.
+
+Una invitación que no llega es una persona que no responde. Y cada área que no junta
+suficientes respuestas queda oculta en los resultados, para proteger el anonimato.
+
+## Cómo se reconocen las invitaciones
+
+| Dato | Valor |
+|---|---|
+| Remitente | `censumaservice@censuma.com` |
+| Dominio que firma el correo (DKIM) | `censuma.com` |
+| Dominio de rebote (Return-Path) | `send.censuma.com` |
+| Asunto | «Encuesta de clima laboral de [tu organización]», en el idioma configurado para tu organización |
+| Enlace de la encuesta | `https://app.censuma.com/responder/...`, uno distinto por persona |
+| Respuesta (Reply-To) | El correo de consultas de tu organización, para que las dudas te lleguen a vos |
+| Proveedor de envío | Resend |
+| Cantidad | Por persona, la invitación y hasta tres recordatorios, con al menos 20 horas entre uno y otro |
+
+Las invitaciones pasan SPF, DKIM y DMARC alineados con `censuma.com`. En el encabezado
+`Authentication-Results` de cada invitación aparece `dmarc=pass`.
+
+## Qué conviene permitir
+
+**Permití el dominio `censuma.com` con la condición de que el mensaje pase la
+autenticación.** Con esa condición, nadie puede aprovechar la regla falsificando el
+remitente.
+
+**No recomendamos permitir direcciones IP.** Las invitaciones salen de servidores
+compartidos de Resend, y esas direcciones pueden cambiar sin aviso. Una regla por IP
+puede dejar de funcionar en medio de la medición.
+
+**Los escáneres de enlaces pueden quedar activos.** Herramientas como Vínculos seguros
+(Safe Links) de Microsoft abren el enlace antes que la persona. Eso no gasta la
+invitación: el enlace sirve hasta que la persona envía sus respuestas. No hace falta
+excluir `app.censuma.com` del análisis.
+
+## Microsoft 365
+
+En el Centro de administración de Exchange, creá una regla de flujo de correo. Los
+nombres pueden variar un poco según el idioma de la consola.
+
+1. Entrá a **Flujo de correo > Reglas** y creá una regla nueva.
+2. Primera condición: **El remitente > el dominio es** `censuma.com`.
+3. Segunda condición: **Un encabezado del mensaje > incluye cualquiera de estas
+   palabras**. Encabezado: `Authentication-Results`. Palabra: `dmarc=pass`.
+4. Acción: **Modificar las propiedades del mensaje > establecer el nivel de confianza
+   contra correo no deseado (SCL)** en **Omitir el filtrado de correo no deseado**.
+5. Guardá la regla y comprobá que quede habilitada.
+
+Si alguna invitación ya cayó en cuarentena, liberala desde el portal de Microsoft
+Defender, en **Correo electrónico y colaboración > Revisar > Cuarentena**.
+
+## Google Workspace
+
+1. En la consola de administración, entrá a **Aplicaciones > Google Workspace > Gmail >
+   Spam, phishing y software malicioso**.
+2. En **Spam**, editá la configuración y activá la opción de omitir los filtros de spam
+   para los remitentes aprobados.
+3. Creá una lista de remitentes aprobados, o editá una existente, y agregá `censuma.com`.
+4. Dejá **desmarcada** la opción «No requerir autenticación del remitente». Así la regla
+   vale solo para correos firmados de verdad por `censuma.com`.
+5. Guardá. Google avisa que el cambio puede tardar hasta 24 horas en aplicarse.
+
+## Otras pasarelas de correo
+
+Si usan Mimecast, Proofpoint, Barracuda u otra pasarela, agregá `censuma.com` a la lista
+de remitentes permitidos **con la verificación de autenticación activada** (DMARC o
+DKIM). Por lo explicado arriba, conviene evitar las listas de IP. Si la pasarela
+reescribe o analiza los enlaces, no hace falta excluirlos.
+
+## Cómo comprobar que funciona
+
+1. RRHH envía primero la invitación a una sola persona, o a una rama chica, desde el
+   panel de encuestas del estudio.
+2. TI busca los mensajes de `censumaservice@censuma.com` en el registro de entregas:
+   **Seguimiento de mensajes** en Microsoft 365, o **Búsqueda de registros de correo
+   electrónico** en Google Workspace. Ahí confirma que se entregaron en la bandeja de
+   entrada.
+3. Si llegaron bien, RRHH envía al resto.
+
+## Avisale a tu gente antes de enviar
+
+Aunque TI permita el remitente, una persona puede desconfiar de un correo externo y
+reportarlo como phishing. Un aviso previo desde un correo interno lo evita. Conviene
+decir quién envía la invitación, con qué asunto y en qué fecha. La página
+[Cómo comunicar la encuesta](/es/docs/announcing) trae un modelo de anuncio.
+
+Si una parte de tu gente no usa el correo corporativo, la invitación también puede ir
+por WhatsApp o responderse en un kiosco. Ver
+[Aplicar la encuesta: el kiosco](/es/docs/kiosk).

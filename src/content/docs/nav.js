@@ -174,7 +174,7 @@ export const DOCS_NAV = [
         slug: "announcing",
         title: { es: "Cómo comunicar la encuesta", en: "Announcing the survey" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        updated: "2026-12-01",
       },
       {
         slug: "employee-anonymity",
@@ -224,6 +224,27 @@ export const DOCS_NAV = [
         // 2026-11-05: Meta (WhatsApp) y Anthropic (asistente de importacion) en
         // el resumen de proveedores.
         updated: "2026-11-25",
+      },
+      {
+        // La lee el area de TI DEL CLIENTE, como "Seguridad y datos", y por eso
+        // va a su lado. RRHH se la reenvia antes de mandar las invitaciones:
+        // la app la enlaza desde la pestaña «Encuestas» del estudio
+        // (`Front-End/src/components/estudios/tab-encuestas.tsx`), asi que el
+        // slug es un acoplamiento entre repos, como los de la FAQ.
+        //
+        // Lo que afirma sale del codigo del producto y del DNS: remitente
+        // (`DEFAULT_FROM_EMAIL` de produccion), asunto (`correo_mensaje._ASUNTO`),
+        // Reply-To (`correo_de_consultas`), el maximo por persona
+        // (`reclamos.MAX_MENSAJES_POR_PERSONA` y `ESPERA_REENVIO`) y que abrir
+        // el enlace no consume el token (solo el POST lo canjea). Si cambia el
+        // remitente o se pasa a un subdominio, esta pagina cambia el mismo dia.
+        slug: "email-delivery",
+        title: {
+          es: "Que la invitación llegue",
+          en: "Getting invitations delivered",
+        },
+        published: "2026-12-01",
+        updated: "2026-12-01",
       },
     ],
   },
