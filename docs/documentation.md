@@ -323,6 +323,9 @@ Interpretar
 ✓ Segmentos                                      segments
 ✓ La serie histórica y el corte de serie         history
 
+Actuar
+✓ Planes de acción                               action-plans       (2026-12-01)
+
 Para tu gente
 ✓ Cómo comunicar la encuesta                     announcing
 ✓ Qué decirles sobre el anonimato                employee-anonymity
@@ -594,6 +597,8 @@ una ayuda que miente es peor que no tenerla, porque quien la lee deja de mirar l
 | ~~**Aplicación por CORREO**~~ | **CERRADO el 2026-08-17**: la pantalla `/responder/:token` existe y monta el mismo formulario que el kiosco | ya no es un hueco. `kiosk` habla del modo mixto; lo que queda es que **el modo correo no tiene página propia** y la lista de pendientes de abajo no lo refleja |
 | ~~**Estados de nómina propios y antigüedad mínima**~~ | **CERRADO el 2026-09-12**: los estados de la nómina son del cliente (Configuración → Nómina → Estados), con la casilla «Puede recibir encuestas» como único criterio del muestreo y del tope del plan, más dos papeles («Para los nuevos», «Para quien se va»); la antigüedad mínima del muestreo se configura en Configuración → General (3 meses por defecto, 0 a 60) | ya no es un hueco. Se documenta en `roster-format` (sección «Los estados de la nómina»), `first-study` (qué vuelve elegible a alguien, en el paso de alcance), `account-and-plan` (qué cuenta el tope) y `glossary` («Elegible», «Antigüedad mínima», «Estado de nómina»). Hasta ese día `account-and-plan` y `roster-format` hablaban de «activo» e «inactivo» como si fueran fijos |
 | ~~**eNPS**~~ | **CERRADO el 2026-09-11**: switch «Medir eNPS» por organización que agrega una Sección 4 con una pregunta base fija de 0 a 10 (más seguidoras), molde propio en «Por pregunta» y KPI en el Resumen del estudio | ya no es un hueco. Se documenta en `question-types` (la Sección 4, sus tramos y sus reglas) y en `reading-results` (cómo leerlo y su semáforo propio) |
+
+| **Resumen semanal de planes de acción** | ABIERTO desde el 2026-12-01: `manage.py enviar_resumen_planes` existe en el producto, pero su cron no está programado en producción y no hay «no quiero recibir esto» | `action-plans` documenta solo el aviso al responsable, que sí sale. El día que el cron corra, la sección «Avisos por correo» suma el resumen (vencidas y las que vencen en 7 días, a quién le llega) |
 
 > Cuando cualquiera de los dos se cierre, la página correspondiente es **parte de ese cambio**, no un
 > pendiente posterior. Es la misma disciplina que ata `ayuda.json` a las reglas del backend.

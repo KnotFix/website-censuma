@@ -1,0 +1,195 @@
+export const meta = {
+  title: "Planes de acción",
+  description:
+    "Cómo pasar de un resultado a un plan con acciones, responsables y fechas, quién lo arma y cómo se mide en el estudio siguiente.",
+};
+
+Un **plan de acción** es lo que una rama va a hacer con un resultado de un estudio. Esta
+página explica qué tiene un plan, quién lo puede armar, cómo se sigue el avance y cómo
+se mide si funcionó. Te sirve cuando un estudio ya terminó y toca decidir qué hacer con
+lo que salió.
+
+Los planes son de uso interno. Los ven los usuarios de tu cuenta y nunca las personas
+encuestadas. Están incluidos en todos los planes de Censuma.
+
+## Qué tiene un plan
+
+Un plan parte siempre de **un estudio finalizado** y de **una rama**. Sobre un estudio
+que todavía está recolectando respuestas no se puede armar un plan, porque su resultado
+todavía no existe.
+
+Cada plan tiene **un foco**: lo que se quiere mejorar. El foco puede ser una de dos cosas:
+
+- **Una categoría** de Satisfacción o de Clima.
+- **Una pregunta** de escala de Satisfacción, de Clima o de la Sección 3. La pregunta del
+  eNPS no se puede elegir, porque no tiene porcentaje de aceptación.
+
+Un plan tiene un solo foco. Si querés mejorar dos cosas, armás dos planes.
+
+Además del foco, el plan lleva estos datos:
+
+| Dato | Qué es |
+|---|---|
+| **Objetivo** | Qué se quiere lograr, en una frase. Es el título del plan. |
+| **Causa raíz** | Qué creen que explica el resultado. Es opcional. |
+| **Meta** | El valor al que quieren llegar en el próximo estudio, de 0 a 100. Es opcional, pero sin meta no se puede decir si el plan se cumplió. |
+| **Responsable del plan** | La persona que responde por el plan. Es opcional. |
+| **Acciones** | Lo que se va a hacer. Un plan lleva de 1 a 10. |
+
+La meta se escribe en la misma unidad en que se muestra el foco:
+
+| Foco | Unidad de la meta |
+|---|---|
+| Categoría de Satisfacción | % del máximo |
+| Categoría de Clima | Puntaje de 0 a 100 |
+| Pregunta de escala | % aceptable |
+
+### Las acciones
+
+Cada acción responde qué se hace, cómo, quién y para cuándo:
+
+- **Qué.** La acción en una frase. Por ejemplo, «Reunión quincenal entre turnos».
+- **Cómo.** Pasos, recursos o detalles. Es opcional.
+- **Quién.** Un nombre o un área, escrito a mano. Puede ser alguien que no usa Censuma.
+- **Inicio** y **Fecha límite.** El inicio es opcional. La fecha límite es obligatoria y
+  no puede ser anterior al inicio.
+- **Estado.** No iniciada, En curso, Bloqueada, Completada o Cancelada.
+- **Evidencia.** Qué muestra que la acción se hizo. Es opcional.
+
+## Cómo se arma
+
+Hay dos lugares desde donde se crea un plan con **«Nuevo plan»**:
+
+- La pantalla **Planes de acción**, en el menú.
+- La pestaña **Planes** de un estudio finalizado.
+
+El asistente tiene cinco pasos: **Estudio y rama**, **Foco**, **Objetivo**, **Acciones** y
+**Revisar**. En el paso «Foco», Censuma muestra cómo salió cada categoría o cada pregunta
+en esa rama, de la más baja a la más alta. Así podés empezar por lo más débil sin abrir
+los resultados en otra pantalla.
+
+La rama que elegís define qué se mide: el plan se mide sobre esa rama **y todo lo que
+cuelga de ella**.
+
+**Después de crearlo, el foco y la rama no cambian.** El objetivo, la meta, el
+responsable y las acciones sí se pueden editar. Si querés otro foco, armás otro plan. El
+motivo es que la medición compara el mismo foco en la misma rama: cambiarlo a mitad de
+camino haría que el plan mida algo distinto de lo que se planificó.
+
+## Quién puede armarlo
+
+| Rol | Qué puede hacer con los planes |
+|---|---|
+| **Gerente** | Crear, editar, completar y eliminar los planes de su rama. |
+| **RRHH**, **Administrador** y **Titular** | Lo mismo, sobre todos los planes de las ramas que ven. |
+
+Los planes son **lo único que escribe un gerente** en Censuma. Lo puede hacer solo dentro
+de su rama, igual que lee solo su rama. Ver [Roles y permisos](/es/docs/roles).
+
+**El responsable del plan tiene que ver la rama en la plataforma.** La lista para
+elegirlo muestra solo a esas personas. Quien ejecuta una acción puede ser cualquiera,
+porque el campo «Quién» de la acción es texto libre.
+
+Si el plan de tu cuenta venció, la cuenta queda en solo lectura: los planes se siguen
+viendo, pero no se crean ni se editan. Ver [Cuenta y plan](/es/docs/account-and-plan).
+
+## Cómo se sigue el avance
+
+Un plan tiene tres estados: **En curso**, **Completado** y **Cancelado**. El **avance**
+es cuántas acciones están completadas sobre el total. Las acciones canceladas no cuentan
+en el total.
+
+**Una acción está vencida** cuando pasó su fecha límite, no está completada ni cancelada,
+y el plan sigue en curso. Al completar o cancelar el plan, sus acciones dejan de contar
+como vencidas. Si el plan se reabre, vuelven a contar.
+
+La pantalla **Planes de acción** tiene tres vistas:
+
+- **Planes.** La lista de planes. Se filtra por estudio, rama y estado, y por «Solo con
+  acciones vencidas».
+- **Pendientes.** Las acciones abiertas de los planes en curso, ordenadas por fecha
+  límite y agrupadas en «Vencidas», «Esta semana» y «Más adelante». Con «Solo a mi
+  cargo» ves las acciones de los planes de los que sos responsable.
+- **Cobertura.** Elegís un estudio finalizado y ves cada rama con su índice, cuántos
+  planes tiene, su avance y sus acciones vencidas. La marca **«Sin plan»** señala las
+  ramas con un resultado en amarillo o rojo que todavía no tienen ningún plan sobre ese
+  estudio. Desde ahí podés entrar a una rama o crearle un plan.
+
+En Cobertura, la fila de una rama cuenta los planes de toda la rama, incluidos los de las
+ramas que cuelgan de ella. Por eso las filas no se suman entre sí: la de arriba ya
+contiene a las de abajo.
+
+## Cómo se mide
+
+Cada plan tiene un **indicador** con tres valores:
+
+- **Línea base.** Cómo salió el foco en esa rama, en el estudio del que parte el plan.
+- **Meta.** La que escribiste al armarlo.
+- **Resultado.** Cómo salió el mismo foco, en la misma rama, en el **estudio siguiente**.
+
+Mientras no haya un estudio siguiente, el indicador dice «Se medirá en el próximo
+estudio». Cuando lo hay, y el plan tiene meta, dice «Meta cumplida» o «Meta no cumplida».
+No hace falta cargar nada a mano: el resultado aparece solo cuando ese estudio se
+finaliza.
+
+**El estudio siguiente es el que midió lo mismo.** Para una categoría, es el próximo
+estudio que midió ese índice con el mismo modelo teórico. Los estudios que se midieron
+con otro modelo, o que no midieron ese índice, se saltean. Para una pregunta, es el
+próximo estudio que la incluyó. Ver [Modelos teóricos](/es/docs/models).
+
+### El indicador respeta el anonimato
+
+El plan no guarda ningún resultado. La línea base y el resultado se leen cada vez que
+abrís el plan, con las mismas protecciones que cualquier otro resultado de Censuma. Si
+la rama no llega al umbral de confidencialidad, el valor aparece como **oculto por
+anonimato**, igual que en la pantalla de resultados. Ver
+[Anonimato y N mínimo](/es/docs/anonymity).
+
+Esto tiene una consecuencia práctica. En una rama chica, la línea base o el resultado
+pueden quedar ocultos, y entonces el plan no se puede medir. Si la rama es chica,
+conviene armar el plan sobre la rama de arriba.
+
+Como los valores se leen en el momento, la línea base puede cambiar si se reorganiza el
+árbol. Si la rama del plan queda fuera del alcance del estudio, o si ya no podés abrir
+ese estudio, el plan sigue visible, pero el indicador avisa que su avance no se puede
+medir.
+
+### La meta del plan y la meta de mejora son cosas distintas
+
+La [meta de mejora](/es/docs/targets) la calcula Censuma para cada rama y cada índice, a
+partir de la tasa que configuraste. La meta del plan la escribe quien arma el plan, para
+un solo foco. Pueden coincidir, pero no se cargan una a otra.
+
+## Avisos por correo
+
+Cuando alguien queda como responsable de un plan, le llega un correo con el enlace al
+plan. Pasa al crear el plan y al cambiar el responsable. Si te nombrás responsable a vos
+mismo, no te llega nada.
+
+- El aviso le llega solo a quien ya tiene su cuenta activa en Censuma, o sea, a quien
+  aceptó su invitación. Quien todavía no la aceptó puede ser responsable igual, pero no
+  recibe el correo.
+- Cada persona recibe como máximo un aviso cada 20 horas, aunque la nombren responsable
+  de varios planes en ese tiempo.
+- El correo no lleva resultados ni puntajes. Para verlos hay que entrar a la plataforma.
+
+## Exportar
+
+- **Un plan.** Desde el detalle del plan, en PDF o en Excel. Lleva el plan, sus acciones y
+  el indicador. Un valor oculto sale como «Oculto por anonimato».
+- **La lista.** Desde la vista «Planes», en Excel, con los filtros que tengas aplicados.
+  Lleva una fila por acción y no lleva puntajes.
+
+Los archivos salen en el idioma que elegiste en tu cuenta.
+
+## Eliminar
+
+Eliminar un plan borra el plan y todas sus acciones, y no se puede deshacer. Lo puede
+eliminar quien lo puede editar.
+
+**Una rama con planes no se puede eliminar.** Antes hay que eliminar sus planes. Así un
+plan no desaparece sin que nadie lo note al reorganizar la estructura.
+
+La excepción es eliminar un estudio finalizado. Ese borrado, que solo pueden hacer el
+titular y el administrador, se lleva también los planes armados sobre ese estudio, junto
+con sus respuestas.

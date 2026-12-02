@@ -84,7 +84,8 @@ export const DOCS_NAV = [
         slug: "roles",
         title: { es: "Roles y permisos", en: "Roles and permissions" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        // 2026-12-01: el gerente escribe los planes de accion de su rama.
+        updated: "2026-12-01",
       },
     ],
   },
@@ -147,7 +148,8 @@ export const DOCS_NAV = [
         slug: "reading-results",
         title: { es: "Cómo leer un resultado", en: "Reading a result" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        // 2026-12-01: el cierre remite a "Planes de accion".
+        updated: "2026-12-01",
       },
       {
         slug: "segments",
@@ -160,6 +162,27 @@ export const DOCS_NAV = [
         title: { es: "La serie histórica", en: "The historical series" },
         published: "2026-08-17",
         updated: "2026-11-25",
+      },
+    ],
+  },
+  {
+    // Lo que viene DESPUES de leer un resultado, y por eso va justo despues de
+    // "Interpretar". Es un grupo propio y no una pagina mas de Interpretar
+    // porque no explica como leer nada: explica que hacer con lo leido.
+    //
+    // Lo que afirma "action-plans" sale de `apps/planes` del producto (reglas
+    // del backend) y de `planes.json` (etiquetas de pantalla). El resumen
+    // semanal por correo NO se documenta a proposito: el comando existe, pero
+    // su cron no esta programado en produccion (2026-12-01). Se agrega el dia
+    // que corra de verdad.
+    id: "taking-action",
+    title: { es: "Actuar", en: "Taking action" },
+    items: [
+      {
+        slug: "action-plans",
+        title: { es: "Planes de acción", en: "Action plans" },
+        published: "2026-12-01",
+        updated: "2026-12-01",
       },
     ],
   },
@@ -258,7 +281,8 @@ export const DOCS_NAV = [
         slug: "glossary",
         title: { es: "Glosario", en: "Glossary" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        // 2026-12-01: "Plan de accion" y el gerente que escribe sus planes.
+        updated: "2026-12-01",
       },
       {
         slug: "roster-format",
