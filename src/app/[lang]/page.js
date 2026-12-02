@@ -3,6 +3,7 @@ import { Clients } from "@/components/home/clients";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final_cta";
 import { Hero } from "@/components/home/hero";
+import { Included } from "@/components/home/included";
 import { HowItWorks } from "@/components/home/how_it_works";
 import { Measurement } from "@/components/home/measurement";
 import { WorldReach } from "@/components/home/world_reach";
@@ -155,6 +156,10 @@ export default async function HomePage({ params }) {
             <SectionGlow side="right" tint={0.85}>
               <Reports dict={dict} />
             </SectionGlow>
+
+            {/* Que incluye, escrito. **SIN `SectionGlow`**, por lo mismo que
+                los clientes: con uno se invertiria el lado de los de abajo. */}
+            <Included dict={dict} />
           </div>
 
           <SectionGlow side="left" tint={0.9}>

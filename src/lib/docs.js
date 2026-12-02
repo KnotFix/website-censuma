@@ -41,6 +41,16 @@ export async function resolve_doc(lang, slug) {
   }
 }
 
+/** El `.mdx` crudo de una pagina, o `null`. Solo en el build: ver `llms_full`. */
+export async function doc_source(lang, slug) {
+  if (!is_locale(lang) || !is_doc_slug(slug)) return null;
+  try {
+    return await readFile(path.join(DOCS_ROOT, lang, `${slug}.mdx`), "utf8");
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Los encabezados de una pagina, para el indice lateral.
  *

@@ -96,6 +96,7 @@ describe("pricing_cards", () => {
       "Boletas sin límite",
       "Estaciones de kiosco sin límite",
       "Correos sin límite",
+      "Planes de acción incluidos",
       "$30 al año por persona adicional (hasta 50 más)",
     ]);
   });

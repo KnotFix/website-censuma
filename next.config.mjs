@@ -36,6 +36,27 @@ const nextConfig = {
         destination: "https://censuma.com/:path*",
         permanent: true,
       },
+      // **Los nombres que la gente y los asistentes adivinan para precios.** La
+      // pagina vive solo en `/[lang]/pricing`, y quien no sigue el enlace del
+      // menu prueba `/precios` o `/planes`: daban 404, y un asistente de IA
+      // concluia que la pagina de planes no existia o tenia error.
+      // Con idioma en la URL se respeta; sin el, manda el idioma de la palabra.
+      // Estos corren ANTES que `proxy.js`, asi que es un solo salto.
+      {
+        source: "/:lang(es|en)/:alias(precios|precio|planes|tarifas|plans|prices)",
+        destination: "/:lang/pricing",
+        permanent: true,
+      },
+      {
+        source: "/:alias(precios|precio|planes|tarifas)",
+        destination: "/es/pricing",
+        permanent: true,
+      },
+      {
+        source: "/:alias(plans|prices)",
+        destination: "/en/pricing",
+        permanent: true,
+      },
     ];
   },
 

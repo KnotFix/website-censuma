@@ -467,6 +467,119 @@ const en = {
     },
   ],
 
+  // Everything Censuma includes, spelled out. Read by the home, the pricing
+  // page and `/llms.txt`. See the note in `es.js`.
+  included_title_segments: [
+    { text: "Everything" },
+    { text: "Censuma", tone: "brand" },
+    { text: "includes", tone: "brand" },
+  ],
+  included_body:
+    "From the questionnaire to the action plan. Everything is included in every plan: no feature is sold separately.",
+  included_groups: [
+    {
+      title: "Measure",
+      items: [
+        {
+          title: "Satisfaction and Climate",
+          body: "Two indices built on theoretical models, together in one study or separately.",
+        },
+        {
+          title: "eNPS",
+          body: "How likely your people are to recommend the company as a place to work, from 0 to 10. A separate, optional section with promoters, passives and detractors.",
+        },
+        {
+          title: "Your own questions and theories",
+          body: "Six question types to add to any branch, and your own Satisfaction model if the catalog one is not enough.",
+        },
+        {
+          title: "Your structure, as it is",
+          body: "A tree with no fixed levels. The roster and the org chart are imported, with an artificial intelligence assistant that organizes them for you to review.",
+        },
+        {
+          title: "Stratified sample",
+          body: "Pick which branch to measure and the confidence level, and the system builds the sample.",
+        },
+      ],
+    },
+    {
+      title: "Collect",
+      items: [
+        {
+          title: "Email, WhatsApp and kiosk",
+          body: "All three channels in the same study. Each person gets a single-use link, or answers on a tablet.",
+        },
+        {
+          title: "Offline kiosk",
+          body: "The tablet collects without internet and uploads the responses when the signal is back.",
+        },
+        {
+          title: "Reminders",
+          body: "They only reach people who have not answered yet.",
+        },
+        {
+          title: "Anonymous by design",
+          body: "Who answered and what was answered are stored with no link between them. No group is shown below the minimum number of responses.",
+        },
+      ],
+    },
+    {
+      title: "Analyze",
+      items: [
+        {
+          title: "Results by segment",
+          body: "By branch, position, sex, age and tenure, crossing as many filters as you want.",
+        },
+        {
+          title: "History",
+          body: "How every index, category and question evolves, study after study.",
+        },
+        {
+          title: "Improvement targets",
+          body: "A target per branch and per index, compared with the next result.",
+        },
+        {
+          title: "Reports",
+          body: "In XLSX, PDF and HTML, in the language of whoever downloads them.",
+        },
+      ],
+    },
+    {
+      title: "Act",
+      items: [
+        {
+          title: "Action plans",
+          body: "Each manager builds the plan for their branch from a result: objective, root cause, target, owner and dated actions.",
+        },
+        {
+          title: "Follow-up",
+          body: "What is overdue, what is pending, and which branches with a low result still have no plan.",
+        },
+        {
+          title: "Plan measurement",
+          body: "The next study says whether the plan met its target, with nothing to enter by hand.",
+        },
+      ],
+    },
+    {
+      title: "Manage",
+      items: [
+        {
+          title: "Eight languages",
+          body: "The platform and the reports in Spanish, English, Portuguese, French, German, Italian, Chinese and Japanese.",
+        },
+        {
+          title: "Roles and permissions",
+          body: "Owner, administrator, HR and manager. Everyone sees only the branch that is theirs.",
+        },
+        {
+          title: "Two-step verification",
+          body: "With an authenticator app and backup codes.",
+        },
+      ],
+    },
+  ],
+
   // Section 5 — scale
   scale_title_segments: [
     { text: "From" },
@@ -643,6 +756,21 @@ const en = {
         "Yes, as long as the question core and the scale are the same. That is why the core does not change between studies: it is what lets two results sit on the same line.",
     },
     {
+      question: "What do I do with the results?",
+      answer:
+        "Action plans. Each manager builds one for their branch from a result, with an objective, an owner and dated actions, and the next study says whether the target was met. They are included in every plan.",
+    },
+    {
+      question: "Does it measure eNPS?",
+      answer:
+        "Yes. It is a separate, optional section with the 0 to 10 question on how likely you are to recommend the company as a place to work. It is not mixed into the climate or satisfaction indices.",
+    },
+    {
+      question: "Which languages is it available in?",
+      answer:
+        "The platform and the reports are available in eight languages: Spanish, English, Portuguese, French, German, Italian, Chinese and Japanese. Each person on your team picks their own.",
+    },
+    {
       question: "How long does it take to get running?",
       answer:
         "The system gives you a template of your company tree. You fill in the roster and upload it in the roster section; if you already have your own spreadsheet, an artificial intelligence assistant organizes it and proposes the missing branches (Anthropic processes it, and you review everything before importing). Then you pick who to measure and launch the study. There is no implementation project.",
@@ -766,6 +894,8 @@ const en = {
       unlimited: "Unlimited WhatsApp",
     },
   },
+  pricing_action_plans: "Action plans included",
+  pricing_included_title: "Included in every plan",
   pricing_extra: "{price} per year for each additional person",
   pricing_extra_up_to: "{price} per year for each additional person (up to {number} more)",
   pricing_trial: {
@@ -801,6 +931,7 @@ const en = {
       "Unlimited people on payroll",
       "Unlimited studies per year",
       "Unlimited emails",
+      "Action plans included",
       "Every product feature",
       "Implementation support",
     ],

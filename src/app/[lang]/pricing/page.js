@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { ScrollLift } from "@/components/motion/scroll_lift";
 import { PricingGrid } from "@/components/pricing/pricing_grid";
+import { IncludedList } from "@/components/site/included_list";
 import { Container } from "@/components/site/container";
 import { FOOTER_LIFT, FOOTER_SPAN, Footer } from "@/components/site/footer";
 import { JsonLd } from "@/components/site/json_ld";
@@ -139,12 +140,21 @@ export default async function PricingPage({ params }) {
               </p>
             </div>
 
+            {/* Lo que va en todos, escrito: la tarjeta lista topes, y quien
+                compara necesita leer las funciones en esta misma pagina. */}
+            <section aria-labelledby="pricing-included" className="mt-16">
+              <h2 id="pricing-included" className="text-2xl font-semibold tracking-tight">
+                {dict.pricing_included_title}
+              </h2>
+              <IncludedList groups={dict.included_groups} class_name="mt-8" />
+            </section>
+
             {/* Las dos respuestas a «¿y si no quiero hacer esto yo?», como en la
                 pantalla de precios de la app: una muestra el producto, la otra
                 ofrece que lo operemos nosotros. Van DESPUES de la tabla y no
                 arriba como en la app: alla quien llega ya decidio registrarse,
                 y aca la pagina existe para que se lea el precio. */}
-            <div className="mt-12 grid gap-4 md:grid-cols-2">
+            <div className="mt-16 grid gap-4 md:grid-cols-2">
               <aside className="flex flex-col items-start gap-4 rounded-xl border border-border bg-muted/40 p-6">
                 <div>
                   <h2 className="text-lg font-semibold tracking-tight">
