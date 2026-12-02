@@ -921,6 +921,7 @@ const es = {
   // En todas las tarjetas que lanzan estudios (decisión del usuario,
   // 2026-12-02). La app dice lo mismo: `registro.tarjetas.planes_accion`.
   pricing_action_plans: "Planes de acción incluidos",
+  pricing_enps: "eNPS incluido",
   pricing_included_title: "Incluido en todos los planes de pago",
   pricing_extra: "{price} al año por persona adicional",
   pricing_extra_up_to: "{price} al año por persona adicional (hasta {number} más)",
@@ -957,6 +958,7 @@ const es = {
       "Personas en nómina sin límite",
       "Estudios al año sin límite",
       "Correos sin límite",
+      "eNPS incluido",
       "Planes de acción incluidos",
       "Todas las funciones del producto",
       "Acompañamiento en la implementación",

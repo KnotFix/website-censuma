@@ -60,7 +60,7 @@ describe("llms-full", () => {
   });
 });
 
-describe("las tarjetas y los planes de accion", () => {
+describe("las tarjetas, el eNPS y los planes de accion", () => {
   it("los nombra en todo plan menos en la prueba, que no lanza estudios", () => {
     const plans = [
       ...PLANS,
@@ -68,7 +68,9 @@ describe("las tarjetas y los planes de accion", () => {
     ];
     for (const [lang, dict] of [["es", es], ["en", en]]) {
       for (const card of pricing_cards(plans, dict, lang)) {
-        expect(card.features.includes(dict.pricing_action_plans), card.id).toBe(card.id !== "trial");
+        for (const line of [dict.pricing_enps, dict.pricing_action_plans]) {
+          expect(card.features.includes(line), `${card.id}: ${line}`).toBe(card.id !== "trial");
+        }
       }
     }
   });
