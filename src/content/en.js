@@ -475,7 +475,7 @@ const en = {
     { text: "includes", tone: "brand" },
   ],
   included_body:
-    "From the questionnaire to the action plan. Everything is included in every plan: no feature is sold separately.",
+    "From the questionnaire to the action plan. Everything is included in every paid plan, from Starter up: no feature is sold separately.",
   included_groups: [
     {
       title: "Measure",
@@ -731,7 +731,7 @@ const en = {
     {
       question: "What do I do with the results?",
       answer:
-        "Action plans. Each manager builds one for their branch from a result, with an objective, an owner and dated actions, and the next study says whether the target was met. They are included in every plan.",
+        "Action plans. Each manager builds one for their branch from a result, with an objective, an owner and dated actions, and the next study says whether the target was met. They are included in every paid plan, from Starter up; the free trial does not include them.",
     },
     {
       question: "Does it measure eNPS?",
@@ -826,12 +826,12 @@ const en = {
     "Annual plans to measure workplace climate and satisfaction, every feature included. What changes is how many people you measure. Free 30-day trial, no card.",
   pricing_title: "Plans and pricing",
   pricing_body:
-    "Every plan includes every feature of the product. What changes is how many people you measure and how many studies you launch per year.",
+    "Every paid plan includes every feature of the product, action plans among them. What changes is how many people you measure and how many studies you launch per year.",
   pricing_billing: "Billed annually",
   pricing_currency_note:
     "Prices in US dollars (USD), taxes included: the amount you see is the amount you are charged.",
   pricing_trial_note:
-    "The 30-day trial requires no card and lets you configure your entire organization; the only thing it does not do is launch surveys. Paid plans are charged when the account is created and start out active.",
+    "The 30-day trial requires no card and lets you configure your entire organization; what it does not do is launch surveys or action plans. Paid plans are charged when the account is created and start out active.",
   pricing_unavailable:
     "We could not load the plans right now. You will see all of them when you create your account, or write to us and we will send them over.",
   pricing_unavailable_button: "See the plans in the app",
@@ -868,7 +868,7 @@ const en = {
     },
   },
   pricing_action_plans: "Action plans included",
-  pricing_included_title: "Included in every plan",
+  pricing_included_title: "Included in every paid plan",
   pricing_extra: "{price} per year for each additional person",
   pricing_extra_up_to: "{price} per year for each additional person (up to {number} more)",
   pricing_trial: {
@@ -882,7 +882,7 @@ const en = {
       "Unlimited people on payroll",
       "Full structure, payroll and survey forms",
       "No credit card",
-      "Does not launch survey collection",
+      "Does not launch surveys or action plans",
     ],
   },
   pricing_paid: {
