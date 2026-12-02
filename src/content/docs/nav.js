@@ -182,7 +182,7 @@ export const DOCS_NAV = [
         slug: "action-plans",
         title: { es: "Planes de acción", en: "Action plans" },
         published: "2026-12-01",
-        updated: "2026-12-01",
+        updated: "2026-12-02",
       },
     ],
   },

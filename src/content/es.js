@@ -472,7 +472,7 @@ const es = {
   // precios y `/llms.txt`, desde este UNICO lugar: un asistente de IA comparo
   // el producto con otro y concluyo que no habia eNPS, planes de accion ni
   // idiomas, porque el sitio no los decia fuera de la documentacion.
-  // **Entra solo lo que esta en produccion y va en TODOS los planes.** Sumar
+  // **Entra solo lo que esta en produccion y va en TODOS los planes de pago.** Sumar
   // una funcion es sumar una entrada aca y en `en.js`, en el mismo orden.
   included_title_segments: [
     { text: "Todo" },
@@ -482,7 +482,7 @@ const es = {
     { text: "Censuma", tone: "brand" },
   ],
   included_body:
-    "Del cuestionario al plan de acción. Todo va incluido en todos los planes: ninguna función se compra aparte.",
+    "Del cuestionario al plan de acción. Todo va incluido en todos los planes de pago, desde Starter: ninguna función se compra aparte.",
   included_groups: [
     {
       title: "Medir",
@@ -779,7 +779,7 @@ const es = {
     {
       question: "¿Qué hago con los resultados?",
       answer:
-        "Planes de acción. Cada jefatura arma el de su rama a partir de un resultado, con objetivo, responsable y acciones con fecha, y el estudio siguiente dice si la meta se cumplió. Van incluidos en todos los planes.",
+        "Planes de acción. Cada jefatura arma el de su rama a partir de un resultado, con objetivo, responsable y acciones con fecha, y el estudio siguiente dice si la meta se cumplió. Van incluidos en todos los planes de pago, desde Starter; la prueba gratis no los incluye.",
     },
     {
       question: "¿Mide el eNPS?",
@@ -874,12 +874,12 @@ const es = {
     "Planes anuales para medir clima y satisfacción laboral, con todas las funciones incluidas. Cambia cuántas personas medís. Prueba gratis 30 días, sin tarjeta.",
   pricing_title: "Planes y precios",
   pricing_body:
-    "Todos los planes incluyen todas las funciones del producto. Lo que cambia es cuántas personas medís y cuántos estudios lanzás por año.",
+    "Todos los planes de pago incluyen todas las funciones del producto, incluidos los planes de acción. Lo que cambia es cuántas personas medís y cuántos estudios lanzás por año.",
   pricing_billing: "Facturación anual",
   pricing_currency_note:
     "Precios en dólares estadounidenses (USD), con impuestos incluidos: el importe que ves es el que se cobra.",
   pricing_trial_note:
-    "La prueba de 30 días no pide tarjeta y deja configurar tu organización entera; lo único que no hace es lanzar encuestas. Los planes de pago se cobran al crear la cuenta y arrancan activos.",
+    "La prueba de 30 días no pide tarjeta y deja configurar tu organización entera; lo que no hace es lanzar encuestas ni planes de acción. Los planes de pago se cobran al crear la cuenta y arrancan activos.",
   pricing_unavailable:
     "No pudimos cargar los planes en este momento. Los ves completos al crear tu cuenta, o escribinos y te los mandamos.",
   pricing_unavailable_button: "Ver los planes en la aplicación",
@@ -921,7 +921,7 @@ const es = {
   // En todas las tarjetas que lanzan estudios (decisión del usuario,
   // 2026-12-02). La app dice lo mismo: `registro.tarjetas.planes_accion`.
   pricing_action_plans: "Planes de acción incluidos",
-  pricing_included_title: "Incluido en todos los planes",
+  pricing_included_title: "Incluido en todos los planes de pago",
   pricing_extra: "{price} al año por persona adicional",
   pricing_extra_up_to: "{price} al año por persona adicional (hasta {number} más)",
   pricing_trial: {
@@ -935,7 +935,7 @@ const es = {
       "Personas en nómina sin límite",
       "Estructura, nómina y boletas completas",
       "Sin tarjeta de crédito",
-      "No lanza recolección de encuestas",
+      "No lanza encuestas ni planes de acción",
     ],
   },
   pricing_paid: {
