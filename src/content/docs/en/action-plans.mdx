@@ -1,0 +1,196 @@
+export const meta = {
+  title: "Action plans",
+  description:
+    "How to go from a result to a plan with actions, owners and dates, who builds it, and how it is measured in the next study.",
+};
+
+An **action plan** is what a branch is going to do about a result from a study. This
+page explains what a plan contains, who can build one, how progress is tracked and how
+you measure whether it worked. It helps once a study has finished and it is time to
+decide what to do with the results.
+
+Plans are for internal use. Users of your account see them, and the people surveyed
+never do. They are included in every Censuma plan.
+
+## What a plan contains
+
+A plan always starts from **a finalized study** and **a branch**. You cannot build a plan
+on a study that is still collecting responses, because its result does not exist yet.
+
+Each plan has **one focus**: the thing you want to improve. The focus can be one of two
+things:
+
+- **A category** of Satisfaction or Climate.
+- **A question** on a scale from Satisfaction, Climate or Section 3. The eNPS question
+  cannot be chosen, because it has no acceptance percentage.
+
+A plan has a single focus. If you want to improve two things, you build two plans.
+
+Besides the focus, the plan holds these fields:
+
+| Field | What it is |
+|---|---|
+| **Goal** | What you want to achieve, in one sentence. It is the plan's title. |
+| **Root cause** | What you think explains the result. Optional. |
+| **Target** | The value you want to reach in the next study, from 0 to 100. Optional, but without a target you cannot tell whether the plan was met. |
+| **Plan owner** | The person accountable for the plan. Optional. |
+| **Actions** | What is going to be done. A plan has from 1 to 10. |
+
+The target is written in the same unit the focus is shown in:
+
+| Focus | Unit of the target |
+|---|---|
+| Satisfaction category | % of the maximum |
+| Climate category | Score from 0 to 100 |
+| Scale question | % acceptable |
+
+### The actions
+
+Each action answers what is done, how, who does it and by when:
+
+- **What.** The action in one sentence. For example, "Fortnightly meeting between shifts".
+- **How.** Steps, resources or details. Optional.
+- **Who.** A name or a department, typed in. It can be someone who does not use Censuma.
+- **Start** and **Due date.** The start is optional. The due date is required and cannot
+  be earlier than the start.
+- **Status.** Not started, In progress, Blocked, Completed or Cancelled.
+- **Evidence.** What shows the action was done. Optional.
+
+## How to build one
+
+There are two places to create a plan with **"New plan"**:
+
+- The **Action plans** screen, in the menu.
+- The **Plans** tab of a finalized study.
+
+The wizard has five steps: **Study and branch**, **Focus**, **Goal**, **Actions** and
+**Review**. In the "Focus" step, Censuma shows how each category or question came out in
+that branch, from lowest to highest. That way you can start with the weakest one without
+opening the results on another screen.
+
+The branch you choose defines what is measured: the plan is measured on that branch
+**and everything below it**.
+
+**Once created, the focus and the branch do not change.** The goal, the target, the
+plan owner and the actions can be edited. If you want a different focus, you build another
+plan. The reason is that the measurement compares the same focus in the same branch:
+changing it halfway would make the plan measure something other than what was planned.
+
+## Who can build one
+
+| Role | What they can do with plans |
+|---|---|
+| **Manager** | Create, edit, complete and delete the plans of their branch. |
+| **HR**, **Admin** and **Owner** | The same, on every plan in the branches they can see. |
+
+Plans are **the only thing a manager writes** in Censuma. They can do it only within
+their branch, just as they read only their branch. See
+[Roles and permissions](/en/docs/roles).
+
+**The plan owner has to be able to see the branch in the platform.** The list to pick
+them shows only those people. Whoever carries out an action can be anyone, because the
+action's "Who" field is free text.
+
+If your account's plan has expired, the account becomes read-only: plans can still be
+viewed, but not created or edited. See [Account and plan](/en/docs/account-and-plan).
+
+## How progress is tracked
+
+A plan has three statuses: **In progress**, **Completed** and **Cancelled**. **Progress**
+is how many actions are completed out of the total. Cancelled actions do not count
+toward the total.
+
+**An action is overdue** when its due date has passed, it is neither completed nor
+cancelled, and the plan is still in progress. When the plan is completed or cancelled,
+its actions stop counting as overdue. If the plan is reopened, they count again.
+
+The **Action plans** screen has three views:
+
+- **Plans.** The list of plans. It filters by study, branch and status, and by "Only with
+  overdue actions".
+- **Pending.** The open actions of plans in progress, sorted by due date and grouped into
+  "Overdue", "This week" and "Later". With "Only assigned to me" you see the actions of the
+  plans you are the owner of.
+- **Coverage.** You pick a finalized study and see each branch with its index, how many
+  plans it has, its progress and its overdue actions. The **"No plan"** mark flags the
+  branches with a yellow or red result that still have no plan on that study. From there
+  you can open a branch or create a plan for it.
+
+In Coverage, a branch's row counts the plans of the whole branch, including those of the
+branches below it. That is why the rows do not add up: the one above already contains
+the ones below.
+
+## How it is measured
+
+Each plan has an **indicator** with three values:
+
+- **Baseline.** How the focus came out in that branch, in the study the plan starts from.
+- **Target.** The one you wrote when building it.
+- **Result.** How the same focus came out, in the same branch, in the **next study**.
+
+While there is no next study, the indicator says "It will be measured in the next
+study".
+Once there is one, and the plan has a target, it says "Target met" or "Target not met".
+Nothing has to be entered by hand: the result appears on its own once that study is
+finalized.
+
+**The next study is the one that measured the same thing.** For a category, it is the
+next study that measured that index with the same theoretical model. Studies measured
+with another model, or that did not measure that index, are skipped. For a question, it
+is the next study that included it. See [Theoretical models](/en/docs/models).
+
+### The indicator respects anonymity
+
+The plan stores no result. The baseline and the result are read every time you open the
+plan, with the same protections as any other result in Censuma. If the branch does not
+reach the confidentiality threshold, the value shows as **hidden for anonymity**, just as
+on the results screen. See [Anonymity and minimum N](/en/docs/anonymity).
+
+This has a practical consequence. In a small branch, the baseline or the result can end
+up hidden, and then the plan cannot be measured. If the branch is small, it is better to
+build the plan on the branch above it.
+
+Because the values are read at that moment, the baseline can change if the tree is
+reorganized. If the plan's branch ends up outside the study's scope, or if you can no
+longer open that study, the plan stays visible, but the indicator says its progress
+cannot be measured.
+
+### The plan's target and the improvement target are different things
+
+Censuma calculates the [improvement target](/en/docs/targets) for each branch and each
+index, from the rate you configured. The plan's target is written by whoever builds the
+plan, for a single focus. They can match, but neither one feeds the other.
+
+## Email notices
+
+When someone becomes the plan owner, they get an email with a link to the plan. It
+happens when the plan is created and when the plan owner changes. If you make yourself
+the plan owner, you get nothing.
+
+- The notice only reaches people who already have an active Censuma account, that is,
+  who accepted their invitation. Someone who has not accepted it yet can still be the
+  plan owner, but does not get the email.
+- Each person gets at most one notice every 20 hours, even if they are made the plan owner of
+  several plans in that time.
+- The email carries no results or scores. To see them you have to sign in to the
+  platform.
+
+## Export
+
+- **One plan.** From the plan's detail, as PDF or Excel. It includes the plan, its
+  actions and the indicator. A hidden value comes out marked as hidden for anonymity.
+- **The list.** From the "Plans" view, as Excel, with the filters you have applied. It
+  has one row per action and carries no scores.
+
+The files come out in the language you chose in your account.
+
+## Deleting
+
+Deleting a plan removes the plan and all its actions, and cannot be undone. Whoever can
+edit a plan can delete it.
+
+**A branch with plans cannot be deleted.** Its plans have to be deleted first. That way a
+plan does not disappear unnoticed when the structure is reorganized.
+
+The exception is deleting a finalized study. That deletion, which only the owner and the
+admin can do, also takes the plans built on that study, along with its responses.
