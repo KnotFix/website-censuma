@@ -121,9 +121,18 @@ export default async function RootLayout({ children, params }) {
   const dict = await get_dictionary(lang);
 
   return (
+    // `data-scroll-behavior="smooth"`: sin el, cambiar de pagina dejaba al
+    // visitante en el PIE de la pagina nueva (arreglado el 2026-12-05). Next 16
+    // ya no apaga solo el `scroll-behavior: smooth` de `globals.css` al navegar:
+    // lleva al principio con un `scrollIntoView` por cada hijo de la pagina, del
+    // ultimo al primero. Suave, el primero (el pie) arranca una animacion hacia
+    // abajo y los demas (el JSON-LD, el navbar fijo, el "saltar al contenido")
+    // ya estan a la vista y no la frenan. Con el atributo, Next pone `auto`
+    // mientras navega y lo devuelve despues: las anclas del navbar siguen suaves.
     <html
       lang={lang}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${elms_sans.variable} ${geist_mono.variable} antialiased`}
     >
       {/* El `<head>` explicito existe por UNA razon: el consentimiento por
