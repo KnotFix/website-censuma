@@ -53,6 +53,13 @@ site_config.login_url = `${site_config.app_url}/`;
 site_config.register_url = (lang) =>
   `${site_config.app_url}/registro?lang=${is_locale(lang) ? lang : DEFAULT_LOCALE}`;
 
+// La demo del producto, con el idioma del sitio (2026-12-05). Mismo motivo que
+// `register_url`: sin `?lang=` la demo abria en el idioma que la app tenia
+// guardado de una visita anterior, y quien leia el sitio en ingles caia en la
+// demo en español. El parametro le gana a lo guardado y la app lo quita de la URL.
+site_config.demo_url = (lang) =>
+  `${site_config.app_url}/demo?lang=${is_locale(lang) ? lang : DEFAULT_LOCALE}`;
+
 // Contacto. Los mismos datos que firman los legales (`content/legal/**.mdx`):
 // si cambian, cambian alla tambien. `whatsapp` va en el formato que pide
 // wa.me, solo digitos con el codigo de pais; `phone` es como se muestra.

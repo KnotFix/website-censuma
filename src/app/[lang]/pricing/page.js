@@ -297,7 +297,7 @@ export default async function PricingPage({ params }) {
               </div>
               <Button asChild size="lg" variant="outline" className="shrink-0">
                 <a
-                  href={`${site_config.app_url}/demo`}
+                  href={site_config.demo_url(lang)}
                   data-track="pricing_demo"
                   data-track-location="pricing"
                 >

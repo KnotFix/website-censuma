@@ -70,6 +70,22 @@ describe("register_url", () => {
   });
 });
 
+describe("demo_url", () => {
+  it("le pasa a la demo el idioma del sitio", () => {
+    // Sin `?lang=` la demo abria en el idioma guardado de una visita anterior.
+    for (const locale of LOCALES) {
+      const url = new URL(site_config.demo_url(locale));
+      expect(url.pathname).toBe("/demo");
+      expect(url.searchParams.get("lang")).toBe(locale);
+    }
+  });
+
+  it("un idioma que el sitio no tiene cae al de por defecto", () => {
+    const url = new URL(site_config.demo_url("fr"));
+    expect(url.searchParams.get("lang")).toBe(DEFAULT_LOCALE);
+  });
+});
+
 describe("whatsapp_url", () => {
   it("abre el chat del numero de contacto con el mensaje codificado", () => {
     const url = new URL(site_config.whatsapp_url("Hola, ¿qué tal? & más"));
