@@ -129,17 +129,21 @@ export default async function PricingPage({ params }) {
               <h2 id="pricing-offer" className="text-2xl font-semibold tracking-tight sm:text-3xl">
                 {copy.offer_title}
               </h2>
-              {/* Sin tarjetas: una linea arriba de cada punto y el icono al trazo. */}
+              {/* Sin tarjetas: una linea arriba de cada punto y el icono al trazo,
+                  en la misma fila que el titulo (pedido del usuario, 2026-12-05:
+                  arriba del titulo ocupaba un renglon entero). */}
               <ul className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                 {copy.offer.map((item, index) => {
                   const Icon = OFFER_ICONS[index];
                   return (
                     <li key={item.title} className="border-t border-box-edge pt-6">
-                      <span className="flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
-                        <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
-                      </span>
-                      <h3 className="mt-4 text-lg font-semibold tracking-tight">{item.title}</h3>
-                      <p className="mt-1.5 leading-relaxed text-muted-foreground text-pretty">
+                      <div className="flex items-center gap-3">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
+                          <Icon aria-hidden="true" className="size-4" strokeWidth={1.75} />
+                        </span>
+                        <h3 className="text-lg font-semibold tracking-tight">{item.title}</h3>
+                      </div>
+                      <p className="mt-2 leading-relaxed text-muted-foreground text-pretty">
                         {item.body}
                       </p>
                     </li>
