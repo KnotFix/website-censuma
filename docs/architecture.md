@@ -242,6 +242,11 @@ src/
     utils.js                    cn() — lo genero shadcn
     dictionaries.js             get_dictionary(lang), LOCALES           [programmer]
     site_config.js              marca, links, constantes                [programmer]
+    study_price.js              el precio por nomina: STUDY_TIERS (tramos
+                                marginales), study_price(), study_breakdown().
+                                Misma tabla que tarifa.py del producto  [programmer]
+    pricing.js                  fill(), format_exact_price(),
+                                format_number(), signup_url_for()       [programmer]
     nav_menu.js                 nav_menu(): la lista del navbar (Producto,
                                 Precios, Documentacion, Recursos) que leen NavMenu y
                                 MobileMenu; path_matches(). Solo
@@ -480,15 +485,23 @@ nav_docs           el link a la documentacion. SUELTO y no dentro de
 nav_pricing        «Precios». Tambien SUELTO: no es un ancla sino la RUTA
                    /[lang]/pricing (desde 2026-10-12; antes iba al registro
                    de la app). Enlace directo de la barra, como las docs
-pricing_*          la pagina de precios. SOLO texto fijo: nombres, precios y
-                   topes salen de GET /api/planes-publicos/ del producto
-                   (lib/pricing.js), nunca del diccionario. Las plantillas
-                   llevan {clave} y las rellena fill()
+study_price        la pagina de precios: un precio al AÑO por la nomina
+                   entera, estudios ilimitados (desde 2026-12-05). SOLO
+                   texto: los tramos y montos salen de lib/study_price.js,
+                   nunca del diccionario. `conditions[]` son las dos
+                   condiciones bajo la calculadora; `llms` es el texto que
+                   solo usa lib/llms.js. Las plantillas llevan {clave} y
+                   las rellena fill() (lib/pricing.js)
+pricing_*          lo que queda de la pagina de planes retirada el
+                   2026-12-05: la fila de la demo y el asunto del correo
+                   de «Que lo hagan ustedes». Los planes (Starter,
+                   Profesional, Corporativo), la prueba de 30 dias y
+                   GET /api/planes-publicos/ se fueron con ella
 included_*         las funciones de Censuma, escritas: titulo, bajada y
                    included_groups[] { title, items[] { title, body } }. Las
                    leen la home (home/included.jsx), /pricing y llms.txt, las
                    tres via site/included_list.jsx o lib/llms.js. SOLO lo que
-                   esta en produccion y va en todos los planes
+                   esta en produccion y va incluido en el precio anual
 nav_resources      «Recursos». SUELTO: la RUTA del indice /es/recursos o
                    /en/resources (slug traducido, ver content/resources/nav.js),
                    en el navbar y el pie. Se marca activo en el indice y en
@@ -582,8 +595,8 @@ scale_orgs[]      { label, size, tree }  — `size` es la cifra que se despliega
 > **El FAQ existe porque el producto se vende por autoservicio.** No hay nadie
 > del otro lado para aclarar una duda antes de que alguien cree la cuenta, asi
 > que lo que no este contestado ahi es una persona que se va. Por lo mismo
-> ninguna respuesta afirma nada que el sitio no diga ya en otra parte: precio,
-> duracion de la prueba y plazos concretos quedan afuera a proposito.
+> ninguna respuesta afirma nada que el sitio no diga ya en otra parte: el precio y
+> los plazos concretos quedan afuera a proposito (el precio vive en `/pricing`).
 
 faq_title
 faq_body
@@ -3494,8 +3507,8 @@ Los ids vigentes de `data-track`: `hero_start`, `hero_how_it_works`, `nav_start`
 `nav_pricing`, `nav_docs`, `nav_login`, `mobile_nav_start`, `mobile_nav_pricing`,
 `mobile_nav_docs`, `mobile_nav_login`,
 `final_cta_start`, `footer_whatsapp`, `footer_email`, `footer_instagram`, `footer_facebook`,
-`footer_youtube`, `whatsapp_float`, `faq_01`..`faq_08`, `nav_resources`, `mobile_nav_resources`,
-`article_start` («Probá Censuma gratis» al pie de un articulo). `template_download`,
+`footer_youtube`, `whatsapp_float`, `pricing_sales` («Hablar con ventas» en `/pricing`), `faq_01`..`faq_08`, `nav_resources`, `mobile_nav_resources`,
+`article_start` («Creá tu cuenta gratis» al pie de un articulo). `template_download`,
 `template_start` y `template_faq_*` se fueron el 2026-10-21 con la plantilla de Excel.
 `nav_contact` y `mobile_nav_contact` dejaron de existir el 2026-10-12, con el «Contacto» del
 navbar.
@@ -3546,9 +3559,11 @@ no viven en ningún archivo:
 > El robots ya era abierto; nombrar a `ClaudeBot`, `Claude-User`, `GPTBot` y compañía
 > deja la decisión escrita. `app/llms.txt/route.js` arma, desde los mismos manifiestos
 > que el sitemap, la lista de docs y legales en Markdown (`lib/llms.js`). Desde el
-> 2026-12-02 lleva también los planes con su precio (se regenera cada hora), las
-> funciones y el FAQ, y `/llms-full.txt` y `/llms-full-en.txt` traen la documentación
-> entera en un solo archivo.
+> 2026-12-02 lleva también el precio, las funciones y el FAQ, y `/llms-full.txt` y
+> `/llms-full-en.txt` traen la documentación entera en un solo archivo. Desde el
+> 2026-12-05 el precio es por nómina (tramos, ejemplos y condiciones, de
+> `lib/study_price.js` y `study_price` del diccionario) y va también en los dos
+> `llms-full`: ya no se lee el catálogo de planes de la API y la ruta es estática.
 
 > **`/precios`, `/planes` y los nombres parecidos redirigen a `/[lang]/pricing`**
 > (`next.config.mjs`, 2026-12-02). Daban 404, y un asistente de IA concluyó que la

@@ -892,3 +892,31 @@ Sigue abierta también, del relevamiento del mismo día y sin decidir:
   agregarlo en el checkout. **Es un cambio de modelo de precios, no de redacción.**
 - **Sin SOC 2 ni ISO 27001**, y el `dpa` lo dice explícitamente en su Anexo II en vez de dejarlo
   en el aire. Para pymes el derecho de auditoría anual sustituye bien; para *enterprise* no.
+
+## El precio por nómina: terms 1.2 (2026-12-05)
+
+Los términos pasan a describir el cobro nuevo del producto: **un pago al año según la nómina
+entera, con estudios ilimitados**. Cambian tres secciones de `terms` en los dos idiomas:
+
+- **«La prueba gratis» pasa a «La cuenta gratis»**: crear la cuenta es gratis y no vence; se
+  configura todo y lo único que no se puede es lanzar. Ya no hay 30 días ni aviso de fin de prueba.
+- **«Precios, impuestos y facturación»**: el precio sale de la nómina (cada persona activa, la
+  nómina entera aunque se mida un área), por tramos cuyos montos se remiten a la página de precios
+  (no se copian, para que cambiar un monto no sea una versión nueva). Si la nómina crece, se paga
+  la diferencia antes de lanzar, entera y sin prorratear; si baja, no se devuelve. Por encima de
+  2.500 personas se cotiza, y **la renovación sin precio a la medida cobra el de 2.500 más USD 1
+  por persona de más** (decisión del usuario del 2026-12-05). Se va el excedente medido entero.
+- **«Renovación y cancelación»**: la renovación cobra el año con la nómina de ese momento; la
+  promesa de no subir el precio en las renovaciones pasa a ser sobre las TARIFAS, porque el
+  importe ahora se mueve con la nómina.
+
+Más la tarjeta de «Responsabilidad» (el tope de USD 1.000 sin pagos dice «con la cuenta gratis»
+en vez de «durante la prueba»).
+
+**Sin preaviso de 30 días, y esta vez SÍ había clientes que aceptaron la 1.1.** Decisión del
+usuario: ninguno pagaba (planes otorgados o prueba) y la migración del producto les da un año por
+su nómina sin cobrarles nada. La re-aceptación de la app les muestra el texto nuevo.
+
+`privacy` cambió una frase («cuando termina la prueba o la suscripción» → «cuando termina la
+suscripción») **sin subir la versión**: es redacción, no cambia qué se trata ni por cuánto tiempo.
+`dpa` no cambia.

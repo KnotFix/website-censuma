@@ -8,7 +8,7 @@ const es = {
   // (`opengraph-image.js`), así que tiene que seguir cabiendo en cuatro
   // renglones a 52px.
   meta_description:
-    "Medí el clima y la satisfacción laboral por segmento, no por promedio. Cruzá filtros, compará áreas y seguí la evolución estudio a estudio. Prueba gratis.",
+    "Medí el clima y la satisfacción laboral por segmento, no por promedio. Cruzá filtros, compará áreas y seguí la evolución estudio a estudio. Cuenta gratis.",
 
   // Navegación
   // Los items del desplegable «Producto» del navbar (y la primera columna del
@@ -472,7 +472,7 @@ const es = {
   // precios y `/llms.txt`, desde este UNICO lugar: un asistente de IA comparo
   // el producto con otro y concluyo que no habia eNPS, planes de accion ni
   // idiomas, porque el sitio no los decia fuera de la documentacion.
-  // **Entra solo lo que esta en produccion y va en TODOS los planes de pago.** Sumar
+  // **Entra solo lo que esta en produccion y va incluido en el precio anual.** Sumar
   // una funcion es sumar una entrada aca y en `en.js`, en el mismo orden.
   included_title_segments: [
     { text: "Todo" },
@@ -482,7 +482,7 @@ const es = {
     { text: "Censuma", tone: "brand" },
   ],
   included_body:
-    "Del cuestionario al plan de acción. Todo va incluido en todos los planes de pago, desde Starter: ninguna función se compra aparte.",
+    "Del cuestionario al plan de acción. Todo va incluido en el precio anual: ninguna función se compra aparte.",
   included_groups: [
     {
       title: "Medir",
@@ -739,8 +739,9 @@ const es = {
   //
   // **Ninguna respuesta afirma nada que el sitio no diga ya en otra parte.** Se
   // venden solas por autoservicio: acá no hay nadie del otro lado para aclarar
-  // una promesa de más. Precio, duración de la prueba y plazos concretos quedan
-  // afuera a propósito, porque no están en el producto documentado.
+  // una promesa de más. El precio y los plazos concretos quedan afuera a
+  // propósito: el precio vive en `/pricing`, y los plazos no están en el
+  // producto documentado.
   // La capacitación al contratar es la excepción: no sale del producto sino de
   // una decisión comercial (2026-09-11), y se repite en el CTA final. Si el
   // compromiso cambia, cambia en los dos lugares.
@@ -779,7 +780,7 @@ const es = {
     {
       question: "¿Qué hago con los resultados?",
       answer:
-        "Planes de acción. Cada jefatura arma el de su rama a partir de un resultado, con objetivo, responsable y acciones con fecha, y el estudio siguiente dice si la meta se cumplió. Van incluidos en todos los planes de pago, desde Starter; la prueba gratis no los incluye.",
+        "Planes de acción. Cada jefatura arma el de su rama a partir de un resultado, con objetivo, responsable y acciones con fecha, y el estudio siguiente dice si la meta se cumplió. Van incluidos en el precio anual, como todo lo demás.",
     },
     {
       question: "¿Mide el eNPS?",
@@ -865,116 +866,109 @@ const es = {
     "Qué cambió en Censuma y cuándo. Lo más nuevo arriba; las entradas viejas no se corrigen.",
   changelog_hint: "¿Buscás qué cambió y cuándo?",
 
-  // Precios (`/es/pricing`). Acá va SOLO el texto que no cambia de plan a plan:
-  // nombres, precios y topes salen del catálogo del producto en cada
-  // regeneración (`lib/pricing.js`), nunca de este archivo. Las plantillas
-  // llevan `{clave}` y las rellena `fill()`.
-  pricing_meta_title: "Precios y planes",
-  pricing_meta_description:
-    "Planes anuales para medir clima y satisfacción laboral, con todas las funciones incluidas. Cambia cuántas personas medís. Prueba gratis 30 días, sin tarjeta.",
-  pricing_title: "Planes y precios",
-  pricing_body:
-    "Todos los planes de pago incluyen todas las funciones del producto, incluidos los planes de acción. Lo que cambia es cuántas personas medís y cuántos estudios lanzás por año.",
-  pricing_billing: "Facturación anual",
-  pricing_currency_note:
-    "Precios en dólares estadounidenses (USD), con impuestos incluidos: el importe que ves es el que se cobra.",
-  pricing_trial_note:
-    "La prueba de 30 días no pide tarjeta y deja configurar tu organización entera; lo que no hace es lanzar encuestas ni planes de acción. Los planes de pago se cobran al crear la cuenta y arrancan activos.",
-  pricing_unavailable:
-    "No pudimos cargar los planes en este momento. Los ves completos al crear tu cuenta, o escribinos y te los mandamos.",
-  pricing_unavailable_button: "Ver los planes en la aplicación",
-  pricing_limits: {
-    studies: {
-      // Un estudio solo de Clima y uno solo de Satisfacción gastan UN estudio
-      // del plan (producto, 2026-11-09): por eso el tope se dice por índice.
-      // Mismo texto que la tarjeta del registro de la app.
-      one: "{number} estudio de Clima y {number} de Satisfacción al año, juntos o por separado",
-      other: "{number} estudios de Clima y {number} de Satisfacción al año, juntos o por separado",
-      unlimited: "Estudios al año sin límite",
-    },
-    people: {
-      one: "{number} persona en nómina",
-      other: "{number} personas en nómina",
-      unlimited: "Personas en nómina sin límite",
-    },
-    forms: {
-      one: "{number} boleta",
-      other: "{number} boletas",
-      unlimited: "Boletas sin límite",
-    },
-    kiosks: {
-      one: "{number} estación de kiosco",
-      other: "{number} estaciones de kiosco",
-      unlimited: "Estaciones de kiosco sin límite",
-    },
-    emails: {
-      one: "{number} correo por período",
-      other: "{number} correos por período",
-      unlimited: "Correos sin límite",
-    },
-    whatsapp: {
-      one: "{number} mensaje de WhatsApp por período",
-      other: "{number} mensajes de WhatsApp por período",
-      unlimited: "WhatsApp sin límite",
-    },
-  },
-  // En todas las tarjetas que lanzan estudios (decisión del usuario,
-  // 2026-12-02). La app dice lo mismo: `registro.tarjetas.planes_accion`.
-  pricing_action_plans: "Planes de acción incluidos",
-  pricing_enps: "eNPS incluido",
-  pricing_included_title: "Incluido en todos los planes de pago",
-  pricing_extra: "{price} al año por persona adicional",
-  pricing_extra_up_to: "{price} al año por persona adicional (hasta {number} más)",
-  pricing_trial: {
-    title: "Prueba",
-    description:
-      "Configurá tu organización completa sin tarjeta. Al terminar la prueba elegís plan para lanzar tu primer estudio.",
-    price: "Gratis",
-    period: "durante {days} días",
-    button: "Empezar gratis",
-    features: [
-      "Personas en nómina sin límite",
-      "Estructura, nómina y boletas completas",
-      "Sin tarjeta de crédito",
-      "No lanza encuestas ni planes de acción",
+  // El precio por año (`/es/pricing`). Los numeros salen de
+  // `lib/study_price.js`; aca va solo el texto.
+  study_price: {
+    // El <title> lleva «clima laboral» porque es lo que se busca; con la marca
+    // que le suma `branded_title` queda en menos de 60 caracteres. La
+    // descripción, en menos de 155.
+    meta_title: "Precios de clima laboral: estudios ilimitados",
+    meta_description:
+      "Encuestas de clima laboral con estudios ilimitados: un precio al año en USD según tu nómina, desde $1,000. Crear la cuenta es gratis y pagás al lanzar.",
+    title_segments: [{ text: "Un precio al año," }, { text: "estudios ilimitados", tone: "muted" }],
+    body: "Crear la cuenta y configurar es gratis. Pagás una vez al año y hacés todos los estudios que necesites.",
+    offer_title: "Lo que ofrece Censuma",
+    offer: [
+      { title: "Medí", body: "Clima, Satisfacción y eNPS en una misma encuesta." },
+      { title: "Recolectá", body: "Por correo, WhatsApp o tablet, siempre de forma anónima." },
+      { title: "Analizá", body: "Resultados por área, puesto, sexo, edad y antigüedad." },
+      { title: "Compará", body: "La evolución de tu empresa, estudio a estudio." },
+      { title: "Mejorá", body: "Metas y planes de acción con responsable y fecha." },
+      { title: "Compartí", body: "Reportes en PDF, Excel y HTML, en ocho idiomas." },
     ],
-  },
-  pricing_paid: {
-    description: "Se cobra el año al crear la cuenta. Arranca activo, sin prueba.",
-    featured: "Más popular",
-    period: "por año, impuestos incluidos",
-    per_person: "{price} por persona al año",
-    button: "Contratar",
-  },
-  pricing_custom: {
-    description:
-      "Más de {number} personas, varios estudios al año o necesidades particulares. Armamos el plan con vos.",
-    description_plain:
-      "Varios estudios al año, nóminas grandes o necesidades particulares. Armamos el plan con vos.",
-    price: "A medida",
-    button: "Escribinos",
-    mail_subject: "Consulta por el plan {plan}",
-    features: [
-      "Personas en nómina sin límite",
-      "Estudios al año sin límite",
-      "Correos sin límite",
-      "eNPS incluido",
-      "Planes de acción incluidos",
-      "Todas las funciones del producto",
-      "Acompañamiento en la implementación",
+    offer_link: "Ver todas las funciones",
+    calculator_title: "Calculá tu precio",
+    sales_button: "Hablar con ventas",
+    sales_subject: "Quiero hablar con ventas sobre el precio",
+    people_label: "Personas en nómina",
+    total_label: "Precio por año",
+    per_person: "Promedio de {price} por persona al año",
+    breakdown_title: "Cómo se calcula",
+    col_range: "Personas",
+    col_people: "Tu nómina",
+    col_price: "Pagás",
+    range_to: "{from} a {to}",
+    range_over: "Más de {people}",
+    rate_flat: "{rate} fijos",
+    rate_each: "{rate} por persona",
+    short_flat: "fijos",
+    short_each: "c/u",
+    custom: "A la medida",
+    custom_body: "Con más de {people} personas, armamos el precio con vos.",
+    custom_note: "Escribinos por correo y lo conversamos.",
+    sales: {
+      title: "¿Preferís cotizar directamente con ventas?",
+      body: "Escribinos y armamos juntos una propuesta con el precio y las condiciones de tu empresa.",
+      points: [
+        "Más de 2,500 personas en nómina",
+        "Varias empresas o países del mismo grupo",
+        "Que apliquemos el estudio por vos, de principio a fin",
+      ],
+      assisted_button: "Que lo hagan ustedes",
+      email_label: "O escribinos a",
+      panel_link: "¿Precio a la medida? Hablá con ventas",
+    },
+    facts: [
+      "Estudios ilimitados durante 12 meses",
+      "Medí a toda la empresa o a una sola área, las veces que quieras",
+      "Incluye Clima, Satisfacción, eNPS y planes de acción",
+      "Usuarios ilimitados para tu equipo",
+      "Correos y WhatsApp sin límite",
+      "Tus resultados quedan disponibles aunque no renueves",
     ],
+    button: "Crear cuenta gratis",
+    button_note: "Sin tarjeta. Pagás cuando vayas a lanzar.",
+    rates_note: "Precios en dólares, con impuestos incluidos. Se renueva cada año y podés cancelar cuando quieras.",
+    docs_hint: "¿Qué pasa si la nómina crece, al renovar o al cancelar?",
+    docs_link: "Leé «Cuenta y plan»",
+    // Las dos condiciones que cambian cuánto se paga, debajo de la calculadora.
+    conditions: [
+      "El precio es por tu nómina entera, aunque midas una sola área.",
+      "Si la nómina crece durante el año, antes de lanzar con la gente nueva pagás solo la diferencia de precio, sin prorrateo. Al renovar se cobra con la nómina de ese momento, y si baja no se devuelve nada.",
+    ],
+    // Solo para `/llms.txt` y `/llms-full.txt`: lo que la página dice con la
+    // calculadora, escrito para quien no la puede tocar. Los montos salen de
+    // `lib/study_price.js`.
+    llms: {
+      marginal:
+        "Los tramos son marginales: cada persona paga la tarifa del tramo en el que cae, como los tramos de un impuesto.",
+      examples_title: "Ejemplos",
+      example: "{people} personas: {price} al año",
+      conditions_title: "Condiciones",
+      free_account:
+        "Crear la cuenta es gratis, no vence y no pide tarjeta. Con la cuenta gratis configurás todo (estructura, nómina, boletas, muestra y borradores de estudio) y pagás el año cuando lanzás tu primer estudio.",
+      messages:
+        "Cada persona recibe como máximo 4 mensajes por estudio: la invitación y 3 recordatorios.",
+    },
+    comparison: {
+      title: "Cómo se compara",
+      body: "Lo que cuesta un año según el tamaño de tu empresa.",
+      people: "Personas en nómina",
+      unlimited: "Estudios ilimitados",
+      per_month: "{price} por persona al mes",
+      min_people: "Mínimo {people} personas",
+      min_year: "Mínimo {price} al año",
+      source: "fuente, abre en otra pestaña",
+      note: "Precios publicados por cada empresa, actualizados el {date}. Pueden cambiar sin aviso: confirmalos en su página.",
+    },
   },
+
+  // Lo que queda de la página de precios de planes (retirada el 2026-12-05):
+  // la fila de la demo y el asunto del correo de «Que lo hagan ustedes».
   pricing_demo_title: "Mirá el producto funcionando, con datos de ejemplo",
   pricing_demo_body: "¿Querés ver primero cómo se ven los resultados?",
   pricing_demo_button: "Ver la demo",
-  pricing_assisted_title: "¿Preferís que lo hagamos nosotros?",
-  pricing_assisted_body:
-    "No tenés que lanzar el estudio vos. Ofrecemos un servicio aparte en el que aplicamos el estudio en tu empresa, de principio a fin.",
-  pricing_assisted_button: "Escribinos",
   pricing_assisted_subject: "Quiero que Censuma aplique el estudio por nosotros",
-  pricing_docs_hint: "¿Cómo se cobra el excedente, qué pasa al renovar o al cancelar?",
-  pricing_docs_link: "Leé «Cuenta y plan»",
-  pricing_card_label: "{action}: {plan}",
 
   // Recursos (`/es/recursos`): artículos tipo blog. Son marketing para quien
   // todavía no es cliente: **nada de acá sale del método del producto** (ni las
@@ -995,7 +989,7 @@ const es = {
   resources_cta_title: "Medí el clima y la satisfacción de tu equipo",
   resources_cta_body:
     "Censuma arma la encuesta, la hace llegar a toda tu gente y te muestra los resultados por área, cuidando el anonimato.",
-  resources_cta: "Probá Censuma gratis",
+  resources_cta: "Creá tu cuenta gratis",
 
   legal_version: "Versión",
   legal_updated: "Actualizado el",

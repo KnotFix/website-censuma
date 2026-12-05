@@ -6,7 +6,7 @@ const en = {
   // Also the text of the Open Graph card (`opengraph-image.js`), so it has
   // to keep fitting in four lines at 52px.
   meta_description:
-    "Measure workplace climate and job satisfaction by segment, not by average. Combine filters, compare teams and track results study after study. Free trial.",
+    "Measure workplace climate and job satisfaction by segment, not by average. Combine filters, compare teams and track results study after study. Free account.",
 
   // Navigation
   // The items of the navbar's "Product" dropdown (and the first footer
@@ -475,7 +475,7 @@ const en = {
     { text: "includes", tone: "brand" },
   ],
   included_body:
-    "From the questionnaire to the action plan. Everything is included in every paid plan, from Starter up: no feature is sold separately.",
+    "From the questionnaire to the action plan. Everything is included in the yearly price: no feature is sold separately.",
   included_groups: [
     {
       title: "Measure",
@@ -718,9 +718,9 @@ const en = {
   //
   // **No answer claims anything the site does not already state elsewhere.**
   // These sell on their own through self-service: there is nobody on the other
-  // side to walk back an over-promise. Pricing, trial length and concrete
-  // timelines are deliberately left out, because they are not in the documented
-  // product.
+  // side to walk back an over-promise. Pricing and concrete timelines are
+  // deliberately left out: pricing lives on `/pricing`, and timelines are not in
+  // the documented product.
   // Training on hiring is the exception: it comes from a business decision
   // (2026-09-11), not from the product, and it is repeated in the final CTA.
   // If the commitment changes, it changes in both places.
@@ -758,7 +758,7 @@ const en = {
     {
       question: "What do I do with the results?",
       answer:
-        "Action plans. Each manager builds one for their branch from a result, with an objective, an owner and dated actions, and the next study says whether the target was met. They are included in every paid plan, from Starter up; the free trial does not include them.",
+        "Action plans. Each manager builds one for their branch from a result, with an objective, an owner and dated actions, and the next study says whether the target was met. They are included in the yearly price, like everything else.",
     },
     {
       question: "Does it measure eNPS?",
@@ -844,111 +844,108 @@ const en = {
     "What changed in Censuma and when. Newest first; older entries are not rewritten.",
   changelog_hint: "Looking for what changed, and when?",
 
-  // Pricing (`/en/pricing`). Only the copy that does not change from plan to
-  // plan lives here: names, prices and limits come from the product's catalog
-  // on every regeneration (`lib/pricing.js`). Templates use `{key}` and are
-  // filled by `fill()`.
-  pricing_meta_title: "Pricing and plans",
-  pricing_meta_description:
-    "Annual plans to measure workplace climate and satisfaction, every feature included. What changes is how many people you measure. Free 30-day trial, no card.",
-  pricing_title: "Plans and pricing",
-  pricing_body:
-    "Every paid plan includes every feature of the product, action plans among them. What changes is how many people you measure and how many studies you launch per year.",
-  pricing_billing: "Billed annually",
-  pricing_currency_note:
-    "Prices in US dollars (USD), taxes included: the amount you see is the amount you are charged.",
-  pricing_trial_note:
-    "The 30-day trial requires no card and lets you configure your entire organization; what it does not do is launch surveys or action plans. Paid plans are charged when the account is created and start out active.",
-  pricing_unavailable:
-    "We could not load the plans right now. You will see all of them when you create your account, or write to us and we will send them over.",
-  pricing_unavailable_button: "See the plans in the app",
-  pricing_limits: {
-    studies: {
-      one: "{number} Climate study and {number} Satisfaction study per year, together or separately",
-      other: "{number} Climate studies and {number} Satisfaction studies per year, together or separately",
-      unlimited: "Unlimited studies per year",
-    },
-    people: {
-      one: "{number} person on payroll",
-      other: "{number} people on payroll",
-      unlimited: "Unlimited people on payroll",
-    },
-    forms: {
-      one: "{number} survey form",
-      other: "{number} survey forms",
-      unlimited: "Unlimited survey forms",
-    },
-    kiosks: {
-      one: "{number} kiosk station",
-      other: "{number} kiosk stations",
-      unlimited: "Unlimited kiosk stations",
-    },
-    emails: {
-      one: "{number} email per period",
-      other: "{number} emails per period",
-      unlimited: "Unlimited emails",
-    },
-    whatsapp: {
-      one: "{number} WhatsApp message per period",
-      other: "{number} WhatsApp messages per period",
-      unlimited: "Unlimited WhatsApp",
-    },
-  },
-  pricing_action_plans: "Action plans included",
-  pricing_enps: "eNPS included",
-  pricing_included_title: "Included in every paid plan",
-  pricing_extra: "{price} per year for each additional person",
-  pricing_extra_up_to: "{price} per year for each additional person (up to {number} more)",
-  pricing_trial: {
-    title: "Trial",
-    description:
-      "Set up your whole organization without a card. When the trial ends, choose a plan to launch your first study.",
-    price: "Free",
-    period: "for {days} days",
-    button: "Start for free",
-    features: [
-      "Unlimited people on payroll",
-      "Full structure, payroll and survey forms",
-      "No credit card",
-      "Does not launch surveys or action plans",
+  // The price per year (`/en/pricing`). Numbers come from
+  // `lib/study_price.js`; only the text lives here.
+  study_price: {
+    // Under 60 characters once `branded_title` adds the brand; the description
+    // under 155.
+    meta_title: "Employee survey pricing: unlimited studies",
+    meta_description:
+      "Workplace climate surveys with unlimited studies: one yearly price in USD based on your payroll, from $1,000. The account is free; you pay when you launch.",
+    title_segments: [{ text: "One price per year," }, { text: "unlimited studies", tone: "muted" }],
+    body: "Creating the account and setting up is free. You pay once a year and run as many studies as you need.",
+    offer_title: "What Censuma offers",
+    offer: [
+      { title: "Measure", body: "Climate, Satisfaction and eNPS in a single survey." },
+      { title: "Collect", body: "By email, WhatsApp or tablet, always anonymous." },
+      { title: "Analyze", body: "Results by area, position, sex, age and tenure." },
+      { title: "Compare", body: "How your company evolves, study after study." },
+      { title: "Improve", body: "Targets and action plans with an owner and a date." },
+      { title: "Share", body: "Reports in PDF, Excel and HTML, in eight languages." },
     ],
-  },
-  pricing_paid: {
-    description: "The year is charged when you create the account. Starts active, no trial.",
-    featured: "Most popular",
-    period: "per year, taxes included",
-    per_person: "{price} per person per year",
-    button: "Subscribe",
-  },
-  pricing_custom: {
-    description:
-      "More than {number} people, several studies a year or special needs. We build the plan with you.",
-    description_plain:
-      "Several studies a year, large payrolls or special needs. We build the plan with you.",
-    price: "Custom",
-    button: "Contact us",
-    mail_subject: "Question about the {plan} plan",
-    features: [
-      "Unlimited people on payroll",
-      "Unlimited studies per year",
-      "Unlimited emails",
-      "eNPS included",
-      "Action plans included",
-      "Every product feature",
-      "Implementation support",
+    offer_link: "See every feature",
+    calculator_title: "Calculate your price",
+    sales_button: "Talk to sales",
+    sales_subject: "I'd like to talk to sales about pricing",
+    people_label: "People on payroll",
+    total_label: "Price per year",
+    per_person: "Average of {price} per person per year",
+    breakdown_title: "How it is calculated",
+    col_range: "People",
+    col_people: "Your payroll",
+    col_price: "You pay",
+    range_to: "{from} to {to}",
+    range_over: "More than {people}",
+    rate_flat: "{rate} flat",
+    rate_each: "{rate} per person",
+    short_flat: "flat",
+    short_each: "each",
+    custom: "Custom",
+    custom_body: "With more than {people} people, we work out the price with you.",
+    custom_note: "Email us and we will talk it through.",
+    sales: {
+      title: "Prefer to get a quote directly from sales?",
+      body: "Write to us and we will put together a proposal with the price and terms for your company.",
+      points: [
+        "More than 2,500 people on payroll",
+        "Several companies or countries in the same group",
+        "Having us run the study for you, from start to finish",
+      ],
+      assisted_button: "Have us run it",
+      email_label: "Or email us at",
+      panel_link: "Custom price? Talk to sales",
+    },
+    facts: [
+      "Unlimited studies for 12 months",
+      "Measure the whole company or a single area, as often as you like",
+      "Includes Climate, Satisfaction, eNPS and action plans",
+      "Unlimited users for your team",
+      "Unlimited emails and WhatsApp messages",
+      "Your results stay available even if you do not renew",
     ],
+    button: "Create a free account",
+    button_note: "No card. You pay when you are ready to launch.",
+    rates_note: "Prices in US dollars, taxes included. Renews every year and you can cancel anytime.",
+    docs_hint: "What happens if your payroll grows, at renewal or when you cancel?",
+    docs_link: "Read “Account and plan”",
+    // The two conditions that change how much you pay, under the calculator.
+    conditions: [
+      "The price covers your whole payroll, even if you measure a single area.",
+      "If your payroll grows during the year, before launching with the new people you pay only the price difference, with no proration. Renewal is charged on the payroll at that moment, and shrinking does not refund anything.",
+    ],
+    // Only for `/llms.txt` and `/llms-full.txt`: what the page says through the
+    // calculator, written for a reader who cannot use it. Amounts come from
+    // `lib/study_price.js`.
+    llms: {
+      marginal:
+        "Tiers are marginal: each person pays the rate of the tier they fall in, like tax brackets.",
+      examples_title: "Examples",
+      example: "{people} people: {price} per year",
+      conditions_title: "Conditions",
+      free_account:
+        "Creating the account is free, it does not expire and needs no card. With the free account you set up everything (structure, payroll, survey forms, sample and study drafts) and you pay for the year when you launch your first study.",
+      messages:
+        "Each person gets at most 4 messages per study: the invitation and 3 reminders.",
+    },
+    comparison: {
+      title: "How it compares",
+      body: "What one year costs for a company your size.",
+      people: "People on payroll",
+      unlimited: "Unlimited studies",
+      per_month: "{price} per person per month",
+      min_people: "Minimum {people} people",
+      min_year: "Minimum {price} per year",
+      source: "source, opens in a new tab",
+      note: "Prices published by each company, updated on {date}. They may change without notice: confirm them on their page.",
+    },
   },
+
+  // What is left of the old plans page (retired on 2026-12-05): the demo row
+  // and the email subject of "Have us run it".
   pricing_demo_title: "See the product running, with sample data",
   pricing_demo_body: "Want to see what the results look like first?",
   pricing_demo_button: "See the demo",
-  pricing_assisted_title: "Would you rather we do it?",
-  pricing_assisted_body:
-    "You don't have to launch the study yourself. We offer a separate service in which we run the study at your company, from start to finish.",
-  pricing_assisted_button: "Contact us",
   pricing_assisted_subject: "I want Censuma to run the study for us",
-  pricing_docs_hint: "How is the overage charged, and what happens at renewal or cancellation?",
-  pricing_docs_link: "Read “Account and plan”",
-  pricing_card_label: "{action}: {plan}",
 
   // Resources (`/en/resources`): blog-style articles. Marketing for people who
   // are not customers yet: **nothing here comes from the product's method**.
@@ -967,7 +964,7 @@ const en = {
   resources_cta_title: "Measure your team's climate and satisfaction",
   resources_cta_body:
     "Censuma builds the survey, gets it to all your people and shows you the results by team, protecting anonymity.",
-  resources_cta: "Try Censuma for free",
+  resources_cta: "Create your free account",
 
   legal_version: "Version",
   legal_updated: "Updated",
