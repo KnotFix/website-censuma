@@ -61,6 +61,16 @@
  * Subio el MISMO dia que `DOCUMENTOS_LEGALES` del otro repo, y otra vez sin el
  * preaviso de 30 dias por el mismo motivo de arriba: decision del usuario,
  * todavia no hay clientes que hayan aceptado una version anterior.
+ *
+ * ## 2026-12-05: terms 1.2 (el precio por nomina)
+ *
+ * Sube el MISMO dia que `DOCUMENTOS_LEGALES` del otro repo y que el deploy del
+ * cobro por nomina: publicar uno sin el otro hace aceptar un texto que no
+ * describe lo que cobra el producto. Esta vez SI hay clientes que aceptaron la
+ * 1.1, y va sin el preaviso de 30 dias por decision del usuario: ninguno pagaba
+ * (tenian el plan otorgado o una prueba) y el cambio les da un año por su
+ * nomina sin cobrarles nada. La re-aceptacion de la app les muestra el texto
+ * nuevo en el siguiente ingreso.
  */
 export const LEGAL_NAV = [
   {
@@ -78,6 +88,11 @@ export const LEGAL_NAV = [
     // 1.2 (2026-11-05): Anthropic y Meta (WhatsApp) en la tabla de proveedores.
     // Arrastra tambien la seccion de cookies del 2026-09-30, que se habia
     // publicado sin subir la version. Ver arriba.
+    // 2026-12-05, SIN subir la version: «cuando termina la prueba o la
+    // suscripcion» paso a «cuando termina la suscripcion», porque la prueba de
+    // 30 dias dejo de existir con el precio por nomina. Es una correccion de
+    // redaccion: no cambia que datos se tratan, para que ni por cuanto tiempo,
+    // y subir la version obligaba a todos a re-aceptar por una frase.
     version: "1.2",
     updated: "2026-11-05",
     draft: false,
@@ -89,11 +104,16 @@ export const LEGAL_NAV = [
       en: "Terms of service",
     },
     description: {
-      es: "Las condiciones para usar Censuma: cuenta, planes, uso permitido, responsabilidad y cómo termina el servicio.",
-      en: "The conditions for using Censuma: account, plans, permitted use, liability, and how the service ends.",
+      es: "Las condiciones para usar Censuma: cuenta, precio por nómina, uso permitido, responsabilidad y cómo termina el servicio.",
+      en: "The conditions for using Censuma: account, pricing by roster, permitted use, liability, and how the service ends.",
     },
-    version: "1.1",
-    updated: "2026-08-20",
+    // 1.2 (2026-12-05): el precio por nomina. Un pago al año segun la nomina
+    // entera con estudios ilimitados, la cuenta gratis que no vence (reemplaza
+    // a la prueba de 30 dias), el pago de la diferencia si la nomina crece, y
+    // la renovacion por encima de 2.500 personas a USD 1 por persona de mas.
+    // Se va el excedente medido. Ver la nota del 2026-12-05 arriba.
+    version: "1.2",
+    updated: "2026-12-05",
     draft: false,
   },
   {

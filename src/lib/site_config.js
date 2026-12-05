@@ -43,8 +43,8 @@ site_config.login_url = `${site_config.app_url}/`;
 //
 // Hasta el 2026-10-12 era tambien el destino del «Precios» del navbar, porque
 // el sitio no publicaba la lista (decision del 2026-09-13: dos copias son una
-// desactualizada). Hoy la publica sin copiarla: la pagina lee el catalogo del
-// producto (`lib/pricing.js`).
+// desactualizada). Hoy la publica: desde el 2026-12-05 es un precio por nomina
+// con sus tramos en `lib/study_price.js` (antes, el catalogo de planes de la API).
 //
 // Lleva `?lang=` desde el 2026-09-23: sin el parametro la app elegia el idioma
 // por el navegador, asi que quien leia el sitio en ingles con el navegador en

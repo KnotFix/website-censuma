@@ -1,7 +1,9 @@
 import { DOCS_NAV } from "@/content/docs/nav";
 import { LEGAL_NAV } from "@/content/legal/nav";
 import { RESOURCES, resource_paths } from "@/content/resources/nav";
+import { fill, format_exact_price, format_number } from "@/lib/pricing";
 import { DEFAULT_LOCALE, LOCALES, site_config } from "@/lib/site_config";
+import { STUDY_MAX_PEOPLE, STUDY_TIERS, study_price } from "@/lib/study_price";
 
 /**
  * El texto de `/llms.txt`: el sitio resumido en Markdown para un asistente.
@@ -17,10 +19,11 @@ import { DEFAULT_LOCALE, LOCALES, site_config } from "@/lib/site_config";
  * alguien agrega una doc, y nadie se entera.
  *
  * **Lleva ademas lo que un asistente necesita para responder sin abrir nada
- * mas** (2026-12-02): los planes con su precio, las funciones y las preguntas
- * frecuentes. Sale de lo mismo que pinta el sitio (`pricing_cards`,
- * `included_groups`, `faq_items`), asi que no puede decir otra cosa. Los
- * precios caben porque la ruta se regenera cada hora, como `/pricing`.
+ * mas** (2026-12-02): el precio, las funciones y las preguntas frecuentes. Sale
+ * de lo mismo que pinta el sitio (`study_price`, `included_groups`,
+ * `faq_items`), asi que no puede decir otra cosa. Desde el 2026-12-05 el precio
+ * es por nomina y sus tramos viven en `lib/study_price.js`: ya no se lee el
+ * catalogo de planes de la API, y la ruta es estatica.
  *
  * Es una funcion pura y recibe las descripciones ya resueltas: quien abre los
  * `.mdx` es la ruta (`app/llms.txt/route.js`), y asi esto se puede probar sin
@@ -30,10 +33,8 @@ import { DEFAULT_LOCALE, LOCALES, site_config } from "@/lib/site_config";
  * @param {Record<string, object>} opts.dicts         diccionario por idioma
  * @param {Record<string, Record<string, string>>} opts.descriptions
  *        descripcion de cada doc: `descriptions[lang][slug]`
- * @param {Record<string, object[]>} [opts.cards]
- *        tarjetas de `pricing_cards` por idioma; sin catalogo, solo el enlace
  */
-export function llms_txt({ dicts, descriptions, cards = {} }) {
+export function llms_txt({ dicts, descriptions }) {
   const other_locales = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE);
   const names = { en: "English" };
   const lines = [
@@ -59,18 +60,18 @@ export function llms_txt({ dicts, descriptions, cards = {} }) {
     const base = `${site_config.domain}/${lang}`;
 
     // Precios va primero: es lo que mas se le pregunta a un asistente sobre un
-    // SaaS. Los montos salen del catalogo, nunca escritos aca.
+    // SaaS. Los montos salen de `lib/study_price.js`, nunca escritos aca.
     lines.push(`## ${dicts[lang].nav_pricing}${tag}`, "");
     lines.push(
       link_line(
-        dicts[lang].pricing_meta_title,
+        dicts[lang].study_price.meta_title,
         `${base}/pricing`,
-        dicts[lang].pricing_meta_description,
+        dicts[lang].study_price.meta_description,
       ),
     );
     lines.push("");
-    lines.push(...pricing_lines(cards[lang], dicts[lang]));
-    lines.push(`## ${dicts[lang].pricing_included_title}${tag}`, "");
+    lines.push(...pricing_lines(dicts[lang], lang));
+    lines.push(`## ${plain_title(dicts[lang].included_title_segments)}${tag}`, "");
     lines.push(...included_lines(dicts[lang]));
     lines.push(`## ${plain_title(dicts[lang].faq_title_segments)}${tag}`, "");
     lines.push(...faq_lines(dicts[lang]));
@@ -120,10 +121,9 @@ export function llms_full_path(lang) {
 }
 
 /**
- * Toda la documentacion de un idioma en un solo Markdown.
- *
- * Sin precios: se arma una sola vez en el build, y un monto quedaria viejo.
- * Los vigentes estan en `/llms.txt`.
+ * Toda la documentacion de un idioma en un solo Markdown, con el precio
+ * adelante: los tramos son codigo (`lib/study_price.js`), asi que armarlo una
+ * sola vez en el build no deja un monto viejo.
  *
  * @param {object} opts
  * @param {string} opts.lang
@@ -138,10 +138,13 @@ export function llms_full_txt({ lang, dict, docs }) {
     "",
     `> ${dict.meta_description}`,
     "",
-    `- [${dict.pricing_meta_title}](${base}/pricing)`,
+    `- [${dict.study_price.meta_title}](${base}/pricing)`,
     `- [llms.txt](${site_config.domain}/llms.txt)`,
     "",
-    `## ${dict.pricing_included_title}`,
+    `## ${dict.nav_pricing}`,
+    "",
+    ...pricing_lines(dict, lang),
+    `## ${plain_title(dict.included_title_segments)}`,
     "",
     ...included_lines(dict),
     `## ${plain_title(dict.faq_title_segments)}`,
@@ -180,20 +183,59 @@ export function mdx_to_markdown(source) {
     .trim();
 }
 
-function pricing_lines(cards, dict) {
-  if (!cards) return [];
+/** Los tamaños que se dan de ejemplo: el piso, los bordes de tramo y el maximo. */
+const EXAMPLE_PEOPLE = [50, 100, 250, 500, 1000, 2500];
+
+/**
+ * El precio en Markdown: los tramos, ejemplos ya calculados y las condiciones.
+ * Lo que en la pagina hace la calculadora, escrito para quien no la puede tocar.
+ */
+export function pricing_lines(dict, lang) {
+  const copy = dict.study_price;
+  const price = (cents) => format_exact_price(cents, lang);
+  const tier_rows = STUDY_TIERS.map((tier) => {
+    const range = fill(copy.range_to, {
+      from: format_number(tier.from, lang),
+      to: format_number(tier.to, lang),
+    });
+    const rate =
+      tier.flat_cents !== undefined
+        ? fill(copy.rate_flat, { rate: price(tier.flat_cents) })
+        : fill(copy.rate_each, { rate: price(tier.rate_cents) });
+    return `| ${range} | ${rate} |`;
+  });
+  const over = fill(copy.range_over, { people: format_number(STUDY_MAX_PEOPLE, lang) });
+
   return [
-    ...cards.flatMap((card) => [
-      `### ${card.title}`,
-      "",
-      [card.price, card.period].filter(Boolean).join(" ") +
-        (card.per_person ? ` (${card.per_person})` : "") +
-        `. ${card.description}`,
-      "",
-      ...card.features.map((feature) => `- ${feature}`),
-      "",
-    ]),
-    dict.pricing_currency_note,
+    `**${plain_title(copy.title_segments)}** ${copy.body}`,
+    "",
+    `### ${copy.breakdown_title}`,
+    "",
+    `| ${copy.col_range} | ${copy.col_price} |`,
+    "|---|---|",
+    ...tier_rows,
+    `| ${over} | ${copy.custom} |`,
+    "",
+    copy.llms.marginal,
+    fill(copy.custom_body, { people: format_number(STUDY_MAX_PEOPLE, lang) }),
+    "",
+    `### ${copy.llms.examples_title}`,
+    "",
+    ...EXAMPLE_PEOPLE.map(
+      (people) =>
+        `- ${fill(copy.llms.example, {
+          people: format_number(people, lang),
+          price: price(study_price(people).total_cents),
+        })}`,
+    ),
+    "",
+    `### ${copy.llms.conditions_title}`,
+    "",
+    `- ${copy.llms.free_account}`,
+    ...copy.conditions.map((condition) => `- ${condition}`),
+    ...copy.facts.map((fact) => `- ${fact}`),
+    `- ${copy.llms.messages}`,
+    `- ${copy.rates_note}`,
     "",
   ];
 }

@@ -212,8 +212,8 @@ export const DOCS_NAV = [
   },
   {
     // Administracion, no producto. Va casi al final porque nadie la lee para
-    // aprender a usar Censuma — se llega cuando hay que contratar, cuando un tope
-    // frena algo, o cuando el area de compras pregunta.
+    // aprender a usar Censuma: se llega cuando hay que pagar, cuando la nomina
+    // crece, o cuando el area de compras pregunta.
     id: "account",
     title: { es: "Cuenta", en: "Account" },
     items: [
@@ -221,7 +221,7 @@ export const DOCS_NAV = [
         slug: "account-and-plan",
         title: { es: "Cuenta y plan", en: "Account and plan" },
         published: "2026-08-17",
-        updated: "2026-12-02",
+        updated: "2026-12-05",
       },
       {
         // La pagina de CONFIANZA: no la lee el usuario del producto sino el
