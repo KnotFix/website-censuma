@@ -17,10 +17,11 @@ const en = {
     { label: "Analysis", href: "#weights" },
     { label: "FAQ", href: "#faq" },
   ],
-  // "Start free" and not "Start": a link that only says "Start" counts as
-  // generic link text for search engines (same bin as "click here"), and
-  // "free" is the word that earns the click.
-  nav_cta: "Start free",
+  // The main button of the site opens the DEMO since 2026-12-05 (owner's
+  // decision, for the Product Hunt launch): seeing the product running is the
+  // first step, and signing up goes through "Join". "View demo" and not just
+  // "Demo": a link needs a verb and an object to read as an action.
+  nav_cta: "View demo",
   // Kept OUT of `nav_links`: the items in that list are anchors on the home
   // page, and this is the `/en/docs` ROUTE. In the navbar it is a direct link,
   // between "Pricing" and "Resources". See `lib/nav_menu.js`.
@@ -32,9 +33,10 @@ const en = {
   // the footer. The only section with a translated slug (`/es/recursos`): see
   // `content/resources/nav.js`.
   nav_resources: "Resources",
-  // The secondary link to the app, for people who already have an account. It
-  // goes to the app ROOT, which shows the login when signed out.
-  nav_login: "Log in",
+  // The link to the app ROOT, which shows the login when signed out and from
+  // there lets a new visitor create an account. Since 2026-12-05 it says
+  // "Join" (owner's decision): it is the way in for new and existing users.
+  nav_login: "Join",
 
   // Hero
   hero_title: "Your company's climate, measured by the people who live it",
@@ -67,7 +69,7 @@ const en = {
     { text: "satisfaction", tone: "strong" },
     { text: "by segment." },
   ],
-  hero_cta_primary: "Start free",
+  hero_cta_primary: "View demo",
   hero_cta_secondary: "See how it works",
 
   // The panel under the CTAs: one capture and three cards floating over it.
@@ -514,12 +516,12 @@ const en = {
           body: "The tablet collects without internet and uploads the responses when the signal is back.",
         },
         {
-          title: "Reminders",
-          body: "They only reach people who have not answered yet.",
-        },
-        {
           title: "Each branch in its language",
           body: "The invitation and the survey arrive in the branch's language, out of eight. Questions you write go out exactly as you wrote them.",
+        },
+        {
+          title: "Reminders",
+          body: "They only reach people who have not answered yet.",
         },
         {
           title: "Anonymous by design",
@@ -782,7 +784,7 @@ const en = {
   ],
   final_cta_body:
     "Create your account, upload your roster, and measure. Training is included when you hire us.",
-  final_cta_button: "Start free",
+  final_cta_button: "View demo",
 
   // Docs. Only the chrome lives here: the titles and prose of each page live
   // in `src/content/docs/**.mdx` and in `docs/nav.js`. Putting long-form text

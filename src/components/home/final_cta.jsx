@@ -91,7 +91,7 @@ export function FinalCta({ lang, dict }) {
                 size="lg"
                 className="cta-key h-11 w-full px-6 text-base"
               >
-                <a href={site_config.register_url(lang)} data-track="final_cta_start">
+                <a href={site_config.demo_url(lang)} data-track="final_cta_demo">
                   {dict.final_cta_button}
                   <ArrowRight
                     aria-hidden="true"

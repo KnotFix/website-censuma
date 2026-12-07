@@ -142,12 +142,11 @@ export function MobileMenu({ lang, dict, menu }) {
           )}
 
           {/* Para quien ya tiene cuenta. Debajo de la navegacion y arriba del
-              CTA, como en la barra. `data-login`: ver `site_config.login_url`. */}
+              CTA, como en la barra. «Unirse»: ver `site_config.login_url`. */}
           <div className="mt-2 border-t border-border pt-2">
             <a
               href={site_config.login_url}
-              data-login=""
-              data-track="mobile_nav_login"
+              data-track="mobile_nav_join"
               data-track-location="mobile_menu"
               className={cn(LINK_CLASS, "text-muted-foreground")}
             >
@@ -156,8 +155,8 @@ export function MobileMenu({ lang, dict, menu }) {
           </div>
           <Button asChild className="mt-2">
             <a
-              href={site_config.register_url(lang)}
-              data-track="mobile_nav_start"
+              href={site_config.demo_url(lang)}
+              data-track="mobile_nav_demo"
               data-track-location="mobile_menu"
             >
               {dict.nav_cta}
