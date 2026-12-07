@@ -476,9 +476,9 @@ Planas por sección, con prefijo de sección. **`es.js` y `en.js` tienen exactam
 nav_product        «Producto»: el titulo del desplegable con las nav_links
 nav_links[]        { label, href }   href es un ancla: "#how". Son los items
                    de «Producto» y la primera columna del pie
-nav_cta            "Empezar gratis": va a /registro (site_config.register_url)
-nav_login          «Iniciar sesion»: enlace secundario a la raiz de la app
-                   (site_config.login_url). Lleva `data-login`
+nav_cta            "Ver demo": va a /demo (site_config.demo_url), desde el 2026-12-05
+nav_login          «Unirse»: enlace a la raiz de la app, donde se entra o se
+                   crea la cuenta (site_config.login_url). Sin `data-login`
 nav_docs           el link a la documentacion. SUELTO y no dentro de
                    nav_links: esa lista son anclas. En el navbar es un
                    enlace directo entre Precios y Recursos. Ver documentation.md
@@ -3503,10 +3503,10 @@ se elige con `resolvedTheme` de next-themes.
 | `data-section` | atributo | id de una seccion de la home para `section_view` |
 | `data-login` | atributo | marca un enlace a la raiz de la app que NO es registro («Iniciar sesion»): el listener no emite `begin_sign_up` |
 
-Los ids vigentes de `data-track`: `hero_start`, `hero_how_it_works`, `nav_start`,
-`nav_pricing`, `nav_docs`, `nav_login`, `mobile_nav_start`, `mobile_nav_pricing`,
-`mobile_nav_docs`, `mobile_nav_login`,
-`final_cta_start`, `footer_whatsapp`, `footer_email`, `footer_instagram`, `footer_facebook`,
+Los ids vigentes de `data-track`: `hero_demo`, `hero_how_it_works`, `nav_demo`,
+`nav_pricing`, `nav_docs`, `nav_join`, `mobile_nav_demo`, `mobile_nav_pricing`,
+`mobile_nav_docs`, `mobile_nav_join`,
+`final_cta_demo`, `footer_whatsapp`, `footer_email`, `footer_instagram`, `footer_facebook`,
 `footer_youtube`, `whatsapp_float`, `pricing_sales` («Hablar con ventas» en `/pricing`), `faq_01`..`faq_08`, `nav_resources`, `mobile_nav_resources`,
 `article_start` («Creá tu cuenta gratis» al pie de un articulo). `template_download`,
 `template_start` y `template_faq_*` se fueron el 2026-10-21 con la plantilla de Excel.

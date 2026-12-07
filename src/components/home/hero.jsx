@@ -158,7 +158,7 @@ export function Hero({ lang, dict }) {
                   size="lg"
                   className="cta-key h-11 w-full px-6 text-base"
                 >
-                  <a href={site_config.register_url(lang)} data-track="hero_start">
+                  <a href={site_config.demo_url(lang)} data-track="hero_demo">
                     {dict.hero_cta_primary}
                     <ArrowRight
                       aria-hidden="true"

@@ -69,7 +69,7 @@ export function Navbar({ lang, dict, section_base = "" }) {
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* Debajo de sm el idioma y el tema viven en el menu movil, para que
-              en la barra entren la marca, «Empezar gratis» y la hamburguesa.
+              en la barra entren la marca, «Ver demo» y la hamburguesa.
               Es la unica copia visible ahi: si se saca de los dos lados, el
               sitio bilingue se queda sin conmutador. */}
           <div className="hidden sm:block">
@@ -78,13 +78,13 @@ export function Navbar({ lang, dict, section_base = "" }) {
           <div className="hidden sm:block">
             <ThemeToggle dict={chrome} />
           </div>
-          {/* Secundario a proposito: un enlace de texto, no un boton, para que
-              no le compita a «Empezar gratis». `data-login` le avisa a la
-              medicion que esto no es un registro: ver `site_config.login_url`. */}
+          {/* «Unirse» (2026-12-05): un enlace de texto, no un boton, para que
+              no le compita a «Ver demo». Va a la raiz de la app, donde se
+              entra o se crea la cuenta, asi que SIN `data-login`: la medicion
+              lo cuenta como intencion de alta (ver `site_config.login_url`). */}
           <a
             href={site_config.login_url}
-            data-login=""
-            data-track="nav_login"
+            data-track="nav_join"
             data-track-location="navbar"
             className="nav-key hidden whitespace-nowrap rounded-md px-2 py-2 text-sm xl:px-2.5 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:inline-flex"
           >
@@ -100,8 +100,8 @@ export function Navbar({ lang, dict, section_base = "" }) {
             className="cta-key-flat h-9 px-2.5 text-[13px] sm:px-3 sm:text-sm xl:px-5"
           >
             <a
-              href={site_config.register_url(lang)}
-              data-track="nav_start"
+              href={site_config.demo_url(lang)}
+              data-track="nav_demo"
               data-track-location="navbar"
             >
               {dict.nav_cta}

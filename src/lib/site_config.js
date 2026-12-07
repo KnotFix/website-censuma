@@ -28,18 +28,20 @@ export const site_config = {
   app_url: (process.env.NEXT_PUBLIC_APP_URL || "https://app.censuma.com").replace(/\/$/, ""),
 };
 
-// «Iniciar sesion» del navbar: la raiz de la app, que sin sesion muestra el login
-// de Clerk (la app no tiene una ruta `/login` aparte). Va SIN `?lang=` a
+// «Unirse» del navbar (antes «Iniciar sesion», cambiado el 2026-12-05 por
+// decision del usuario): la raiz de la app, que sin sesion muestra el login
+// de Clerk, y desde ahi se crea la cuenta (la app no tiene una ruta `/login` aparte). Va SIN `?lang=` a
 // proposito: la app guarda ese parametro como preferencia, y a quien ya tiene
 // cuenta le pisaria el idioma que eligio adentro con el del sitio.
 //
-// Para la medicion se distingue del registro por el atributo `data-login` del
-// enlace y no solo por la URL: ver `analytics_listener`.
+// Desde el 2026-12-05 el navbar NO le pone `data-login`: «Unirse» es la puerta
+// de alta y se mide como `begin_sign_up`. El atributo sigue soportado en
+// `analytics_listener` para un enlace que sea solo de entrada.
 site_config.login_url = `${site_config.app_url}/`;
 
-// El registro del producto, con el idioma del sitio. Lo usan todos los
-// «Empezar gratis» (navbar, menu movil, hero, cierre de la home, articulos) y
-// los botones de la pagina de precios.
+// El registro del producto, con el idioma del sitio. Lo usan los articulos y
+// los botones de la pagina de precios. Los botones principales (navbar, menu
+// movil, hero y cierre de la home) van a la DEMO desde el 2026-12-05.
 //
 // Hasta el 2026-10-12 era tambien el destino del «Precios» del navbar, porque
 // el sitio no publicaba la lista (decision del 2026-09-13: dos copias son una

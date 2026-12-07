@@ -19,10 +19,11 @@ const es = {
     { label: "Análisis", href: "#weights" },
     { label: "Preguntas frecuentes", href: "#faq" },
   ],
-  // «Empezar gratis» y no «Empezar»: a un enlace que dice solo «Empezar» el
-  // buscador lo cuenta como texto genérico (mismo cajón que «clic acá»), y
-  // «gratis» es además el dato que decide el clic.
-  nav_cta: "Empezar gratis",
+  // El botón principal del sitio abre la DEMO desde el 2026-12-05 (decisión
+  // del usuario, para el lanzamiento en Product Hunt): ver el producto andando
+  // es el primer paso, y el alta va por «Unirse». «Ver demo» y no solo «Demo»:
+  // un enlace necesita verbo y objeto para leerse como acción.
+  nav_cta: "Ver demo",
   // Va SUELTA y no dentro de `nav_links`: los items de esa lista son anclas de
   // la home, y esta es la RUTA `/es/docs`. En el navbar es un enlace directo,
   // entre «Precios» y «Recursos». Ver `lib/nav_menu.js`.
@@ -34,9 +35,10 @@ const es = {
   // pie. Es la única sección con el slug traducido (`/en/resources`): ver
   // `content/resources/nav.js`.
   nav_resources: "Recursos",
-  // El enlace secundario a la app, para quien ya tiene cuenta. Va a la RAÍZ de
-  // la app, que sin sesión muestra el login.
-  nav_login: "Iniciar sesión",
+  // Va a la RAÍZ de la app, que sin sesión muestra el login y desde ahí deja
+  // crear la cuenta. Desde el 2026-12-05 dice «Unirse» (decisión del usuario):
+  // es la puerta para quien ya tiene cuenta y para quien no.
+  nav_login: "Unirse",
 
   // Hero
   hero_title: "El clima de tu empresa, medido por quienes lo viven",
@@ -69,7 +71,7 @@ const es = {
     { text: "satisfacción", tone: "strong" },
     { text: "laboral por segmento." },
   ],
-  hero_cta_primary: "Empezar gratis",
+  hero_cta_primary: "Ver demo",
   hero_cta_secondary: "Ver cómo funciona",
 
   // El panel bajo los CTA: una captura y tres tarjetas que flotan encima.
@@ -521,12 +523,12 @@ const es = {
           body: "La tablet recolecta sin internet y sube las respuestas cuando vuelve la señal.",
         },
         {
-          title: "Recordatorios",
-          body: "Le llegan solo a quien todavía no respondió.",
-        },
-        {
           title: "Cada rama en su idioma",
           body: "La invitación y la encuesta llegan en el idioma de la rama, entre ocho. Las preguntas que escribís vos salen tal como las escribiste.",
+        },
+        {
+          title: "Recordatorios",
+          body: "Le llegan solo a quien todavía no respondió.",
         },
         {
           title: "Anonimato por diseño",
@@ -831,7 +833,7 @@ const es = {
   ],
   final_cta_body:
     "Creá tu cuenta, subí la nómina y medí. Al contratarnos, la capacitación va incluida.",
-  final_cta_button: "Empezar gratis",
+  final_cta_button: "Ver demo",
 
   // Documentación. Acá va SOLO el chrome: los títulos y la prosa de cada
   // página viven en `src/content/docs/**.mdx` y en `docs/nav.js`. Meter texto
