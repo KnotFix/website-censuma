@@ -518,6 +518,10 @@ const en = {
           body: "They only reach people who have not answered yet.",
         },
         {
+          title: "Each branch in its language",
+          body: "The invitation and the survey arrive in the branch's language, out of eight. Questions you write go out exactly as you wrote them.",
+        },
+        {
           title: "Anonymous by design",
           body: "Who answered and what was answered are stored with no link between them. No group is shown below the minimum number of responses.",
         },
@@ -768,7 +772,7 @@ const en = {
     {
       question: "Which languages is it available in?",
       answer:
-        "The platform and the reports are available in eight languages: Spanish, English, Portuguese, French, German, Italian, Chinese and Japanese. Each person on your team picks their own.",
+        "The platform and the reports are available in eight languages: Spanish, English, Portuguese, French, German, Italian, Chinese and Japanese. Each person on your team picks their own, and each employee gets the survey in the language of their branch, at the kiosk too.",
     },
     {
       question: "How long does it take to get running?",

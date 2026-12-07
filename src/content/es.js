@@ -525,6 +525,10 @@ const es = {
           body: "Le llegan solo a quien todavía no respondió.",
         },
         {
+          title: "Cada rama en su idioma",
+          body: "La invitación y la encuesta llegan en el idioma de la rama, entre ocho. Las preguntas que escribís vos salen tal como las escribiste.",
+        },
+        {
           title: "Anonimato por diseño",
           body: "Quién respondió y qué se respondió se guardan sin vínculo. Ningún grupo se muestra por debajo del mínimo de respuestas.",
         },
@@ -790,7 +794,7 @@ const es = {
     {
       question: "¿En qué idiomas está?",
       answer:
-        "La plataforma y los reportes están en ocho idiomas: español, inglés, portugués, francés, alemán, italiano, chino y japonés. Cada persona de tu equipo elige el suyo.",
+        "La plataforma y los reportes están en ocho idiomas: español, inglés, portugués, francés, alemán, italiano, chino y japonés. Cada persona de tu equipo elige el suyo, y la encuesta le llega a cada empleado en el idioma de su rama, también en el kiosco.",
     },
     {
       question: "¿Cuánto lleva ponerlo en marcha?",

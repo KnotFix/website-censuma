@@ -78,7 +78,7 @@ export const DOCS_NAV = [
           en: "Running the survey: the kiosk",
         },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        updated: "2026-12-07",
       },
       {
         slug: "roles",
@@ -97,7 +97,7 @@ export const DOCS_NAV = [
         slug: "org-tree",
         title: { es: "El árbol organizacional", en: "The org tree" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        updated: "2026-12-07",
       },
       {
         slug: "questionnaires",
@@ -106,13 +106,13 @@ export const DOCS_NAV = [
           en: "Questionnaires and inheritance",
         },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        updated: "2026-12-07",
       },
       {
         slug: "models",
         title: { es: "Modelos teóricos", en: "Theoretical models" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        updated: "2026-12-07",
       },
       {
         slug: "study-lifecycle",
@@ -267,7 +267,7 @@ export const DOCS_NAV = [
           en: "Getting invitations delivered",
         },
         published: "2026-12-01",
-        updated: "2026-12-01",
+        updated: "2026-12-07",
       },
     ],
   },
@@ -282,7 +282,7 @@ export const DOCS_NAV = [
         title: { es: "Glosario", en: "Glossary" },
         published: "2026-08-17",
         // 2026-12-01: "Plan de accion" y el gerente que escribe sus planes.
-        updated: "2026-12-01",
+        updated: "2026-12-07",
       },
       {
         slug: "roster-format",
