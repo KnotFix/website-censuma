@@ -3,7 +3,7 @@ const es = {
   // El título lleva «encuestas de clima laboral» porque es lo que la gente
   // escribe en el buscador; «por segmento» es lo que nos distingue. Menos de
   // 60 caracteres, para que no se corte en el resultado.
-  meta_title: "Censuma — Encuestas de clima laboral por segmento",
+  meta_title: "Censuma | Encuestas de clima laboral por segmento",
   // La descripción se usa también como texto de la tarjeta de Open Graph
   // (`opengraph-image.js`), así que tiene que seguir cabiendo en cuatro
   // renglones a 52px.
@@ -546,6 +546,10 @@ const es = {
         {
           title: "Histórico",
           body: "La evolución de cada índice, categoría y pregunta, estudio a estudio.",
+        },
+        {
+          title: "Consolidar estudios",
+          body: "Medí cada área cuando le convenga y después juntá sus estudios en uno de la rama de arriba, sin volver a encuestar.",
         },
         {
           title: "Metas de mejora",

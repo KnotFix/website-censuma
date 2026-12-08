@@ -62,7 +62,7 @@ export function page_metadata({
 
   return {
     // La home NO declara `title`: usa el `default` del layout, que ya lleva la
-    // marca. Las demas pasan por la plantilla `%s — Censuma`.
+    // marca. Las demas pasan por la plantilla `%s | Censuma`.
     ...(title ? { title } : {}),
     description,
     alternates: {
@@ -92,9 +92,9 @@ export function page_metadata({
   };
 }
 
-/** "Aplicar la encuesta: el kiosco" -> "Aplicar la encuesta: el kiosco — Censuma" */
+/** "Aplicar la encuesta: el kiosco" -> "Aplicar la encuesta: el kiosco | Censuma" */
 export function branded_title(title) {
-  return `${title} — ${site_config.product}`;
+  return `${title} | ${site_config.product}`;
 }
 
 /**
