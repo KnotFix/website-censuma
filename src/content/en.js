@@ -2,7 +2,7 @@ const en = {
   // <title> and meta description of the home page: what the search engine
   // shows. "Workplace climate surveys" is what people type; "by segment" is
   // what sets us apart. Under 60 characters so it does not get cut off.
-  meta_title: "Censuma — Workplace climate surveys by segment",
+  meta_title: "Censuma | Workplace climate surveys by segment",
   // Also the text of the Open Graph card (`opengraph-image.js`), so it has
   // to keep fitting in four lines at 52px.
   meta_description:
@@ -541,6 +541,10 @@ const en = {
           body: "How every index, category and question evolves, study after study.",
         },
         {
+          title: "Consolidating studies",
+          body: "Measure each area whenever suits it, then bring its studies together into one for the branch above, without surveying anyone again.",
+        },
+        {
           title: "Improvement targets",
           body: "A target per branch and per index, compared with the next result.",
         },
@@ -603,7 +607,7 @@ const en = {
   // how we do it, not what the reader gets. The four charts below already show
   // the tree; the copy has to say what it is good for.
   scale_body:
-    "You don't adapt to our system: the system adapts to your company. Company, branches, departments, and areas, however they are set up today. Open a branch tomorrow and you just add it — the history of what you already measured stays intact.",
+    "You don't adapt to our system: the system adapts to your company. Company, branches, departments, and areas, however they are set up today. Open a branch tomorrow and you just add it: the history of what you already measured stays intact.",
   // Four organizations, smallest to largest. Each chart is drawn from `tree`:
   // a node with children, recursive.
   scale_orgs: [
@@ -717,7 +721,7 @@ const en = {
     {
       question: "Can anyone see what I answered?",
       answer:
-        "No. Responses are detached from identity: tokens are issued per segment, never per name. People answer honestly only when they know they can't be identified, and that isn't a promise — it's how the system is built.",
+        "No. Responses are detached from identity: tokens are issued per segment, never per name. People answer honestly only when they know they can't be identified, and that isn't a promise. It's how the system is built.",
     },
     {
       question: "What if my team is very small?",

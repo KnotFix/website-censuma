@@ -85,7 +85,8 @@ export const DOCS_NAV = [
         title: { es: "Roles y permisos", en: "Roles and permissions" },
         published: "2026-08-17",
         // 2026-12-01: el gerente escribe los planes de accion de su rama.
-        updated: "2026-12-01",
+        // 2026-12-08: consolidar estudios es de titular y administrador.
+        updated: "2026-12-08",
       },
     ],
   },
@@ -161,7 +162,22 @@ export const DOCS_NAV = [
         slug: "history",
         title: { es: "La serie histórica", en: "The historical series" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        // 2026-12-08: el consolidado en la serie, sin contar doble.
+        updated: "2026-12-08",
+      },
+      {
+        // Va despues de "history" porque un consolidado es, sobre todo, una
+        // forma de leer junto lo que se midio por separado, y su efecto en la
+        // serie es lo primero que hay que entender.
+        //
+        // Lo que afirma sale de `estudios/cierre/consolidar.py`,
+        // `services/consolidado.py` y `paginas/consolidar.tsx` del producto, y
+        // de `estudios.consolidar` en sus catalogos (etiquetas de pantalla). En
+        // produccion desde el 2026-12-05 (merge ce0331f); la pagina llego tarde.
+        slug: "consolidated-studies",
+        title: { es: "Consolidar estudios", en: "Consolidating studies" },
+        published: "2026-12-08",
+        updated: "2026-12-08",
       },
     ],
   },
@@ -282,7 +298,8 @@ export const DOCS_NAV = [
         title: { es: "Glosario", en: "Glossary" },
         published: "2026-08-17",
         // 2026-12-01: "Plan de accion" y el gerente que escribe sus planes.
-        updated: "2026-12-07",
+        // 2026-12-08: "Consolidado".
+        updated: "2026-12-08",
       },
       {
         slug: "roster-format",
