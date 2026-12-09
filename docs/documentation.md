@@ -359,8 +359,9 @@ Cuenta
 >
 > **Dos cosas de esa página no están en la pantalla de precios y son deliberadas:**
 > el **excedente de nómina** (se puede pasar el tope incluido pagando por cabeza hasta un
-> techo, y se factura aparte del cobro anual) y el **estado «solo lectura»** (los
-> resultados y el histórico quedan disponibles para siempre). Las dos salen de
+> techo, y se factura aparte del cobro anual) y el **año vencido** (desde el 2026-12-09
+> la cuenta funciona como la cuenta gratis: configura todo y no lanza, y los resultados y
+> el histórico quedan disponibles para siempre; antes era «solo lectura»). Las dos salen de
 > `facturacion/services.py` y las dos son argumentos de venta que hoy no se dicen en
 > ningún lado. Si la pantalla de precios cambia, esta página y aquella se desincronizan
 > **en silencio** — no hay verificación que las ate.
@@ -598,7 +599,7 @@ una ayuda que miente es peor que no tenerla, porque quien la lee deja de mirar l
 | ~~**Estados de nómina propios y antigüedad mínima**~~ | **CERRADO el 2026-09-12**: los estados de la nómina son del cliente (Configuración → Nómina → Estados), con la casilla «Puede recibir encuestas» como único criterio del muestreo y del tope del plan, más dos papeles («Para los nuevos», «Para quien se va»); la antigüedad mínima del muestreo se configura en Configuración → General (3 meses por defecto, 0 a 60) | ya no es un hueco. Se documenta en `roster-format` (sección «Los estados de la nómina»), `first-study` (qué vuelve elegible a alguien, en el paso de alcance), `account-and-plan` (qué cuenta el tope) y `glossary` («Elegible», «Antigüedad mínima», «Estado de nómina»). Hasta ese día `account-and-plan` y `roster-format` hablaban de «activo» e «inactivo» como si fueran fijos |
 | ~~**eNPS**~~ | **CERRADO el 2026-09-11**: switch «Medir eNPS» por organización que agrega una Sección 4 con una pregunta base fija de 0 a 10 (más seguidoras), molde propio en «Por pregunta» y KPI en el Resumen del estudio | ya no es un hueco. Se documenta en `question-types` (la Sección 4, sus tramos y sus reglas) y en `reading-results` (cómo leerlo y su semáforo propio) |
 
-| **Resumen semanal de planes de acción** | ABIERTO desde el 2026-12-01: `manage.py enviar_resumen_planes` existe en el producto, pero su cron no está programado en producción y no hay «no quiero recibir esto» | `action-plans` documenta solo el aviso al responsable, que sí sale. El día que el cron corra, la sección «Avisos por correo» suma el resumen (vencidas y las que vencen en 7 días, a quién le llega) |
+| **Resumen semanal de planes de acción** | ABIERTO desde el 2026-12-01: `manage.py enviar_resumen_planes` existe en el producto, pero su cron no está programado en producción y no hay «no quiero recibir esto» | `action-plans` documenta solo el aviso al responsable, que sí sale. El día que el cron corra, la sección «Avisos por correo» suma el resumen (vencidas y las que vencen en 7 días, a quién le llega; no le llega a la cuenta con el año vencido, que como la cuenta gratis no edita planes) |
 
 > Cuando cualquiera de los dos se cierre, la página correspondiente es **parte de ese cambio**, no un
 > pendiente posterior. Es la misma disciplina que ata `ayuda.json` a las reglas del backend.

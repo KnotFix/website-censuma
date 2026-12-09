@@ -8,6 +8,9 @@ const nextConfig = {
   // de dependencias. Sin esto, la imagen pesaria lo que pesa `node_modules`.
   output: "standalone",
   reactCompiler: true,
+  // Sin `X-Powered-By: Next.js`: no le regalamos a un escaner que framework
+  // corre aca (SEG-C6-sitio-sin-encabezados-de-seguridad).
+  poweredByHeader: false,
   // **Aca vivia `images.remotePatterns`** con `i.ytimg.com`, la miniatura del
   // video del hero. El video se retiro y el sitio no tiene host externo de
   // imagenes: next/image responde 400 a cualquier URL remota, y es lo que se
@@ -60,8 +63,48 @@ const nextConfig = {
     ];
   },
 
+  // **Encabezados de seguridad en TODO el sitio** (SEG-C6-sitio-sin-encabezados-
+  // de-seguridad, auditoria del 2026-12-08). El sitio escribe en `.censuma.com`
+  // las cookies de consentimiento y de UTM que la app lee para decidir que se
+  // le informa a Google y a Meta: sin `frame-ancestors`, una pagina ajena metia
+  // el sitio en un iframe invisible y le hacia apretar «Aceptar todo» a alguien
+  // que no lo vio (clickjacking). Son los mismos de la app
+  // (`Proyecto/Front-End/seguridad-headers.conf`):
+  // - HSTS arranca en UN DIA, como la app: si el HTTPS fallara, quien ya lo
+  //   recibio no podria entrar hasta que venza. Confirmado que todo anda, se
+  //   sube a `max-age=31536000` (365 dias). Sin `includeSubDomains` ni `preload`
+  //   hasta revisar que todos los subdominios tienen HTTPS.
+  // - Nadie enmarca el sitio (`DENY` + `frame-ancestors 'none'`). El `<iframe>`
+  //   de GTM del `<noscript>` (`tag_manager.jsx`) es un HIJO, no un ancestro: no
+  //   lo afecta. El sitio no se enmarca a si mismo.
+  // - `Permissions-Policy` apaga camara, microfono y ubicacion: el sitio no usa
+  //   ninguna.
+  // El CSP lleva solo esas tres directivas a proposito: uno completo (scripts,
+  // conexiones) tendria que listar todo lo que corre por GTM, que se cambia
+  // desde el panel de GTM sin tocar este repo.
+  //
+  // ⚠️ Next COMBINA las reglas: a `/clips/...` le tocan estas Y su
+  // `Cache-Control` de abajo (claves distintas, no se pisan). Si dos reglas
+  // pusieran la MISMA clave, gana la ultima. Red: `test/headers.test.js`.
   async headers() {
     return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=86400" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+          },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
       {
         source: "/clips/:path*",
         headers: [

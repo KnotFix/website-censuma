@@ -281,7 +281,7 @@ como pendiente**: si algo de esto cambia en el producto, cambia acá y en los se
 | Prueba gratis | 30 días naturales, **sin tarjeta** | `facturacion/models.py::DIAS_TRIAL` |
 | Qué NO permite la prueba | Solo **lanzar un estudio**; configurar todo lo demás sí, y sin topes de plan | `ESTADOS_CON_LANZAMIENTO`, `services._topes_aplican` |
 | Conversión automática | **Imposible**: no hay medio de pago registrado | `iniciar_contratacion` es un acto expreso |
-| Al vencer sin contratar | **Solo lectura permanente**, no «sin acceso» ni borrado | `services.estado_efectivo` → `archivo` |
+| Al vencer el año pagado sin renovar | **Funciona como la cuenta gratis** (decisión del usuario, 2026-12-09; antes era solo lectura): configura todo y no lanza; los resultados se consultan y descargan sin límite de tiempo, sin borrado ni bloqueo | `services.estado_efectivo` → `archivo`, que está en `ESTADOS_CON_ESCRITURA` y no en `ESTADOS_CON_LANZAMIENTO` |
 | Moneda e IVA | USD; con Polar como *merchant of record* el impuesto que corresponda lo liquida y lo cobra Polar | `facturacion/0007`, `PASARELA` |
 | Periodicidad | **Anual adelantada**, un solo SKU | `Plan.precio_anual_centavos` |
 | Cobro fallido | 14 días naturales de gracia con servicio completo | `services.DIAS_GRACIA` |
@@ -624,7 +624,7 @@ como base de transferencia hacia la Unión. Si alguna de estas tres respuestas v
 | Respaldos | Diarios, **2 días** de retención (default de PlanetScale) |
 | Modelo comercial | Suscripción **anual adelantada**, un solo SKU, en **USD** |
 | Prueba gratis | **30 días naturales, sin tarjeta.** No convierte sola: no hay medio de pago registrado |
-| Al vencer sin contratar | **Solo lectura permanente** — ni borrado ni bloqueo |
+| Al vencer el año pagado sin renovar | **Funciona como la cuenta gratis**: configura todo, no lanza, y conserva sus resultados sin borrado ni bloqueo (desde el 2026-12-09; antes, solo lectura) |
 | Reembolsos | **No hay.** La cancelación corre hasta el fin del período pagado |
 | Impuestos | Los liquida y cobra **Polar** como *merchant of record* |
 | Cobro fallido | 14 días naturales de gracia con servicio completo |
