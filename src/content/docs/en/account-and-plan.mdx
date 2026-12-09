@@ -1,7 +1,7 @@
 export const meta = {
   title: "Account and plan",
   description:
-    "The free account, how the payroll price is calculated, when you pay, what happens if payroll grows, at renewal or on cancelling, and what stays read-only.",
+    "The free account, how the payroll price is calculated, when you pay, what happens if payroll grows, at renewal or on cancelling, and what happens to your account when the year runs out.",
 };
 
 This page explains how you pay for Censuma: what you do for free, how the price is
@@ -25,7 +25,9 @@ with your real data, not with a demo. There is no deadline: the account stays th
 until you decide to pay.
 
 What the free account does not allow is **opening collection**. Launching a study
-requires paying for the year.
+requires paying for the year. Action plans cannot be created or edited either, and the
+AI [import assistant](/en/docs/roster-format#the-import-assistant) can be used 3 times
+a day (30 with the paid year).
 
 > **You pay to launch.** All the configuration work, which is the part that takes the
 > most effort, is done for free, and your draft stays saved exactly as it is. When you
@@ -141,26 +143,30 @@ for resending:
 
 | Status | Configure | Launch | Read results |
 |---|---|---|---|
-| **Free account** | Yes | No | Yes |
+| **Free account** (also once the year has run out) | Yes | No | Yes |
 | **Active** | Yes | Yes | Yes |
 | **Payment pending** | Yes | Yes | Yes |
-| **Read-only** | No | No | **Yes** |
 
 **Payment pending** is the 14-day period that follows a charge that did not go through.
 During that period everything works normally. It is a notice for you to check the
 payment method, not a penalty. Most failed charges are due to an expired card and not to
 a decision to leave, and cutting access on day one would treat both cases the same.
 
-## «Read-only» deletes nothing
+## If the year runs out, the account works like the free account
 
-When the subscription ends without renewing, the account goes read-only:
+When the subscription ends without renewing, the account goes back to working like
+[the free account](#the-free-account). You can keep **configuring everything**: the
+roster (import assistant included), the tree, the questionnaires, the sample and study
+drafts. What you cannot do, just as with the free account, is **launch a study** or
+create and edit action plans until you pay for the year again. The plans you already
+have can still be viewed.
 
 > **Your results and your history stay available to consult and download, forever.**
 > They are not deleted, not degraded and not hidden behind a payment.
 
-What you cannot do is **configure or launch new studies** until you pay for the year
-again. What you already measured is yours. A climate history that disappeared when an
-invoice lapsed would not do its job.
+What you already measured is yours. A climate history that disappeared when an invoice
+lapsed would not do its job. And since configuration stays open, you can get your next
+study ready before paying: when you pay for the year, you launch.
 
 ## Cancelling
 
@@ -170,7 +176,8 @@ is refunded.
 
 Your account **stays active until the year you already paid for ends**, with everything
 working: you can launch, run and close studies right up to the last day. When that day
-comes, the account goes read-only and your results stay available. **There is no
+comes, the account works like the free account: you keep configuring, your results stay
+available, and launching requires paying for the year again. **There is no
 refund** for the months that were left.
 
 Cancelling does not entitle you to the payment-pending period. That period exists for
@@ -185,7 +192,7 @@ clear before you do either:
 | | Cancel | Delete |
 |---|---|---|
 | What it does | The year is not renewed | Everything is erased |
-| Your results | Kept, read-only | Destroyed |
+| Your results | Kept, to consult and download | Destroyed |
 | Can it be undone? | Yes: pay again | **No** |
 
 **Only the account owner can delete it.** Being an admin is not enough: deleting the
@@ -215,4 +222,5 @@ subscription. After the account is deleted there is nowhere to recover them from
 > exchange, exporting beforehand is your responsibility.
 
 If what you want is to stop paying without losing anything, the option is
-[cancelling](#cancelling): the account becomes read-only and your results stay available.
+[cancelling](#cancelling): the account works like the free account and your results stay
+available.

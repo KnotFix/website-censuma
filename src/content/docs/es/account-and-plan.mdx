@@ -1,7 +1,7 @@
 export const meta = {
   title: "Cuenta y plan",
   description:
-    "La cuenta gratis, cómo se calcula el precio por nómina, cuándo se paga, qué pasa si la nómina crece, al renovar o al cancelar, y qué queda en solo lectura.",
+    "La cuenta gratis, cómo se calcula el precio por nómina, cuándo se paga, qué pasa si la nómina crece, al renovar o al cancelar, y qué pasa con tu cuenta cuando vence el año.",
 };
 
 Esta página explica cómo se paga Censuma: qué hacés gratis, cómo se calcula el precio,
@@ -24,7 +24,9 @@ datos reales, no con una demo. No hay un plazo que se termine: la cuenta queda a
 que decidas pagar.
 
 Lo que la cuenta gratis no permite es **abrir la recolección**. Para lanzar un estudio
-hace falta pagar el año.
+hace falta pagar el año. Tampoco se pueden crear ni editar planes de acción, y el
+[asistente de importación](/es/docs/roster-format#el-asistente-de-importación) con
+inteligencia artificial se puede usar 3 veces por día (con el año pagado, 30).
 
 > **Se paga para lanzar.** Todo el trabajo de configuración, que es el que lleva más
 > esfuerzo, se hace gratis, y tu borrador queda guardado tal cual está. Cuando pagás,
@@ -138,26 +140,30 @@ son reglas para los reenvíos:
 
 | Estado | Configurar | Lanzar | Leer resultados |
 |---|---|---|---|
-| **Cuenta gratis** | Sí | No | Sí |
+| **Cuenta gratis** (también con el año vencido) | Sí | No | Sí |
 | **Activa** | Sí | Sí | Sí |
 | **Pago pendiente** | Sí | Sí | Sí |
-| **Solo lectura** | No | No | **Sí** |
 
 **Pago pendiente** es el plazo de 14 días que sigue a un cobro que no entró. Durante
 ese plazo todo funciona con normalidad. Es un aviso para que revises el medio de pago,
 no una sanción. La mayoría de los cobros que fallan se deben a una tarjeta vencida y no
 a una decisión de irse, y cortar el acceso el primer día trataría los dos casos igual.
 
-## «Solo lectura» no borra nada
+## Si el año vence, la cuenta funciona como la cuenta gratis
 
-Cuando la suscripción termina sin renovarse, la cuenta pasa a solo lectura:
+Cuando la suscripción termina sin renovarse, la cuenta vuelve a funcionar como
+[la cuenta gratis](#la-cuenta-gratis). Podés seguir **configurando todo**: la nómina
+(también con el asistente de importación), el árbol, las boletas, la muestra y los
+borradores de estudio. Lo que no podés hacer, igual que con la cuenta gratis, es **lanzar
+un estudio** ni crear o editar planes de acción hasta volver a pagar el año. Los planes
+que ya tenés se siguen viendo.
 
 > **Tus resultados y tu histórico siguen disponibles para consultar y descargar, para
 > siempre.** No se borran, no se degradan y no se esconden detrás de un pago.
 
-Lo que no podés hacer es **configurar ni lanzar estudios nuevos** hasta volver a pagar
-el año. Lo que ya mediste es tuyo. Una serie histórica de clima que desapareciera al
-vencer una factura no cumpliría su función.
+Lo que ya mediste es tuyo. Una serie histórica de clima que desapareciera al vencer una
+factura no cumpliría su función. Y como la configuración sigue abierta, podés dejar listo
+el próximo estudio antes de pagar: cuando pagás el año, lanzás.
 
 ## Cancelar
 
@@ -167,7 +173,8 @@ que se te devuelva.
 
 Tu cuenta **sigue activa hasta que termine el año que ya pagaste**, con todo
 funcionando: podés lanzar, aplicar y cerrar estudios hasta el último día. Cuando llega
-ese día, la cuenta pasa a solo lectura y tus resultados siguen disponibles. **No hay
+ese día, la cuenta funciona como la cuenta gratis: seguís configurando, tus resultados
+siguen disponibles y para lanzar hace falta volver a pagar el año. **No hay
 reembolso** por los meses que quedaban.
 
 Cancelar no da derecho al plazo de pago pendiente. Ese plazo existe para el cobro que
@@ -181,7 +188,7 @@ hacer cualquiera de las dos cosas:
 | | Cancelar | Eliminar |
 |---|---|---|
 | Qué hace | No se renueva el año | Se borra todo |
-| Tus resultados | Se conservan, en solo lectura | Se destruyen |
+| Tus resultados | Se conservan, para consultar y descargar | Se destruyen |
 | ¿Se puede deshacer? | Sí: volvés a pagar | **No** |
 
 **Solo el titular de la cuenta puede eliminarla.** No alcanza con ser admin: eliminar
@@ -210,4 +217,5 @@ vencida. Después de eliminar la cuenta no hay de dónde recuperarlos.
 > no lo cumple. A cambio, la responsabilidad de exportar antes es tuya.
 
 Si lo que querés es dejar de pagar sin perder nada, la opción es
-[cancelar](#cancelar): la cuenta queda en solo lectura y tus resultados siguen disponibles.
+[cancelar](#cancelar): la cuenta funciona como la cuenta gratis y tus resultados siguen
+disponibles.
