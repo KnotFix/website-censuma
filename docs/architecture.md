@@ -206,11 +206,14 @@ src/
       resource_frame.jsx        <ResourceFrame>: navbar + ScrollLift +
                                 pie, el marco de precios                [programmer]
       resources_index.jsx       <ResourcesIndex>: una tarjeta por
-                                articulo (fecha, minutos de lectura,
+                                articulo (portada, fecha, minutos,
                                 bajada), el mas nuevo primero           [programmer]
       resource_article.jsx      <ResourceArticle>: vuelta al indice,
-                                cabecera, cuerpo MDX y la invitacion a
-                                probar Censuma                          [programmer]
+                                cabecera, portada, cuerpo MDX y la
+                                invitacion a probar Censuma             [programmer]
+      article_photo.jsx         <Photo id alt />: una foto con su credito.
+                                Portada (`cover`) y cuerpo de los .mdx,
+                                sin importarla                          [programmer]
     ui/                         shadcn — NO SE TOCA
   content/
     es.js                       copy espanol                            [programmer]
@@ -233,6 +236,10 @@ src/
                                 LOCALIZED_PATHS (conmutador de idioma),
                                 sitemap y llms.txt. Arriba, la REGLA DE
                                 CONFIDENCIALIDAD de los recursos        [architect]
+      photos.js                 PHOTOS: autor y enlace de cada foto de
+                                public/photos/ (Unsplash, 1600x900 .jpg),
+                                y como sumar una. La portada de cada
+                                articulo es `cover` en nav.js           [programmer]
       es/<id>.mdx               el cuerpo de cada articulo, sin `meta`:
                                 titulo y fechas van en nav.js           [programmer]
       en/<id>.mdx               idem, MISMO id                          [programmer]

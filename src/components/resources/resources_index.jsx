@@ -1,13 +1,15 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { RESOURCES, resource_paths } from "@/content/resources/nav";
+import { PHOTO_HEIGHT, PHOTO_WIDTH, photo_src } from "@/content/resources/photos";
 import { fill } from "@/lib/pricing";
 import { format_date, reading_minutes } from "@/lib/resources";
 
 /**
  * El indice de recursos, como el de un blog: una tarjeta por articulo con su
- * fecha, los minutos de lectura y la bajada. El mas nuevo va primero.
+ * portada, la fecha, los minutos de lectura y la bajada. El mas nuevo va primero.
  */
 export function ResourcesIndex({ lang, dict }) {
   const entries = [...RESOURCES].sort((a, b) => b.published.localeCompare(a.published));
@@ -22,30 +24,46 @@ export function ResourcesIndex({ lang, dict }) {
       </header>
 
       <ul className="mt-10 grid gap-4 md:grid-cols-2">
-        {entries.map((entry) => (
+        {entries.map((entry, index) => (
           <li key={entry.id}>
             <Link
               href={`/${lang}${resource_paths(entry)[lang]}`}
-              className="group flex h-full flex-col rounded-xl border border-border bg-card p-6 text-card-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                <time dateTime={entry.published}>{format_date(entry.published, lang)}</time>
-                <span aria-hidden="true"> · </span>
-                {fill(dict.resources_reading, { minutes: reading_minutes(lang, entry.id) })}
-              </p>
-              <h2 className="mt-3 text-lg font-semibold tracking-tight text-balance">
-                {entry.title[lang]}
-              </h2>
-              <p className="mt-2 flex-1 text-sm text-muted-foreground text-pretty">
-                {entry.description[lang]}
-              </p>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium">
-                {dict.resources_card_cta}
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+              {/* `alt` vacio a proposito: el enlace ya se llama como el
+                  articulo, y la foto leida antes solo estorba. */}
+              <div className="overflow-hidden bg-panel">
+                <Image
+                  src={photo_src(entry.cover.photo)}
+                  alt=""
+                  width={PHOTO_WIDTH}
+                  height={PHOTO_HEIGHT}
+                  sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
+                  // La primera fila se ve al entrar; el resto espera.
+                  loading={index < 2 ? "eager" : "lazy"}
+                  className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
-              </span>
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <time dateTime={entry.published}>{format_date(entry.published, lang)}</time>
+                  <span aria-hidden="true"> · </span>
+                  {fill(dict.resources_reading, { minutes: reading_minutes(lang, entry.id) })}
+                </p>
+                <h2 className="mt-3 text-lg font-semibold tracking-tight text-balance">
+                  {entry.title[lang]}
+                </h2>
+                <p className="mt-2 flex-1 text-sm text-muted-foreground text-pretty">
+                  {entry.description[lang]}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium">
+                  {dict.resources_card_cta}
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  />
+                </span>
+              </div>
             </Link>
           </li>
         ))}
