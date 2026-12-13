@@ -25,12 +25,15 @@ informe ni volver a preguntar. El segmento se arma sobre los resultados que ya t
 solo valor: si elegís «Región Norte», ves la región entera, con sus tiendas y sus
 departamentos.
 
-**Capa 2: los filtros.** Sobre ese alcance podés filtrar por cuatro ejes:
+**Capa 2: los filtros.** Sobre ese alcance podés filtrar por varios ejes:
 
-- **Puesto**
-- **Sexo**
-- **Rango de edad**
-- **Rango de antigüedad** en la empresa
+- **Puesto**, que siempre está.
+- **Los datos que pidió la encuesta de ese estudio.** Si no cambiaste nada son sexo,
+  rango de edad y rango de antigüedad. También podés pedir escolaridad, tipo de contrato,
+  turno, modalidad y personal a cargo, hasta cinco en total. Se eligen antes de lanzar:
+  ver [Las preguntas sobre la persona](/es/docs/questionnaires).
+
+Cada estudio ofrece solo los filtros de lo que preguntó.
 
 Cada eje admite **varias opciones a la vez**. Si dejás un eje vacío, significa «todos».
 
@@ -50,8 +53,8 @@ datos.
 
 ## Los ejes demográficos no vienen de la nómina
 
-El sexo, la edad y la antigüedad **no se importan del Excel de empleados**. Salen de la
-propia boleta, en el momento de responder. Es un punto importante y suele sorprender.
+El sexo, la edad, la antigüedad y los demás datos de la persona **no se importan del
+Excel de empleados**. Salen de la propia boleta, en el momento de responder. Es un punto importante y suele sorprender.
 
 Esto es lo que permite segmentar por demografía sin poder unir una respuesta con una
 persona. Si esos datos vinieran de la nómina, cruzar «mujeres, 30-40, Tienda Norte»
@@ -87,7 +90,7 @@ en grupos muy chicos, y en ese caso Censuma deja de publicar.
 
 ## Cuando el segmento sale con «Cobertura parcial»
 
-Un filtro por puesto, sexo, edad o antigüedad se calcula sobre grupos de al menos N
+Un filtro por puesto o por un dato de la persona se calcula sobre grupos de al menos N
 personas. Censuma arma esos grupos al finalizar el estudio y publica solo los que
 quedan enteros dentro del filtro (ver [Anonimato y N mínimo](/es/docs/anonymity)).
 
@@ -102,6 +105,13 @@ al tuyo y sí sale entero (por ejemplo, dos puestos juntos).
 En una serie histórica, cada estudio arma sus propios grupos. Por eso un año puede
 salir completo y el siguiente con cobertura parcial. Compararlos es comparar a gente
 distinta.
+
+## En la serie histórica
+
+Si filtrás por un dato que algún estudio no preguntó, ese estudio **queda fuera de la
+serie mientras el filtro esté puesto**, y la pantalla dice cuántos son. No es un resultado
+oculto por anonimato: en ese estudio el dato no existe. Ver
+[La serie histórica](/es/docs/history).
 
 ## Cómo usarlo bien
 

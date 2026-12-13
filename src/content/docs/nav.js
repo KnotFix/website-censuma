@@ -60,7 +60,7 @@ export const DOCS_NAV = [
         slug: "what-is-censuma",
         title: { es: "Qué es Censuma", en: "What Censuma is" },
         published: "2026-09-11",
-        updated: "2026-11-25",
+        updated: "2026-12-13",
       },
       {
         slug: "first-study",
@@ -98,7 +98,7 @@ export const DOCS_NAV = [
         slug: "org-tree",
         title: { es: "El árbol organizacional", en: "The org tree" },
         published: "2026-08-17",
-        updated: "2026-12-07",
+        updated: "2026-12-13",
       },
       {
         slug: "questionnaires",
@@ -107,7 +107,7 @@ export const DOCS_NAV = [
           en: "Questionnaires and inheritance",
         },
         published: "2026-08-17",
-        updated: "2026-12-07",
+        updated: "2026-12-13",
       },
       {
         slug: "models",
@@ -131,7 +131,7 @@ export const DOCS_NAV = [
         slug: "anonymity",
         title: { es: "Anonimato y N mínimo", en: "Anonymity and minimum N" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        updated: "2026-12-13",
       },
       {
         slug: "targets",
@@ -156,14 +156,14 @@ export const DOCS_NAV = [
         slug: "segments",
         title: { es: "Segmentos", en: "Segments" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        updated: "2026-12-13",
       },
       {
         slug: "history",
         title: { es: "La serie histórica", en: "The historical series" },
         published: "2026-08-17",
         // 2026-12-08: el consolidado en la serie, sin contar doble.
-        updated: "2026-12-08",
+        updated: "2026-12-13",
       },
       {
         // Va despues de "history" porque un consolidado es, sobre todo, una
@@ -177,7 +177,7 @@ export const DOCS_NAV = [
         slug: "consolidated-studies",
         title: { es: "Consolidar estudios", en: "Consolidating studies" },
         published: "2026-12-08",
-        updated: "2026-12-08",
+        updated: "2026-12-13",
       },
     ],
   },
@@ -299,7 +299,7 @@ export const DOCS_NAV = [
         published: "2026-08-17",
         // 2026-12-01: "Plan de accion" y el gerente que escribe sus planes.
         // 2026-12-08: "Consolidado".
-        updated: "2026-12-08",
+        updated: "2026-12-13",
       },
       {
         slug: "roster-format",
@@ -307,7 +307,7 @@ export const DOCS_NAV = [
         published: "2026-08-17",
         // 2026-11-05: el asistente de importacion, los cuatro pasos y la casilla
         // de desactivar en vez de los modos Agregar y Sincronizar.
-        updated: "2026-11-25",
+        updated: "2026-12-13",
       },
       {
         slug: "question-types",
