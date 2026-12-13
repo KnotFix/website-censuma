@@ -61,7 +61,7 @@ solo en el resultado principal:
 - Un **punto de una serie histórica**. En ese caso se dibuja un hueco, en lugar de unir
   los puntos vecinos con una línea.
 
-### Con filtros por puesto, sexo, edad o antigüedad: grupos de publicación
+### Con filtros por puesto o datos de la persona: grupos de publicación
 
 Un filtro demográfico tiene un riesgo propio: dos filtros que por separado superan el
 umbral se pueden restar entre sí. Por ejemplo, «las mujeres del área» menos «las mujeres
@@ -69,9 +69,9 @@ de un puesto» puede dejar a una sola persona, aunque ninguno de los dos resulta
 chico.
 
 Para evitarlo, **al finalizar el estudio las respuestas de cada área se reparten en
-grupos de al menos N personas**. Un filtro por puesto, sexo, edad o antigüedad publica
-solamente los grupos que caen **enteros** dentro del filtro. De esta forma, combinar,
-sumar o restar filtros nunca deja a menos gente que un grupo, sin importar cuántas
+grupos de al menos N personas**. Un filtro por puesto o por un dato de la persona (sexo,
+edad, turno y los demás que pida tu encuesta) publica solamente los grupos
+que caen **enteros** dentro del filtro. De esta forma, combinar, sumar o restar filtros nunca deja a menos gente que un grupo, sin importar cuántas
 consultas se hagan ni quién las haga. Los grupos se arman una sola vez, sin mirar lo que
 nadie respondió, y no cambian después.
 
@@ -115,10 +115,13 @@ cumpla en todos los casos, no en casi todos.
 ## Qué podés hacer al respecto
 
 Si te aparecen muchos resultados ocultos, casi siempre la causa está en el **diseño**
-del árbol o de los filtros, no en un problema técnico. Hay tres cosas para revisar:
+del árbol o de los filtros, no en un problema técnico. Hay cuatro cosas para revisar:
 
 - **Revisá la forma del árbol.** Las ramas con muy poca gente producen resultados que
   no se van a poder leer. Ver [El árbol organizacional](/es/docs/org-tree).
+- **Pedí solo los datos que vas a usar.** Cada pregunta sobre la persona que sumás a la
+  encuesta deja los grupos más chicos. Se eligen antes de lanzar: ver
+  [Boletas y herencia](/es/docs/questionnaires).
 - **Usá segmentos más amplios.** Cruzar nodo, sexo, edad y antigüedad al mismo tiempo
   divide la muestra en grupos muy chicos. Si sacás un eje, o juntás dos opciones de un
   mismo eje, el dato aparece completo.

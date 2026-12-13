@@ -534,7 +534,7 @@ const en = {
       items: [
         {
           title: "Results by segment",
-          body: "By branch, position, sex, age and tenure, crossing as many filters as you want.",
+          body: "By branch, position and the data you choose to ask for: sex, age, tenure, education, contract, shift, work arrangement or people management.",
         },
         {
           title: "History",

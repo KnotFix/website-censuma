@@ -541,7 +541,7 @@ const es = {
       items: [
         {
           title: "Resultados por segmento",
-          body: "Por rama, puesto, sexo, edad y antigüedad, con los filtros que quieras cruzar.",
+          body: "Por rama, puesto y los datos que elijas preguntar: sexo, edad, antigüedad, escolaridad, contrato, turno, modalidad o personal a cargo.",
         },
         {
           title: "Histórico",

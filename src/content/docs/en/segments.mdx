@@ -25,12 +25,15 @@ and no need to ask again. The segment is built on results you already have.
 It is a single value: if you pick «Northern Region», you see the entire region, with
 its stores and its departments.
 
-**Layer 2: the filters.** On top of that scope you can filter by four axes:
+**Layer 2: the filters.** On top of that scope you can filter by several axes:
 
-- **Position**
-- **Sex**
-- **Age band**
-- **Tenure band** at the company
+- **Position**, which is always there.
+- **The data that study's survey asked for.** If you changed nothing, that is sex, age
+  band and tenure band. You can also ask for education level, contract type, shift, work
+  arrangement and whether they manage other people, up to five in total. You choose them
+  before launching: see [Questions about the person](/en/docs/questionnaires).
+
+Each study offers only the filters for what it asked.
 
 Each axis takes **several options at once**. If you leave an axis empty, it means
 «all».
@@ -51,8 +54,8 @@ it.** It sounds obvious, but it is the usual reason a segment runs out of data.
 
 ## The demographic axes do not come from the roster
 
-Sex, age and tenure **are not imported from the employee spreadsheet**. They come from
-the questionnaire itself, at response time. This is an important point and it often
+Sex, age, tenure and the other data about the person **are not imported from the
+employee spreadsheet**. They come from the questionnaire itself, at response time. This is an important point and it often
 surprises people.
 
 This is what makes it possible to segment by demographics without being able to link a
@@ -92,7 +95,8 @@ groups, and in that case Censuma stops publishing.
 
 ## When a segment comes out with «Partial coverage»
 
-A filter by position, sex, age or tenure is computed over groups of at least N people.
+A filter by position or by data about the person is computed over groups of at least N
+people.
 Censuma builds those groups when the study is finalized and publishes only the ones
 that fall entirely inside the filter (see
 [Anonymity and minimum N](/en/docs/anonymity)).
@@ -108,6 +112,13 @@ includes yours and does come out whole (for example, two positions together).
 In a historical series, each study builds its own groups. That is why one year can come
 out complete and the next with partial coverage. Comparing them is comparing different
 people.
+
+## In the historical series
+
+If you filter by something a study did not ask, that study **stays out of the series
+while the filter is on**, and the screen says how many there are. It is not a result
+hidden for anonymity: in that study the data does not exist. See
+[The historical series](/en/docs/history).
 
 ## Using it well
 
