@@ -32,12 +32,14 @@ export async function resolve_article(lang, id) {
  * Los minutos de lectura de un articulo, contados sobre el archivo CRUDO.
  *
  * Se calcula y no se escribe en el manifiesto para que no se desactualice el
- * dia que se edita el texto. Las URLs de los enlaces no se cuentan: no se leen.
+ * dia que se edita el texto. Las URLs de los enlaces y las fotos (`<Photo />`,
+ * con su `alt`) no se cuentan: no se leen.
  */
 export function reading_minutes(lang, id) {
   const locale = is_locale(lang) ? lang : DEFAULT_LOCALE;
   const source = readFileSync(path.join(RESOURCES_ROOT, locale, `${id}.mdx`), "utf8");
   const words = source
+    .replace(/<Photo\b[^>]*\/>/g, " ")
     .replace(/\]\([^)]*\)/g, "]")
     .split(/\s+/)
     .filter((word) => /[\p{L}\p{N}]/u.test(word)).length;

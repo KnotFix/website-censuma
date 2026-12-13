@@ -1,3 +1,4 @@
+import { photo_src } from "@/content/resources/photos";
 import { site_config } from "@/lib/site_config";
 
 /**
@@ -200,8 +201,8 @@ export function doc_article_ld(lang, path, meta, dates = {}) {
 /**
  * Un articulo de recursos (`/es/recursos/...`), como `BlogPosting`.
  *
- * Mismo criterio que `doc_article_ld`: autor y editor son la organizacion, la
- * imagen es la tarjeta del Open Graph y las fechas salen del manifiesto. Sin
+ * Mismo criterio que `doc_article_ld`: autor y editor son la organizacion y las
+ * fechas salen del manifiesto. La imagen es la portada del articulo. Sin
  * `about`: el articulo trata del clima laboral, no de Censuma.
  */
 export function blog_posting_ld(lang, path, entry) {
@@ -211,7 +212,7 @@ export function blog_posting_ld(lang, path, entry) {
     description: entry.description[lang],
     url: `${site_config.domain}/${lang}${path}`,
     inLanguage: lang,
-    image: `${site_config.domain}/${lang}/opengraph-image`,
+    image: `${site_config.domain}${photo_src(entry.cover.photo)}`,
     author: { "@id": ORG_ID },
     datePublished: entry.published,
     dateModified: entry.updated,

@@ -7,9 +7,11 @@ import sitemap from "@/app/sitemap";
 import en from "@/content/en";
 import es from "@/content/es";
 import { RESOURCES, RESOURCES_BASE, resource_paths } from "@/content/resources/nav";
+import { PHOTOS, photo_src } from "@/content/resources/photos";
 import { llms_txt } from "@/lib/llms";
 import { hreflang_of, page_metadata } from "@/lib/seo";
 import { LOCALES, site_config, swap_locale_in_path } from "@/lib/site_config";
+import { blog_posting_ld } from "@/lib/structured_data";
 
 /**
  * Los recursos son la unica seccion con el slug traducido, y eso es lo que se
@@ -86,6 +88,44 @@ describe("sitemap y llms.txt", () => {
       for (const lang of LOCALES) {
         expect(text).toContain(`(${site_config.domain}/${lang}${resource_paths(entry)[lang]})`);
       }
+    }
+  });
+});
+
+describe("fotos", () => {
+  // Un `id` mal escrito en un .mdx rompe el build; un archivo que falta, no:
+  // la pagina sale con la imagen partida y nadie se entera.
+  it("cada foto registrada tiene su archivo y su credito", () => {
+    for (const [id, photo] of Object.entries(PHOTOS)) {
+      expect(existsSync(path.join(process.cwd(), "public", photo_src(id))), id).toBe(true);
+      expect(photo.author, id).toBeTruthy();
+      expect(photo.href, id).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("cada articulo tiene portada, y es la imagen que declara su JSON-LD", () => {
+    for (const entry of RESOURCES) {
+      expect(PHOTOS[entry.cover.photo], entry.id).toBeTruthy();
+      for (const lang of LOCALES) {
+        expect(entry.cover.alt[lang], entry.id).toBeTruthy();
+        expect(blog_posting_ld(lang, "/x", entry).image).toBe(
+          `${site_config.domain}${photo_src(entry.cover.photo)}`,
+        );
+      }
+    }
+  });
+
+  it("los dos idiomas usan las mismas fotos en el cuerpo, todas con alt", () => {
+    for (const entry of RESOURCES) {
+      const [es_photos, en_photos] = LOCALES.map((lang) => {
+        const body = readFileSync(path.join(CONTENT, lang, `${entry.id}.mdx`), "utf8");
+        return [...body.matchAll(/<Photo\b([^>]*)\/>/g)].map(([, attrs]) => {
+          expect(attrs, `${lang}/${entry.id}`).toMatch(/alt="[^"]+"/);
+          return attrs.match(/id="([^"]+)"/)[1];
+        });
+      });
+      expect(es_photos).toEqual(en_photos);
+      for (const id of es_photos) expect(PHOTOS[id], id).toBeTruthy();
     }
   });
 });

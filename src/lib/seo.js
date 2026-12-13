@@ -39,6 +39,9 @@ import { DEFAULT_LOCALE, LOCALES, site_config } from "@/lib/site_config";
  * @param {string} opts.description
  * @param {"website"|"article"} [opts.type]
  * @param {string} [opts.modified]  fecha ISO de ultima modificacion, solo para article
+ * @param {{url: string, width: number, height: number, alt: string}} [opts.image]
+ *        imagen propia de la pagina (la portada de un articulo); sin ella, la
+ *        tarjeta del sitio
  */
 export function page_metadata({
   lang,
@@ -47,12 +50,13 @@ export function page_metadata({
   description,
   type = "website",
   modified,
+  image,
 }) {
   const languages = hreflang_of(path);
   const own_path = path_in(path, lang);
   const url = `${site_config.domain}/${lang}${own_path}`;
   const images = [
-    {
+    image ?? {
       url: `/${lang}/opengraph-image`,
       width: 1200,
       height: 630,

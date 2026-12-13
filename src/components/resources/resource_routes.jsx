@@ -10,6 +10,7 @@ import {
   find_resource,
   resource_paths,
 } from "@/content/resources/nav";
+import { PHOTO_HEIGHT, PHOTO_WIDTH, photo_src } from "@/content/resources/photos";
 import { get_dictionary } from "@/lib/dictionaries";
 import { resolve_article } from "@/lib/resources";
 import { page_metadata } from "@/lib/seo";
@@ -94,6 +95,13 @@ export function resource_route(route_lang) {
       description: entry.description[lang],
       type: "article",
       modified: entry.updated,
+      // Al compartir el enlace sale la portada, no la tarjeta de la home.
+      image: {
+        url: photo_src(entry.cover.photo),
+        width: PHOTO_WIDTH,
+        height: PHOTO_HEIGHT,
+        alt: entry.cover.alt[lang],
+      },
     });
   }
 

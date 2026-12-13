@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { Photo } from "@/components/resources/article_photo";
 import { Button } from "@/components/ui/button";
 import { RESOURCES_BASE } from "@/content/resources/nav";
 import { fill } from "@/lib/pricing";
@@ -9,7 +10,7 @@ import { site_config } from "@/lib/site_config";
 
 /**
  * Un articulo de recursos: la vuelta al indice, la fecha y los minutos de
- * lectura, el titulo y la bajada del manifiesto, el cuerpo en MDX y una
+ * lectura, el titulo y la bajada del manifiesto, la portada, el cuerpo en MDX y una
  * invitacion a probar Censuma al final.
  *
  * El cuerpo lo estila `mdx_components`, igual que las docs y el changelog. El
@@ -47,6 +48,8 @@ export function ResourceArticle({ lang, dict, entry, Body }) {
           </p>
         ) : null}
       </header>
+
+      <Photo id={entry.cover.photo} alt={entry.cover.alt[lang]} cover />
 
       <div className="mt-10">
         <Body />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Shot } from "@/components/docs/doc_shot";
+import { Photo } from "@/components/resources/article_photo";
 
 /**
  * El mapa de etiquetas HTML a los tokens del sitio. Lo consume
@@ -21,8 +22,10 @@ import { Shot } from "@/components/docs/doc_shot";
 export const mdx_components = {
   // Componentes propios que un .mdx puede usar SIN importarlos. Van acá y no
   // como import en cada archivo para que escribir una pagina sea escribir
-  // prosa: quien redacta no tiene que saber de donde sale <Shot>.
+  // prosa: quien redacta no tiene que saber de donde sale <Shot>. `Shot` es una captura del producto (docs); `Photo`,
+  // una foto con credito (articulos de recursos).
   Shot,
+  Photo,
 
   // El h1 lo dibuja la RUTA, no el .mdx: sale de `nav.js`, que es tambien lo
   // que el sidebar tiene que poder leer sin abrir el archivo. Si igual aparece

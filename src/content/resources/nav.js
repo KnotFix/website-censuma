@@ -10,6 +10,10 @@
  * viven aca y no en el `.mdx` porque el indice, el sitemap y `/llms.txt` los
  * leen sin compilar el articulo (el mismo motivo que las fechas de `DOCS_NAV`).
  *
+ * `cover` es la portada: la `photo` del registro (`photos.js`) y su `alt` por
+ * idioma. Sale en la tarjeta del indice, arriba del articulo, al compartir el
+ * enlace y en el JSON-LD.
+ *
  * Hasta el 2026-10-21 aca habia una plantilla de encuesta en Excel; el usuario
  * la cambio por articulos (la plantilla sigue en la historia de git, commit
  * 4d354c1).
@@ -51,8 +55,39 @@ export const RESOURCES = [
       es: "Lo que cuesta enterarse tarde, por qué el clima y la satisfacción se miden por separado y cinco condiciones para que una encuesta sirva de verdad.",
       en: "What finding out too late costs, why climate and satisfaction are measured separately, and five conditions for a survey that is actually useful.",
     },
+    cover: {
+      photo: "warehouse_talk",
+      alt: {
+        es: "Dos compañeras de trabajo conversan y sonríen mientras caminan por un pasillo de la bodega",
+        en: "Two coworkers talk and smile as they walk down a warehouse aisle",
+      },
+    },
     published: "2026-10-21",
     updated: "2026-10-21",
+  },
+  {
+    id: "when_to_measure",
+    slug: {
+      es: "cuando-hacer-estudios-de-clima-y-satisfaccion-laboral",
+      en: "when-to-run-climate-and-satisfaction-surveys",
+    },
+    title: {
+      es: "Cuándo hacer los estudios de clima y satisfacción laboral",
+      en: "When to run workplace climate and satisfaction surveys",
+    },
+    description: {
+      es: "Qué fechas distorsionan el resultado, cada cuánto repetir cada estudio y un calendario de ejemplo para planificar tu medición de 2027.",
+      en: "Which dates distort the result, how often to repeat each study, and a sample calendar to plan your 2027 measurement.",
+    },
+    cover: {
+      photo: "monthly_planner",
+      alt: {
+        es: "Agenda mensual abierta sobre un escritorio, con algunas anotaciones a mano",
+        en: "Monthly planner open on a desk, with a few handwritten notes",
+      },
+    },
+    published: "2026-12-13",
+    updated: "2026-12-13",
   },
 ];
 
