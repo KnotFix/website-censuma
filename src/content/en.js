@@ -689,7 +689,7 @@ const en = {
     { text: "family", tone: "brand" },
   ],
   clients_body:
-    "The organizations already measuring their workplace climate with Censuma.",
+    "The organizations already listening to their people with Censuma.",
   clients_items: [
     { name: "Grupo GACH", logo: "/clients/gach.webp" },
     { name: "Right People", logo: "/clients/right_people.webp", round: true },
@@ -704,6 +704,7 @@ const en = {
       quote:
         "At Grupo GACH we had the opportunity to use CENSUMA for our Job Satisfaction Survey, and the experience was very positive. The platform is intuitive, easy to set up, and made both running the survey and reviewing the results easier. We also really value that it includes the option to run workplace climate surveys, which we will be launching soon. Highly recommended!",
       name: "Mariela Valerio",
+      role: "Head of Human Resources",
       company: "Grupo GACH",
       logo: "/clients/gach.webp",
       date: "2026-12-14",
