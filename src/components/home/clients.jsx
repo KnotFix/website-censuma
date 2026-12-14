@@ -101,6 +101,8 @@ export function Clients({ lang, dict }) {
 
       {/* Las reseñas van DESPUES del riel: primero quienes son, despues que
           dicen. Dos columnas desde `md`; en movil, una debajo de la otra.
+          Con una sola reseña no hay grilla: la tarjeta ocupa el ancho, que si
+          no quedaria media fila vacia al lado.
           **La introduccion va con la letra del cuerpo, no como titular**
           (pedido del usuario, 2026-11-27): la seccion ya tiene su titular
           arriba y un segundo `h` competiria con el. */}
@@ -108,7 +110,12 @@ export function Clients({ lang, dict }) {
         <p className="mt-16 text-lg leading-relaxed text-muted-foreground text-pretty sm:mt-20 sm:text-xl">
           {dict.clients_testimonials_intro}
         </p>
-        <ul className="mt-6 grid gap-5 md:grid-cols-2">
+        <ul
+          className={cn(
+            "mt-6 grid gap-5",
+            dict.clients_testimonials.length > 1 && "md:grid-cols-2",
+          )}
+        >
           {dict.clients_testimonials.map((testimonial) => (
             <li key={testimonial.company} className="flex">
               <TestimonialCard
@@ -174,7 +181,7 @@ function TestimonialCard({ testimonial, lang, sample_label }) {
         <div className="min-w-0">
           <p className="font-medium">{testimonial.name}</p>
           <p className="text-sm text-muted-foreground">
-            {testimonial.role} · {testimonial.company}
+            {[testimonial.role, testimonial.company].filter(Boolean).join(" · ")}
           </p>
         </div>
       </figcaption>

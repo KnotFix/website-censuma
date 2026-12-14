@@ -695,31 +695,18 @@ const en = {
     { name: "Right People", logo: "/clients/right_people.webp", round: true },
     { name: "ASOAPMT", logo: "/clients/asoapmt.webp" },
   ],
-  // Testimonials, below the rail. SAMPLE TEXT for now (2026-11-27): see the
-  // note in `es.js`. Same order as there.
+  // Testimonials, below the rail: real quotes only, translated from the Spanish
+  // original in `es.js` (see the note there). Same order as there.
   clients_testimonials_intro: "What our family says",
   clients_sample_label: "Sample text",
   clients_testimonials: [
     {
       quote:
-        "We used to have one overall average and no idea where to act. Seeing results by area showed us which team needed attention, and we started there.",
-      name: "Full Name",
-      role: "Head of Talent",
+        "At Grupo GACH we had the opportunity to use CENSUMA for our Job Satisfaction Survey, and the experience was very positive. The platform is intuitive, easy to set up, and made both running the survey and reviewing the results easier. We also really value that it includes the option to run workplace climate surveys, which we will be launching soon. Highly recommended!",
+      name: "Mariela Valerio",
       company: "Grupo GACH",
       logo: "/clients/gach.webp",
-      date: "2026-10-14",
-      sample: true,
-    },
-    {
-      quote:
-        "We set up our structure and launched the first study within a week. What we value most is comparing one year with the next without redoing the survey.",
-      name: "Full Name",
-      role: "People Director",
-      company: "Right People",
-      logo: "/clients/right_people.webp",
-      round: true,
-      date: "2026-11-06",
-      sample: true,
+      date: "2026-12-14",
     },
   ],
 

@@ -507,7 +507,9 @@ pricing_*          lo que queda de la pagina de planes retirada el
 included_*         las funciones de Censuma, escritas: titulo, bajada y
                    included_groups[] { title, items[] { title, body } }. Las
                    leen la home (home/included.jsx), /pricing y llms.txt, las
-                   tres via site/included_list.jsx o lib/llms.js. SOLO lo que
+                   tres via site/included_list.jsx o lib/llms.js. En la home
+                   `body` va plegado en un <details> (2026-12-14): se ven
+                   los nombres y el texto sigue en el HTML. SOLO lo que
                    esta en produccion y va incluido en el precio anual
 nav_resources      «Recursos». SUELTO: la RUTA del indice /es/recursos o
                    /en/resources (slug traducido, ver content/resources/nav.js),
@@ -582,7 +584,7 @@ clients_testimonials_intro  «Lo que dice nuestra familia», arriba de las
                    reseñas, con la letra del cuerpo y no como titular
 clients_sample_label  la etiqueta «Texto de ejemplo» de una reseña con
                    `sample: true`
-clients_testimonials[] { quote, name, role, company, logo, date, round?, sample? }
+clients_testimonials[] { quote, name, role?, company, logo, date, round?, sample? }
                    — `date` en `AAAA-MM-DD`, cuándo se dijo la cita
                    — una reseña por cliente, debajo del riel. `sample: true`
                    marca una cita de ejemplo y pinta la etiqueta; se borra al
@@ -2790,10 +2792,11 @@ dos clientes: Grupo GACH y Right People.
   `brightness(0.92)`, para que placa y archivo sigan siendo un solo blanco.
 - **Las reseñas van debajo del riel** (2026-11-27), una por cliente en
   `TestimonialCard`: la cita y, al pie, nombre, cargo y empresa con el logo en
-  chico. Dos columnas desde `md`. Marcado `figure` + `blockquote` +
-  `figcaption`. **Hoy son texto de ejemplo**: las citas reales no se pidieron
-  todavía, y `sample: true` pinta la etiqueta «Texto de ejemplo» en la tarjeta
-  para que no se publiquen sin que se note.
+  chico. Dos columnas desde `md`, o el ancho entero si hay una sola. Marcado
+  `figure` + `blockquote` + `figcaption`. **Solo citas reales, textuales**: la
+  de Mariela Valerio, de Grupo GACH, llegó el 2026-12-14 y reemplazó a las dos
+  de ejemplo. El inglés lleva la traducción. `role` es opcional. Una cita de
+  ejemplo lleva `sample: true`, que pinta la etiqueta «Texto de ejemplo».
 - Los archivos viven en `public/clients/` en WebP, recortados al logo. Al de
   GACH se le pasó el fondo `#f6f6f6` a blanco para que coincida con la placa.
 

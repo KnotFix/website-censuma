@@ -95,8 +95,12 @@ export function website_ld(lang, dict) {
  * del sitio hay un producto llamado Censuma de una empresa llamada Knotfix.
  * Si algun dia el sitio publica precios, este bloque vuelve COMPLETO o no
  * vuelve. **Desde el 2026-10-12 los publica** (`/[lang]/pricing`) y el bloque
- * NO volvio: el precio ya esta, pero sigue sin haber reseñas que citar, y
- * `aggregateRating` sigue siendo obligatorio.
+ * NO volvio: el precio ya esta, pero falta la calificacion. La home muestra
+ * reseñas de clientes desde el 2026-12-14, pero son citas sin estrellas:
+ * `reviewRating` esta entre los campos obligatorios de `Review` (aunque otro
+ * parrafo de la misma guia dice que se puede omitir con autor y fecha), y una
+ * reseña de la empresa en su propio sitio no es elegible para las estrellas.
+ * No se inventa una nota; la cita se lee igual en el HTML.
  */
 
 /**

@@ -4,10 +4,11 @@ import { Container } from "@/components/site/container";
 import { IncludedList } from "@/components/site/included_list";
 
 /**
- * «Todo lo que incluye Censuma»: la lista de funciones, en texto.
+ * «Todo lo que incluye Censuma»: el indice de funciones.
  *
  * El resto de la home muestra el producto con capturas y animaciones; esta
- * seccion es la que lo DICE. Las filas no entran con el scroll, por lo mismo
+ * seccion es la que lo DICE, con la descripcion de cada funcion plegada (ver
+ * `IncludedList`). Las filas no entran con el scroll, por lo mismo
  * que las del FAQ: es un indice que se recorre con la vista.
  */
 export function Included({ dict }) {
