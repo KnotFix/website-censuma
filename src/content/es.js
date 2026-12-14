@@ -702,7 +702,7 @@ const es = {
     { text: "familia", tone: "brand" },
   ],
   clients_body:
-    "Las organizaciones que ya miden su clima laboral con Censuma.",
+    "Las organizaciones que ya escuchan a su gente con Censuma.",
   clients_items: [
     { name: "Grupo GACH", logo: "/clients/gach.webp" },
     { name: "Right People", logo: "/clients/right_people.webp", round: true },
@@ -726,6 +726,7 @@ const es = {
       quote:
         "En Grupo GACH tuvimos la oportunidad de trabajar CENSUMA con nuestra Encuesta de Satisfacción Laboral y la experiencia fue muy positiva. La plataforma es intuitiva, fácil de configurar y facilitó tanto la aplicación de la encuesta como la revisión de resultados. Además, valoramos mucho que incluya la opción para encuestas de clima laboral, que pronto pondremos en marcha. ¡Muy recomendada!",
       name: "Mariela Valerio",
+      role: "Jefatura de Recursos Humanos",
       company: "Grupo GACH",
       logo: "/clients/gach.webp",
       date: "2026-12-14",
