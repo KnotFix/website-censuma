@@ -82,6 +82,16 @@ describe("sitemap y llms.txt", () => {
     expect(urls.some((url) => url.url.includes("/es/resources"))).toBe(false);
   });
 
+  it("el sitemap lleva la fecha de actualizacion de cada articulo", async () => {
+    const urls = await sitemap();
+    for (const entry of RESOURCES) {
+      for (const lang of LOCALES) {
+        const url = `${site_config.domain}/${lang}${resource_paths(entry)[lang]}`;
+        expect(urls.find((item) => item.url === url).lastModified, url).toBe(entry.updated);
+      }
+    }
+  });
+
   it("llms.txt enlaza cada recurso con la URL de su idioma", () => {
     const text = llms_txt({ dicts: { es, en }, descriptions: { es: {}, en: {} } });
     for (const entry of RESOURCES) {
