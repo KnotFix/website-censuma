@@ -708,13 +708,14 @@ const es = {
     { name: "Right People", logo: "/clients/right_people.webp", round: true },
     { name: "ASOAPMT", logo: "/clients/asoapmt.webp" },
   ],
-  // Las reseñas, debajo del riel: una cita por cliente, con nombre y cargo.
+  // Las reseñas, debajo del riel: una cita por cliente, con nombre y empresa.
   //
-  // > **Las de abajo son TEXTO DE EJEMPLO** (2026-11-27): las citas reales
-  // > todavía no se pidieron. Con `sample: true` la tarjeta muestra la etiqueta
-  // > `clients_sample_label`, para que no se publiquen sin que se note. Al
-  // > cargar la cita real se borra `sample` y se cambian `quote`, `name` y
-  // > `role`, acá y en `en.js`.
+  // **Solo citas reales, textuales.** La de Grupo GACH llegó el 2026-12-14 y
+  // reemplazó a las dos de ejemplo. Una reseña nueva es una entrada acá y en
+  // `en.js`, donde va traducida, con el mismo orden. Si hace falta maquetar
+  // una antes de tener la cita, lleva `sample: true` y la tarjeta muestra
+  // `clients_sample_label`, para que no se publique sin que se note.
+  // `role` es opcional: sin cargo, la tarjeta firma solo con la empresa.
   // `date` es cuándo se dijo la cita, en `AAAA-MM-DD`; la tarjeta la escribe
   // con `format_date`. `clients_testimonials_intro` va arriba de las tarjetas
   // con la letra del cuerpo, no como titular (pedido del usuario, 2026-11-27).
@@ -723,24 +724,11 @@ const es = {
   clients_testimonials: [
     {
       quote:
-        "Antes teníamos un promedio general y no sabíamos dónde actuar. Con el resultado por área vimos qué equipo necesitaba atención y empezamos por ahí.",
-      name: "Nombre Apellido",
-      role: "Gerente de Talento Humano",
+        "En Grupo GACH tuvimos la oportunidad de trabajar CENSUMA con nuestra Encuesta de Satisfacción Laboral y la experiencia fue muy positiva. La plataforma es intuitiva, fácil de configurar y facilitó tanto la aplicación de la encuesta como la revisión de resultados. Además, valoramos mucho que incluya la opción para encuestas de clima laboral, que pronto pondremos en marcha. ¡Muy recomendada!",
+      name: "Mariela Valerio",
       company: "Grupo GACH",
       logo: "/clients/gach.webp",
-      date: "2026-10-14",
-      sample: true,
-    },
-    {
-      quote:
-        "Armamos la estructura y lanzamos el primer estudio en una semana. Lo que más valoramos es poder comparar un año con el otro sin rehacer la encuesta.",
-      name: "Nombre Apellido",
-      role: "Directora de Personas",
-      company: "Right People",
-      logo: "/clients/right_people.webp",
-      round: true,
-      date: "2026-11-06",
-      sample: true,
+      date: "2026-12-14",
     },
   ],
 
