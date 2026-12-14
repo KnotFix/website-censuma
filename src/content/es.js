@@ -498,6 +498,10 @@ const es = {
           body: "Cuánto recomendaría tu gente la empresa como lugar para trabajar, de 0 a 10. Es una sección aparte y opcional, con promotores, pasivos y detractores.",
         },
         {
+          title: "Pulsos",
+          body: "Encuestas cortas, de 3 a 10 preguntas, para ver si algo cambió en una rama desde el último estudio.",
+        },
+        {
           title: "Preguntas y teorías propias",
           body: "Seis tipos de pregunta para sumar a cada rama, y tu propio modelo de Satisfacción si el del catálogo no te alcanza.",
         },

@@ -86,7 +86,7 @@ export const DOCS_NAV = [
         published: "2026-08-17",
         // 2026-12-01: el gerente escribe los planes de accion de su rama.
         // 2026-12-08: consolidar estudios es de titular y administrador.
-        updated: "2026-12-08",
+        updated: "2026-12-14",
       },
     ],
   },
@@ -131,7 +131,7 @@ export const DOCS_NAV = [
         slug: "anonymity",
         title: { es: "Anonimato y N mínimo", en: "Anonymity and minimum N" },
         published: "2026-08-17",
-        updated: "2026-12-13",
+        updated: "2026-12-14",
       },
       {
         slug: "targets",
@@ -200,6 +200,19 @@ export const DOCS_NAV = [
         published: "2026-12-01",
         updated: "2026-12-02",
       },
+      {
+        // Va en "Actuar" porque un pulso se manda DESPUES de un estudio, para ver
+        // si lo que se hizo con su resultado esta cambiando algo.
+        //
+        // Lo que afirma sale de `apps/pulsos` del producto (minimo 5, espera de
+        // cuatro semanas por persona, cierre solo a los 27 dias, area de menos de
+        // 10 respuestas que se oculta un pulso, 5 puntos y 2 personas para decir
+        // "subio") y de `pulsos.json` (etiquetas). La FAQ de `/ayuda` la enlaza.
+        slug: "pulses",
+        title: { es: "Pulsos", en: "Pulses" },
+        published: "2026-12-14",
+        updated: "2026-12-14",
+      },
     ],
   },
   {
@@ -237,7 +250,7 @@ export const DOCS_NAV = [
         slug: "account-and-plan",
         title: { es: "Cuenta y plan", en: "Account and plan" },
         published: "2026-08-17",
-        updated: "2026-12-05",
+        updated: "2026-12-14",
       },
       {
         // La pagina de CONFIANZA: no la lee el usuario del producto sino el
@@ -299,7 +312,7 @@ export const DOCS_NAV = [
         published: "2026-08-17",
         // 2026-12-01: "Plan de accion" y el gerente que escribe sus planes.
         // 2026-12-08: "Consolidado".
-        updated: "2026-12-13",
+        updated: "2026-12-14",
       },
       {
         slug: "roster-format",

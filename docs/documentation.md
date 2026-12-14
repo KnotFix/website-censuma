@@ -215,9 +215,13 @@ una regla del sitio.
 | ¿Puedo cambiar una pregunta con el estudio en curso? | `study-lifecycle` |
 | ¿Qué significa que una pregunta corta la serie? | `history` |
 | ¿Qué pasa con mis datos si vence el plan? | `account-and-plan` |
+| ¿Puedo elegir qué datos de la persona pide la encuesta? | `questionnaires` |
+| ¿En qué idioma le llega la encuesta a cada persona? | `questionnaires` |
+| ¿Quién arma los planes de acción y cómo se miden? | `action-plans` |
+| ¿Cada cuánto puedo mandar un pulso…? (solo con los pulsos activados) | `pulses` |
 
 **Esa tabla es un acoplamiento ENTRE REPOS y no hay build que lo verifique**, igual que
-`LEGAL_NAV` ↔ `DOCUMENTOS_LEGALES`: son dos despliegues. **Renombrar el slug de una de esas siete
+`LEGAL_NAV` ↔ `DOCUMENTOS_LEGALES`: son dos despliegues. **Renombrar el slug de una de esas
 páginas rompe un enlace del producto sin que nada falle acá.** Si hay que renombrar una, el cambio
 incluye tocar el otro repo el mismo día. Es una razón más para no traducir los slugs.
 
@@ -325,6 +329,7 @@ Interpretar
 
 Actuar
 ✓ Planes de acción                               action-plans       (2026-12-01)
+✓ Pulsos                                         pulses             (2026-12-14)
 
 Para tu gente
 ✓ Cómo comunicar la encuesta                     announcing

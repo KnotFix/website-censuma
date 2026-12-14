@@ -491,6 +491,10 @@ const en = {
           body: "How likely your people are to recommend the company as a place to work, from 0 to 10. A separate, optional section with promoters, passives and detractors.",
         },
         {
+          title: "Pulses",
+          body: "Short surveys, with 3 to 10 questions, to see whether something changed in a branch since the last study.",
+        },
+        {
           title: "Your own questions and theories",
           body: "Six question types to add to any branch, and your own Satisfaction model if the catalog one is not enough.",
         },
