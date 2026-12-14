@@ -32,6 +32,11 @@ import { LOCALES, site_config } from "@/lib/site_config";
  * componente, y para una URL no hace falta abrir el archivo.
  */
 export default async function sitemap() {
+  // Una sola vez: `resource_paths` arma un objeto nuevo en cada llamada, y el
+  // `Map` de fechas de abajo compara por identidad. Llamandola dos veces, los
+  // articulos salian sin `lastmod` y nada fallaba.
+  const resources = RESOURCES.map((entry) => [resource_paths(entry), entry.updated]);
+
   const paths = [
     "",
     "/pricing",
@@ -40,7 +45,7 @@ export default async function sitemap() {
     ...flatten_nav().map((entry) => `/docs/${entry.slug}`),
     ...LEGAL_NAV.map((entry) => `/legal/${entry.slug}`),
     RESOURCES_BASE,
-    ...RESOURCES.map(resource_paths),
+    ...resources.map(([route]) => route),
   ];
 
   // Fechas solo donde hay una de verdad. **Nada de `new Date()`**: poner la
@@ -60,7 +65,7 @@ export default async function sitemap() {
     ...docs.map((entry) => [`/docs/${entry.slug}`, entry.updated]),
     ...LEGAL_NAV.map((entry) => [`/legal/${entry.slug}`, entry.updated]),
     [RESOURCES_BASE, newest_of(RESOURCES.map((entry) => entry.updated))],
-    ...RESOURCES.map((entry) => [resource_paths(entry), entry.updated]),
+    ...resources,
   ]);
 
   return paths.flatMap((route) =>
