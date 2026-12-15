@@ -131,7 +131,7 @@ export const DOCS_NAV = [
         slug: "anonymity",
         title: { es: "Anonimato y N mínimo", en: "Anonymity and minimum N" },
         published: "2026-08-17",
-        updated: "2026-12-14",
+        updated: "2026-12-15",
       },
       {
         slug: "targets",
@@ -156,7 +156,7 @@ export const DOCS_NAV = [
         slug: "segments",
         title: { es: "Segmentos", en: "Segments" },
         published: "2026-08-17",
-        updated: "2026-12-13",
+        updated: "2026-12-15",
       },
       {
         slug: "history",
