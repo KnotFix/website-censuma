@@ -334,6 +334,7 @@ Actuar
 Para tu gente
 ✓ Cómo comunicar la encuesta                     announcing
 ✓ Qué decirles sobre el anonimato                employee-anonymity
+✓ Certificación de anonimato                     study-certificate  (escrita el 2026-12-18, SIN publicar: ver abajo)
 
 Referencia
 ✓ Glosario                                       glossary
@@ -351,6 +352,22 @@ Cuenta
 
 ✓ Changelog                                      /[lang]/changelog — ruta aparte, fuera del sidebar
 ```
+
+> **«Certificación de anonimato» está escrita y NO publicada (2026-12-18).** La función
+> está construida en el producto pero todavía no llegó a producción, y este sitio documenta
+> solo lo que funciona. Como `test/content_parity.test.js` no deja un `.mdx` fuera de
+> `nav.js`, la página no se puede estacionar sin rutear: vive en el árbol de trabajo de
+> `dev`, sin commit, junto con su entrada en `nav.js`, la del glosario, la sección nueva de
+> `employee-anonymity` y la línea de `included_groups`. **No va a `main` hasta que la API de
+> producción sirva el certificado.** Ese día se mueven las fechas de `nav.js` y sale la
+> entrada del changelog.
+>
+> **Habla solo del estudio anónimo.** El estudio confidencial nace apagado para todos los
+> clientes y se prende después (plantilla de WhatsApp en Meta, términos y DPA nuevos). Su
+> página, el certificado de confidencialidad y la reescritura de todo lo que hoy dice que el
+> anonimato no se puede apagar (`anonymity`, `employee-anonymity`, la home, los legales) son
+> una segunda tanda, que se publica el día que se prenda. El slug es `study-certificate` y no
+> `anonymity-certificate` para no renombrarlo ese día.
 
 > **«Cuenta y plan» NO salió de la captura de la pantalla de precios, y no podría.** Los
 > cuatro planes con sus topes son cuatro filas; la página son las **reglas alrededor** de

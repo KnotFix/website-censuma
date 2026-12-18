@@ -538,6 +538,10 @@ const es = {
           title: "Anonimato por diseño",
           body: "Quién respondió y qué se respondió se guardan sin vínculo. Ningún grupo se muestra por debajo del mínimo de respuestas.",
         },
+        {
+          title: "Certificación de anonimato",
+          body: "Un documento de Censuma por cada estudio finalizado, con un código que cualquiera puede verificar, para mostrarle a tu gente.",
+        },
       ],
     },
     {

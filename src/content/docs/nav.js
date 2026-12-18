@@ -235,7 +235,36 @@ export const DOCS_NAV = [
           en: "What to tell them about anonymity",
         },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        // 2026-12-18: remite a la certificacion de anonimato.
+        updated: "2026-12-18",
+      },
+      {
+        // SIN PUBLICAR (escrita el 2026-12-18, antes de que la funcion llegue a
+        // produccion). No se pushea a `main` hasta que la API de produccion sirva
+        // el certificado: el sitio no describe lo que el cliente no tiene. El dia
+        // que se publique, `published` y `updated` pasan a ESA fecha, tambien el
+        // `updated` de "employee-anonymity" y "glossary", y sale la entrada del
+        // changelog.
+        //
+        // Va en "Para tu gente" porque el documento existe para mostrarselo a los
+        // empleados o a quien lo pida, igual que las dos paginas de arriba.
+        //
+        // Lo que afirma sale de `estudios/services/certificado.py` (cuando no se
+        // puede emitir), `estudios/reportes/certificado.py` (que dice el PDF),
+        // `estudios/views/certificado.py` (quien lo emite y la verificacion
+        // publica) y `certificado.json` (etiquetas de pantalla) del producto.
+        // Habla SOLO del anonimo: el certificado de confidencialidad se suma
+        // cuando el estudio confidencial se le prenda a los clientes.
+        //
+        // El slug es `study-certificate` y no `anonymity-certificate` para que
+        // sobreviva a ese dia sin renombrarse.
+        slug: "study-certificate",
+        title: {
+          es: "Certificación de anonimato",
+          en: "Certification of anonymity",
+        },
+        published: "2026-12-18",
+        updated: "2026-12-18",
       },
     ],
   },
@@ -312,7 +341,8 @@ export const DOCS_NAV = [
         published: "2026-08-17",
         // 2026-12-01: "Plan de accion" y el gerente que escribe sus planes.
         // 2026-12-08: "Consolidado".
-        updated: "2026-12-14",
+        // 2026-12-18: "Certificacion de anonimato".
+        updated: "2026-12-18",
       },
       {
         slug: "roster-format",

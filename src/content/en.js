@@ -531,6 +531,10 @@ const en = {
           title: "Anonymous by design",
           body: "Who answered and what was answered are stored with no link between them. No group is shown below the minimum number of responses.",
         },
+        {
+          title: "Certification of anonymity",
+          body: "A document from Censuma for each finalized study, with a code anyone can verify, to show your people.",
+        },
       ],
     },
     {
