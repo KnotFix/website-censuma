@@ -334,6 +334,7 @@ Actuar
 Para tu gente
 ✓ Cómo comunicar la encuesta                     announcing
 ✓ Qué decirles sobre el anonimato                employee-anonymity
+✓ Anónimo o confidencial                         study-types  (va en «Conceptos»; SIN publicar)
 ✓ Certificación de anonimato                     study-certificate  (escrita el 2026-12-18, SIN publicar: ver abajo)
 
 Referencia
@@ -353,6 +354,13 @@ Cuenta
 ✓ Changelog                                      /[lang]/changelog — ruta aparte, fuera del sidebar
 ```
 
+> **La segunda tanda está escrita en la rama local `confidencial` (2026-12-18), sin publicar.**
+> Sale el día que el estudio confidencial se prenda para todas las cuentas: la página
+> `study-types` («Anónimo o confidencial»), las correcciones en `anonymity`,
+> `employee-anonymity`, `announcing`, `study-certificate`, `consolidated-studies`, `history`,
+> `segments`, `study-lifecycle`, `roles`, `what-is-censuma`, el glosario y la home, y los tres
+> legales (`docs/legal.md`). La del certificado está en la rama `certificado`, que sale antes.
+>
 > **«Certificación de anonimato» está escrita y NO publicada (2026-12-18).** La función
 > está construida en el producto pero todavía no llegó a producción, y este sitio documenta
 > solo lo que funciona. Como `test/content_parity.test.js` no deja un `.mdx` fuera de

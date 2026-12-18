@@ -539,6 +539,10 @@ const es = {
           body: "Quién respondió y qué se respondió se guardan sin vínculo. Ningún grupo se muestra por debajo del mínimo de respuestas.",
         },
         {
+          title: "Estudio anónimo o confidencial",
+          body: "Elegís el tipo antes de lanzar. El confidencial deja combinar todos los filtros, y tu gente lo lee antes de responder.",
+        },
+        {
           title: "Certificación de anonimato",
           body: "Un documento de Censuma por cada estudio finalizado, con un código que cualquiera puede verificar, para mostrarle a tu gente.",
         },
@@ -887,7 +891,7 @@ const es = {
     offer_title: "Lo que ofrece Censuma",
     offer: [
       { title: "Medí", body: "Clima, Satisfacción y eNPS en una misma encuesta." },
-      { title: "Recolectá", body: "Por correo, WhatsApp o tablet, siempre de forma anónima." },
+      { title: "Recolectá", body: "Por correo, WhatsApp o tablet, sin guardar el nombre de quien responde." },
       { title: "Analizá", body: "Resultados por área, puesto, sexo, edad y antigüedad." },
       { title: "Compará", body: "La evolución de tu empresa, estudio a estudio." },
       { title: "Mejorá", body: "Metas y planes de acción con responsable y fecha." },

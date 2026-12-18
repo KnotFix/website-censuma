@@ -131,7 +131,20 @@ export const DOCS_NAV = [
         slug: "anonymity",
         title: { es: "Anonimato y N mínimo", en: "Anonymity and minimum N" },
         published: "2026-08-17",
-        updated: "2026-12-15",
+        // 2026-12-18: habla del estudio ANONIMO y remite a "study-types".
+        updated: "2026-12-18",
+      },
+      {
+        // SIN PUBLICAR (escrita el 2026-12-18). Sale el dia que el estudio
+        // confidencial se prenda para todas las cuentas, junto con los legales
+        // nuevos. Ese dia se mueven las fechas de todas las paginas de esta
+        // rama, sale el changelog y la app enlaza esta pagina desde la pregunta
+        // `tipo_estudio` de Ayuda. Afirma lo de `confidencial.json`,
+        // `estudios/tipos.py` y `services/mixto.py` del producto.
+        slug: "study-types",
+        title: { es: "Anónimo o confidencial", en: "Anonymous or confidential" },
+        published: "2026-12-18",
+        updated: "2026-12-18",
       },
       {
         slug: "targets",
