@@ -219,6 +219,7 @@ una regla del sitio.
 | ¿En qué idioma le llega la encuesta a cada persona? | `questionnaires` |
 | ¿Quién arma los planes de acción y cómo se miden? | `action-plans` |
 | ¿Cada cuánto puedo mandar un pulso…? (solo con los pulsos activados) | `pulses` |
+| ¿Qué diferencia hay entre un estudio anónimo y uno confidencial? | `study-types` |
 
 **Esa tabla es un acoplamiento ENTRE REPOS y no hay build que lo verifique**, igual que
 `LEGAL_NAV` ↔ `DOCUMENTOS_LEGALES`: son dos despliegues. **Renombrar el slug de una de esas
