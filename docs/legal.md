@@ -208,11 +208,10 @@ Cliente nos audita a nosotros—.
 
 ### NO hay revisión legal — decisión del usuario, 2026-08-18
 
-> **Excepción, 2026-12-15:** la versión del estudio confidencial (`terms` 1.3, `privacy` 1.3,
-> `dpa` 2.2) SÍ la revisa un abogado antes de publicarse, por decisión del usuario. Está en la
-> rama local `confidencial`. Después de su visto bueno van el aviso de 30 días y la
-> publicación el mismo día que `DOCUMENTOS_LEGALES`. Ningún texto explica que combinando
-> filtros se podría deducir a alguien (decisión del usuario, 2026-12-16).
+> **2026-12-22:** vale también para la versión del estudio confidencial (`terms` 1.3, `privacy`
+> 1.3, `dpa` 2.2): sin abogado y sin el aviso de 30 días, por decisión del usuario. Se publica el
+> mismo día que `DOCUMENTOS_LEGALES`. Ningún texto explica que combinando filtros se podría
+> deducir a alguien (decisión del usuario, 2026-12-16).
 
 **Los documentos se publican sin que un abogado los revise.** Es una decisión tomada y no un
 pendiente: quien lea esto no tiene que volver a proponerla. Nada obliga a esa revisión —un contrato

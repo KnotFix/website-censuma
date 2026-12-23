@@ -72,15 +72,14 @@
  * nomina sin cobrarles nada. La re-aceptacion de la app les muestra el texto
  * nuevo en el siguiente ingreso.
  *
- * ## EN BORRADOR, sin publicar: terms 1.3, privacy 1.3, dpa 2.2 (estudio confidencial)
+ * ## 2026-12-23: terms 1.3, privacy 1.3 y dpa 2.2 (estudio confidencial y pulsos)
  *
- * Escritos el 2026-12-18 para que los revise un abogado. Las garantias dejan de
- * prometer anonimato para TODO estudio: lo sostienen para el anonimo, y describen
- * el confidencial (minimo de 5, todos los filtros, comentarios solo por rama).
- * Hay clientes que aceptaron las versiones anteriores, asi que va el orden
- * completo: `manage.py avisar_version_legal`, 30 dias, y recien ahi se publican,
- * el MISMO dia que `DOCUMENTOS_LEGALES` del otro repo. Las fechas `updated` de
- * abajo se mueven a ese dia.
+ * Las garantias dejan de prometer anonimato para TODO estudio: lo sostienen para
+ * el anonimo, y describen el confidencial (minimo de 5, todos los filtros,
+ * comentarios solo por rama). Terms y dpa nombran ademas los pulsos, que siguen
+ * el tipo de su estudio. Se publican el MISMO dia que `DOCUMENTOS_LEGALES` del
+ * otro repo, sin preaviso y sin revision de un abogado, por decision del usuario:
+ * la re-aceptacion de la app muestra el texto nuevo en el siguiente ingreso.
  */
 export const LEGAL_NAV = [
   {
@@ -104,7 +103,7 @@ export const LEGAL_NAV = [
     // redaccion: no cambia que datos se tratan, para que ni por cuanto tiempo,
     // y subir la version obligaba a todos a re-aceptar por una frase.
     version: "1.3",
-    updated: "2026-12-18",
+    updated: "2026-12-23",
     draft: false,
   },
   {
@@ -123,7 +122,7 @@ export const LEGAL_NAV = [
     // la renovacion por encima de 2.500 personas a USD 1 por persona de mas.
     // Se va el excedente medido. Ver la nota del 2026-12-05 arriba.
     version: "1.3",
-    updated: "2026-12-18",
+    updated: "2026-12-23",
     draft: false,
   },
   {
@@ -137,7 +136,7 @@ export const LEGAL_NAV = [
       en: "The data processing agreement between your organization and Censuma under Law 8968 and the GDPR, including the standard contractual clauses.",
     },
     version: "2.2",
-    updated: "2026-12-18",
+    updated: "2026-12-23",
     draft: false,
   },
 ];
