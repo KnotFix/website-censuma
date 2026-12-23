@@ -136,6 +136,12 @@ export function Footer({ lang, dict, section_base = "" }) {
               >
                 {dict.nav_resources}
               </Link>
+              <Link
+                href={`/${lang}/changelog`}
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {dict.changelog_title}
+              </Link>
             </nav>
 
             {/* El destino del «Contacto» del navbar. Vive en el pie y no en una
