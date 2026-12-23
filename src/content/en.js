@@ -531,6 +531,14 @@ const en = {
           title: "Anonymous by design",
           body: "Who answered and what was answered are stored with no link between them. No group is shown below the minimum number of responses.",
         },
+        {
+          title: "Anonymous or confidential study",
+          body: "You choose the type before launching. Confidential lets you combine every filter, and your people read it before answering.",
+        },
+        {
+          title: "Certification of anonymity",
+          body: "A document from Censuma for each finalized study, with a code anyone can verify, to show your people.",
+        },
       ],
     },
     {
@@ -859,7 +867,7 @@ const en = {
     offer_title: "What Censuma offers",
     offer: [
       { title: "Measure", body: "Climate, Satisfaction and eNPS in a single survey." },
-      { title: "Collect", body: "By email, WhatsApp or tablet, always anonymous." },
+      { title: "Collect", body: "By email, WhatsApp or tablet, without storing the respondent's name." },
       { title: "Analyze", body: "Results by area, position, sex, age and tenure." },
       { title: "Compare", body: "How your company evolves, study after study." },
       { title: "Improve", body: "Targets and action plans with an owner and a date." },

@@ -1,0 +1,137 @@
+export const meta = {
+  title: "Certificación de anonimato",
+  description:
+    "El documento de Censuma que confirma que un estudio fue anónimo: quién lo genera, qué comprueba, cómo se verifica y cuándo un estudio no se puede certificar.",
+};
+
+Esta página explica la certificación de anonimato. Los estudios confidenciales tienen la
+suya, explicada [al final](#el-certificado-de-un-estudio-confidencial). Es un documento que emite Censuma y
+que confirma que un estudio se hizo de forma anónima. Te sirve cuando tu gente, un
+sindicato, una auditoría o la dirección te piden una prueba además de tu palabra.
+
+## Qué es
+
+La certificación es un PDF de una hoja. Lleva estos datos del estudio:
+
+- La organización y el nombre del estudio.
+- El alcance, es decir, la rama que se midió.
+- El periodo en que se aplicó.
+- El mínimo de personas por resultado que usó el estudio.
+- La fecha de emisión, un código y un código QR.
+
+El documento lo emite Censuma, a partir de una revisión automática del estudio. No es
+una auditoría de un tercero.
+
+## Cómo se genera
+
+1. Abrí un estudio **finalizado**.
+2. En la cabecera del estudio, tocá **Certificado**.
+3. Tocá **Generar certificado**.
+
+Al generarlo, Censuma revisa el estudio completo en ese momento. Si la revisión pasa,
+el certificado queda guardado en el estudio, con su código.
+
+Cada estudio tiene un solo certificado. Si lo abrís de nuevo, ves el mismo documento,
+con el mismo código y la misma fecha de emisión.
+
+Desde ese mismo lugar podés **Descargar PDF**, **Copiar enlace de verificación** y
+**Ver la página de verificación**.
+
+### Quién puede generarlo
+
+Lo genera el titular, un administrador o alguien de RRHH que administre el estudio
+completo. Una vez generado, lo ve y lo descarga cualquier persona que tenga acceso a
+ese estudio.
+
+## Qué comprueba
+
+Censuma emite el certificado solo si el estudio pasa todas estas comprobaciones:
+
+- **El estudio está cerrado.** Sus resultados se pudieron consultar recién desde que
+  cerró, nunca mientras la gente respondía.
+- **Las respuestas no tienen identidad.** Cada respuesta se guardó sin el nombre, el
+  correo ni ninguna identificación de la persona. Quién participó se registra aparte,
+  sin vínculo con lo que contestó.
+- **Un área se muestra solo con gente suficiente.** El resultado propio de un área
+  aparece solo si llega al mínimo de personas del estudio.
+- **Los filtros muestran grupos completos.** Los filtros por puesto y por datos de la
+  persona muestran siempre grupos que llegan a ese mínimo. La revisión recorre todos
+  los grupos del estudio, también los de cada pregunta adicional.
+
+Cómo funciona cada una de esas reglas está en
+[Anonimato y N mínimo](/es/docs/anonymity).
+
+## Qué no cubre
+
+El certificado habla de cómo se guardaron las respuestas y de cómo se muestran los
+resultados. No cubre lo que una persona cuente de sí misma en un comentario escrito.
+El documento detalla los demás límites, en su sección «Qué no cubre».
+
+## Cómo se verifica
+
+Quien recibe el documento puede comprobar que es auténtico sin tener cuenta en Censuma.
+Hay dos formas:
+
+- Escanear el código QR del documento.
+- Entrar a `app.censuma.com/verificar` y escribir el código.
+
+La página responde una de tres cosas:
+
+| Respuesta | Qué significa |
+|---|---|
+| **Certificado auténtico** | Censuma lo emitió. La página muestra la organización, el estudio, el alcance, el periodo, el mínimo de personas por resultado y la fecha de emisión, para compararlos con el documento |
+| **No existe un certificado con ese código** | El código está mal escrito, o Censuma no emitió ese documento |
+| **Este certificado fue anulado** | Censuma lo emitió y después lo anuló. Ya no es válido |
+
+La página de verificación no muestra ningún resultado del estudio. Tampoco dice cuántas
+personas respondieron.
+
+## Cuándo un estudio no se puede certificar
+
+Si el estudio no pasa la revisión, la pantalla dice **«Este estudio no se puede
+certificar»** y explica el motivo. Estos son los casos:
+
+| Caso | Qué pasa |
+|---|---|
+| El estudio todavía no está finalizado | Se puede generar cuando finalice |
+| Es un pulso | La certificación es solo para estudios de clima |
+| Es un estudio consolidado | El certificado se genera en cada uno de los estudios que lo forman |
+| Se creó, se lanzó o se consultó antes del 23 de octubre de 2026 | No se puede certificar. Ese día cambió la regla con la que se muestran los resultados por grupo, y se certifican los estudios posteriores |
+| Tiene menos respuestas que el mínimo de personas por resultado | No se puede certificar, porque el estudio no llega a mostrar resultados |
+
+## El código en los reportes
+
+Cuando el estudio tiene un certificado vigente, los reportes descargables llevan su
+código en la portada. Así, quien recibe el reporte también puede verificarlo.
+
+## Si un certificado se anula
+
+Solo el soporte de Censuma puede anular un certificado. Cuando pasa, la página de
+verificación lo indica, el código deja de salir en los reportes y ese estudio no
+recibe otro certificado.
+
+## El certificado de un estudio confidencial
+
+Un estudio [confidencial](/es/docs/study-types) recibe una **certificación de
+confidencialidad**. Se genera, se verifica y se anula igual que la otra. Cambia lo que
+comprueba:
+
+- El estudio está cerrado y las respuestas no tienen identidad, igual que en el anónimo.
+- Antes de la primera pregunta, la encuesta avisó que las respuestas son confidenciales.
+- Todo resultado, con cualquier combinación de filtros y en cada pregunta, tiene al menos
+  el mínimo de personas del estudio, que es de 5 o más.
+- Los comentarios se leen solo por área, nunca con filtros.
+
+El documento dice que el estudio fue confidencial y no anónimo.
+
+## Cómo usarlo con tu gente
+
+El certificado se genera cuando el estudio ya finalizó. Por eso sirve en dos momentos:
+
+- **Al presentar los resultados.** Compartí el PDF o el enlace de verificación junto
+  con ellos.
+- **Antes de la encuesta siguiente.** El certificado del estudio anterior es un
+  antecedente concreto para quien duda de responder.
+
+El argumento para explicar el anonimato antes de la encuesta está en
+[Qué decirles sobre el anonimato](/es/docs/employee-anonymity).

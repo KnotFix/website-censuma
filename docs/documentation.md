@@ -219,6 +219,7 @@ una regla del sitio.
 | ¿En qué idioma le llega la encuesta a cada persona? | `questionnaires` |
 | ¿Quién arma los planes de acción y cómo se miden? | `action-plans` |
 | ¿Cada cuánto puedo mandar un pulso…? (solo con los pulsos activados) | `pulses` |
+| ¿Qué diferencia hay entre un estudio anónimo y uno confidencial? | `study-types` |
 
 **Esa tabla es un acoplamiento ENTRE REPOS y no hay build que lo verifique**, igual que
 `LEGAL_NAV` ↔ `DOCUMENTOS_LEGALES`: son dos despliegues. **Renombrar el slug de una de esas
@@ -334,6 +335,8 @@ Actuar
 Para tu gente
 ✓ Cómo comunicar la encuesta                     announcing
 ✓ Qué decirles sobre el anonimato                employee-anonymity
+✓ Anónimo o confidencial                         study-types  (va en «Conceptos»; 2026-12-23)
+✓ Certificación de anonimato                     study-certificate  (2026-12-23)
 
 Referencia
 ✓ Glosario                                       glossary
@@ -351,6 +354,11 @@ Cuenta
 
 ✓ Changelog                                      /[lang]/changelog — ruta aparte, fuera del sidebar
 ```
+
+> **El estudio confidencial y el certificado salieron juntos (2026-12-23)**: las páginas
+> `study-types` y `study-certificate`, las correcciones en otras once, la home, los tres legales
+> (`docs/legal.md`) y la entrada del changelog. `study-certificate` cubre los dos certificados;
+> por eso el slug no es `anonymity-certificate`.
 
 > **«Cuenta y plan» NO salió de la captura de la pantalla de precios, y no podría.** Los
 > cuatro planes con sus topes son cuatro filas; la página son las **reglas alrededor** de

@@ -71,6 +71,15 @@
  * (tenian el plan otorgado o una prueba) y el cambio les da un año por su
  * nomina sin cobrarles nada. La re-aceptacion de la app les muestra el texto
  * nuevo en el siguiente ingreso.
+ *
+ * ## 2026-12-23: terms 1.3, privacy 1.3 y dpa 2.2 (estudio confidencial y pulsos)
+ *
+ * Las garantias dejan de prometer anonimato para TODO estudio: lo sostienen para
+ * el anonimo, y describen el confidencial (minimo de 5, todos los filtros,
+ * comentarios solo por rama). Terms y dpa nombran ademas los pulsos, que siguen
+ * el tipo de su estudio. Se publican el MISMO dia que `DOCUMENTOS_LEGALES` del
+ * otro repo, sin preaviso y sin revision de un abogado, por decision del usuario:
+ * la re-aceptacion de la app muestra el texto nuevo en el siguiente ingreso.
  */
 export const LEGAL_NAV = [
   {
@@ -93,8 +102,8 @@ export const LEGAL_NAV = [
     // 30 dias dejo de existir con el precio por nomina. Es una correccion de
     // redaccion: no cambia que datos se tratan, para que ni por cuanto tiempo,
     // y subir la version obligaba a todos a re-aceptar por una frase.
-    version: "1.2",
-    updated: "2026-11-05",
+    version: "1.3",
+    updated: "2026-12-23",
     draft: false,
   },
   {
@@ -112,8 +121,8 @@ export const LEGAL_NAV = [
     // a la prueba de 30 dias), el pago de la diferencia si la nomina crece, y
     // la renovacion por encima de 2.500 personas a USD 1 por persona de mas.
     // Se va el excedente medido. Ver la nota del 2026-12-05 arriba.
-    version: "1.2",
-    updated: "2026-12-05",
+    version: "1.3",
+    updated: "2026-12-23",
     draft: false,
   },
   {
@@ -126,8 +135,8 @@ export const LEGAL_NAV = [
       es: "El acuerdo de encargo de tratamiento entre tu organización y Censuma, bajo la Ley 8968 y el RGPD, con las cláusulas contractuales tipo.",
       en: "The data processing agreement between your organization and Censuma under Law 8968 and the GDPR, including the standard contractual clauses.",
     },
-    version: "2.1",
-    updated: "2026-11-05",
+    version: "2.2",
+    updated: "2026-12-23",
     draft: false,
   },
 ];

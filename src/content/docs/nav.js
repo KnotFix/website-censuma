@@ -60,7 +60,7 @@ export const DOCS_NAV = [
         slug: "what-is-censuma",
         title: { es: "Qué es Censuma", en: "What Censuma is" },
         published: "2026-09-11",
-        updated: "2026-12-13",
+        updated: "2026-12-23",
       },
       {
         slug: "first-study",
@@ -86,7 +86,7 @@ export const DOCS_NAV = [
         published: "2026-08-17",
         // 2026-12-01: el gerente escribe los planes de accion de su rama.
         // 2026-12-08: consolidar estudios es de titular y administrador.
-        updated: "2026-12-14",
+        updated: "2026-12-23",
       },
     ],
   },
@@ -119,7 +119,7 @@ export const DOCS_NAV = [
         slug: "study-lifecycle",
         title: { es: "Los estados de un estudio", en: "A study's states" },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        updated: "2026-12-23",
       },
       {
         slug: "indices",
@@ -131,7 +131,17 @@ export const DOCS_NAV = [
         slug: "anonymity",
         title: { es: "Anonimato y N mínimo", en: "Anonymity and minimum N" },
         published: "2026-08-17",
-        updated: "2026-12-15",
+        // 2026-12-18: habla del estudio ANONIMO y remite a "study-types".
+        updated: "2026-12-23",
+      },
+      {
+        // La app enlaza esta pagina desde la pregunta `tipo_estudio` de Ayuda.
+        // Afirma lo de `confidencial.json`,
+        // `estudios/tipos.py` y `services/mixto.py` del producto.
+        slug: "study-types",
+        title: { es: "Anónimo o confidencial", en: "Anonymous or confidential" },
+        published: "2026-12-23",
+        updated: "2026-12-23",
       },
       {
         slug: "targets",
@@ -156,14 +166,14 @@ export const DOCS_NAV = [
         slug: "segments",
         title: { es: "Segmentos", en: "Segments" },
         published: "2026-08-17",
-        updated: "2026-12-15",
+        updated: "2026-12-23",
       },
       {
         slug: "history",
         title: { es: "La serie histórica", en: "The historical series" },
         published: "2026-08-17",
         // 2026-12-08: el consolidado en la serie, sin contar doble.
-        updated: "2026-12-13",
+        updated: "2026-12-23",
       },
       {
         // Va despues de "history" porque un consolidado es, sobre todo, una
@@ -177,7 +187,7 @@ export const DOCS_NAV = [
         slug: "consolidated-studies",
         title: { es: "Consolidar estudios", en: "Consolidating studies" },
         published: "2026-12-08",
-        updated: "2026-12-13",
+        updated: "2026-12-23",
       },
     ],
   },
@@ -211,7 +221,7 @@ export const DOCS_NAV = [
         slug: "pulses",
         title: { es: "Pulsos", en: "Pulses" },
         published: "2026-12-14",
-        updated: "2026-12-14",
+        updated: "2026-12-23",
       },
     ],
   },
@@ -226,7 +236,7 @@ export const DOCS_NAV = [
         slug: "announcing",
         title: { es: "Cómo comunicar la encuesta", en: "Announcing the survey" },
         published: "2026-08-17",
-        updated: "2026-12-01",
+        updated: "2026-12-23",
       },
       {
         slug: "employee-anonymity",
@@ -235,7 +245,26 @@ export const DOCS_NAV = [
           en: "What to tell them about anonymity",
         },
         published: "2026-08-17",
-        updated: "2026-11-25",
+        // 2026-12-18: remite a la certificacion de anonimato.
+        updated: "2026-12-23",
+      },
+      {
+        // Va en "Para tu gente" porque el documento existe para mostrarselo a los
+        // empleados o a quien lo pida, igual que las dos paginas de arriba.
+        //
+        // Lo que afirma sale de `estudios/services/certificado.py` (cuando no se
+        // puede emitir), `estudios/reportes/certificado.py` (que dice el PDF),
+        // `estudios/views/certificado.py` (quien lo emite y la verificacion
+        // publica) y `certificado.json` (etiquetas de pantalla) del producto.
+        // El slug es `study-certificate` y no `anonymity-certificate` porque
+        // cubre tambien el certificado de un estudio confidencial.
+        slug: "study-certificate",
+        title: {
+          es: "Certificación de anonimato",
+          en: "Certification of anonymity",
+        },
+        published: "2026-12-23",
+        updated: "2026-12-23",
       },
     ],
   },
@@ -312,7 +341,8 @@ export const DOCS_NAV = [
         published: "2026-08-17",
         // 2026-12-01: "Plan de accion" y el gerente que escribe sus planes.
         // 2026-12-08: "Consolidado".
-        updated: "2026-12-14",
+        // 2026-12-18: "Certificacion de anonimato".
+        updated: "2026-12-23",
       },
       {
         slug: "roster-format",
